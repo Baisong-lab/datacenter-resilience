@@ -1,0 +1,20 @@
+company_id,dc_id,relation_type,service,via_company,criticality,evidence,evidence_source,observed_date,confidence
+CO001,CN002,cdn_customer,website,Akamai,edge,www.arm.com CNAME -> akamaiedge.net,DNS A,2026-12-07,high
+CO001,CL001,cloud_customer,email,Microsoft,core_saas,MX arm-com.mail.protection.outlook.com,DNS MX,2026-12-07,high
+CO002,CN003,cdn_customer,website,Amazon,edge,www CNAME -> cloudfront.net; IP 3.170.185.0/24 GLOBAL CLOUDFRONT,DNS A + AWS ip-ranges,2026-12-07,high
+CO002,CL003,saas_customer,email_gateway,Proofpoint,core_saas,MX *.pphosted.com,DNS MX,2026-12-07,high
+CO003,CN001,cdn_customer,website,Cloudflare,edge,www A 104.16.60.2 (Cloudflare),DNS A,2026-12-07,high
+CO003,,self_hosted,email,,core,MX mail.darktrace.com（自建，设施未知）,DNS MX,2026-12-07,low
+CO004,CN001,cdn_customer,website,Cloudflare,edge,www CNAME -> cdn.cloudflare.net,DNS A,2026-12-07,high
+CO004,CL002,cloud_customer,email,Google,core_saas,MX aspmx.l.google.com,DNS MX,2026-12-07,high
+CO005,CN002,cdn_customer,website,Akamai,edge,www CNAME -> edgekey.net,DNS A,2026-12-07,high
+CO005,CL003,saas_customer,email_gateway,Proofpoint,core_saas,MX *.pphosted.com,DNS MX,2026-12-07,high
+CO006,DC001,owner_operated,core_it_hpc,,core,WCDC 承载 UIS 与科研计算,https://www.varsity.co.uk/features/29416,2025-03,high
+CO006,CN004,cdn_customer,website,Fastly,edge,www A 23.185.0.2 (AS54113 Fastly/Pantheon),DNS A + RIPEstat,2026-12-07,high
+CO006,CL001,cloud_customer,email,Microsoft,core_saas,MX cam-ac-uk.mail.protection.outlook.com,DNS MX,2026-12-07,high
+CO007,DC001,colo_tenant,core_it,University of Cambridge,core,WCDC 承载 Cambridge Assessment 与 CUP 数据,https://www.varsity.co.uk/features/29416,2025-03,high
+CO007,CN001,cdn_customer,website,Cloudflare,edge,www A 104.17.110.190 (Cloudflare),DNS A,2026-12-07,high
+CO007,CL004,saas_customer,email_gateway,Mimecast,core_saas,MX eu-smtp-inbound-*.mimecast.com,DNS MX,2026-12-07,high
+CO008,CN003,cdn_customer,website,Amazon,edge,www CNAME -> cloudfront.net,DNS A + AWS ip-ranges,2026-12-07,high
+CO009,HS001,hosting_customer,website,Zengenti,edge_or_core,www CNAME cambscc.contensis.com; 185.18.139.188 AS60885,DNS A + RIPEstat,2026-12-07,high
+CO009,CL001,cloud_customer,email,Microsoft,core_saas,MX cambridgeshire-gov-uk.mail.protection.outlook.com,DNS MX,2026-12-07,high

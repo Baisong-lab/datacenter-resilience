@@ -1,0 +1,16 @@
+dc_id,name,operator,facility_class,city,country_iso3,lat,lon,year_operational,size_note,peeringdb_fac_id,source,confidence,note
+DC001,West Cambridge Data Centre (WCDC),University of Cambridge,enterprise_owned,Cambridge,GBR,,,2015,"4 data halls, 2,200 m2; HPC hall design load 900 kW",,https://www.varsity.co.uk/features/29416 ; https://baxtel.com/data-center/university-of-cambridge-west-cambridge-data-centre,high,接近满载；承载 UIS、科研 HPC、Cambridge Assessment、CUP
+DC002,Redcentric Cambridge,Redcentric,retail_colo,Cambridge,GBR,,,,,,https://btmdata.com/en/data-centers/united-kingdom/cambridge,medium,客户名单未公开
+DC003,Telstra Cambridge (Cambridge Hosting Centre),Telstra International,retail_colo,Cambridge,GBR,,,,,,https://btmdata.com/en/data-centers/united-kingdom/cambridge,medium,
+DC004,Netservers Cambridge,Netservers Ltd,retail_colo,Cambridge,GBR,,,,,,https://btmdata.com/en/data-centers/united-kingdom/cambridge,medium,
+DC005,DC Intelligence Cambridge,DC Intelligence Ltd,retail_colo,Cambridge,GBR,,,,,,https://btmdata.com/en/data-centers/united-kingdom/cambridge,low,
+DC006,Fast2host - Fast4networks,Fast2host - Fast4networks Ltd,retail_colo,Cambridge (PE28),GBR,52.301428,-0.089194,,,15781,https://www.peeringdb.com/api/fac?country=GB&city__contains=Cambridge,medium,PeeringDB 中 net_count=0
+CL001,Microsoft 365 (UK tenant region),Microsoft,cloud_region_aggregate,London/Cardiff (推测),GBR,,,,,,,low,租户所在区域需企业披露确认；英国区域通常为 UK South/UK West（推测）
+CL002,Google Workspace (global),Google,cloud_region_aggregate,global,,,,,,,,low,
+CL003,Proofpoint email security,Proofpoint,saas_aggregate,unknown,,,,,,,,low,
+CL004,Mimecast EU,Mimecast,saas_aggregate,EU,,,,,,,,low,
+CN001,Cloudflare edge,Cloudflare,cdn_edge,global (含伦敦节点),,,,,,,,medium,CDN 边缘，屏蔽源站位置
+CN002,Akamai edge,Akamai,cdn_edge,global,,,,,,,,medium,
+CN003,AWS CloudFront edge,Amazon,cdn_edge,global,,,,,,,https://ip-ranges.amazonaws.com/ip-ranges.json,medium,ip-ranges 中区域为 GLOBAL
+CN004,Fastly edge (Pantheon),Fastly,cdn_edge,global,,,,,,,https://stat.ripe.net,medium,AS54113
+HS001,Zengenti (Contensis) hosting,Zengenti Ltd,managed_hosting,UK (设施待查),GBR,,,,,,https://stat.ripe.net,medium,AS60885

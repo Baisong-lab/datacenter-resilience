@@ -1,0 +1,157 @@
+# 全球数据中心设施级数据集 v0.1（2026-12-07）
+
+## 文件
+| 文件 | 内容 |
+| --- | --- |
+| output/global_dc_facilities.csv | 全部 23,079 条设施（ATLAS 为底表，合并 8 个公开来源） |
+| output/global_dc_facilities_with_coords.csv | 其中有坐标的 14,603 条（175 个国家/地区） |
+| output/coverage_report.json | 字段覆盖率、合并统计、分布 |
+| raw/ | 各来源原始快照，来源与许可见 raw/SOURCES.md |
+| scripts/build.py | 可复现的合并脚本：`python -I scripts/build.py raw output [review/dedup_decisions.csv]` |
+| review/ | 重复记录人工审核网页及其数据、审核结果（见“人工审核重复记录”） |
+
+## 字段
+| 字段 | 含义 |
+| --- | --- |
+| dc_id | 本数据集 ID |
+| name, operator, operator_raw | 名称；标准化运营商（合并别名，如 AWS→Amazon）；原始写法 |
+| address, city, admin1, country_iso3 | 地址；国家为 ISO3，缺失时由坐标反查 |
+| lat, lon, coord_precision, coord_source | 坐标及精度：建筑轮廓（OSM）/ 建筑级（PeeringDB 等）/ 近似 / 城市中心点 / 未知精度 |
+| it_capacity_mw, capacity_type, capacity_source | 容量及口径：IT 负载 / 总电力容量 / 规划容量 / 未区分 |
+| building_area_m2, building_area_type | 建筑面积：建筑占地（OSM 轮廓）或总建筑面积 |
+| land_area_m2 | 用地面积（OSM 地块、Compute Atlas 英亩换算、日本 site area） |
+| facility_type, facility_type_basis | 普通数据中心 / 云计算相关 / AI相关，及判断依据 |
+| status, status_source | 运营中 / 部分运营 / 在建 / 规划中 / 已取消 / 未知 |
+| cooling_type, cooling_raw | 风冷 / 水冷 / 混合冷却 / 液冷，及原文 |
+| pue, pue_source | PUE 及来源 |
+| sources | 该记录合并了哪些来源 |
+
+## 已知问题
+- 设施类型中“普通数据中心”多为默认值，只有 9% 有明确依据。
+- PeeringDB 新增的 2,980 条中包含部分电信机房/交换局，不全是数据中心。
+- “运营中”中有一部分是推定（OSM 已测绘或 PeeringDB 在册）。
+- 去重基于门牌号、站点代码和 50 米内同运营商，仍可能残留重复或误合并。
+- 中国记录 1,719 条（有坐标 1,311 条，建筑级 1,153 条）。其中 954 条来自 SciData 2024 中国大型数据中心 POI（CC BY 4.0，doi:10.57760/sciencedb.32970）：有精确坐标和运营主体类型（`operator_category`），但没有名称和运营商。ATLAS 中约 400 条无坐标的中国记录可能与这些 POI 是同一设施，暂无法去重，中国总数可能偏高。
+- 新字段 `operator_category`：目前只有 SciData 中国记录有值（电信运营商、第三方 IDC、互联网企业、企业自用、政府/国企专用等）。
+
+## 跨来源去重（实体匹配，2026-12-07）
+- 位置：`scripts/build.py` 第 8b 步。同一国家内按城市、邮编、1 km 网格、运营商+街道分块生成候选对，逐对打分：
+  建筑级坐标距离（仅两边都是建筑级/轮廓坐标时使用）、街道+门牌号、邮编、城市、运营商、名称核心词、站点代码（如 LD10、IAD1-A）、
+  同一精选来源（OSM / SciData / PeeringDB / Compute Atlas）内部记录扣分。
+- 得分 ≥ 5 自动合并；3–5 写入 `output/dedup_review_candidates.csv` 待人工复核；自动合并的记录对在 `output/dedup_auto_merged_pairs.csv`，可抽查。
+- 合并后一个簇内不允许出现两个相距 > 1 km 的建筑级坐标、两个不同门牌地址，或同一运营商的不同站点代码。
+- 合并粒度是“同一建筑/门牌地址”：同一地址下的托管商、转售商、云租户记录会合并为一条（运营商取信息最全的一条，其余来源保留在 `source_ids`）。
+- 新字段：`postcode`、`source_ids`（全部来源记录 id）、`dedup_note`（合并条数与最低匹配分）。
+- 各国去重前后数量：`output/dedup_country_counts.json`。
+
+## 人工审核重复记录（审核网页，2026-12-07）
+- 网页：https://claude.ai/artifact/G4whtxWBjMgXYt5DccCDZp （私有，仅本人可见；源文件 `review/index.html`，数据 `review/review_pairs.json`）。
+- 用法：两条记录并排显示，有差异的字段整行标红、不同的词加红色下划线；右侧小地图标出 A（黑）、B（红）两点并给出直线距离和坐标精度，可点链接在 OpenStreetMap / Google 地图核对。
+  按钮或快捷键：D/1 重复，F/2 不同，S/3 跳过，←/→（J/K）翻页，U 撤销，N 写备注。判定后自动跳到下一对未审记录。
+  顶部显示进度，可按国家、分数区间、审核状态筛选，按分数或国家排序，按名称/运营商/地址搜索。
+- 保存：每次判定立即存到该页面的云端数据库，换设备打开同一链接即可接着审。云端不可用时先暂存本机浏览器，恢复后自动上传。
+- 多人协作：所有人写同一个数据库，每人的判定单独一行并署名（不会互相覆盖）。打开某一对后锁定 5 分钟，其他人翻页时自动跳过它。
+  同一对两人判定不一致时标为“有分歧”（状态筛选可单独列出），页面所有者或编辑者可以点“裁定为重复/不同”给出最终结论。
+  分享方式：在页面右上角 Share 里添加协作者。能写入判定的人：同组织成员且权限为 Contributor 及以上；组织外的人只有以 Editor 身份邮件邀请（菜单里有此选项时）才能写入；Viewer/Commenter 只能看不能判。所有人都要登录 claude.ai。
+- 导出：点“导出 CSV”（或“复制 CSV”）得到 `dedup_decisions.csv`，列为
+  `pair_key, decision(duplicate/different/skip), final(1=裁定), reviewer, reviewer_id, consensus, note, reviewed_at, score, country_iso3, a_name, a_source_ids, b_name, b_source_ids`，每位审核人的每条判定一行。
+  也可以直接让 Claude 从页面数据库读出判定并写成这个文件。
+- 生效：把文件放到 `review/dedup_decisions.csv`，重跑 `python -I scripts/build.py raw output`（也可用第三个参数指定其他路径）。build.py 第 8b 步：
+  - `duplicate`：强制合并两边记录，不做簇冲突检查（`dedup_note` 会注明“人工判定重复”）；
+  - `different`：两边记录永不进入同一簇，自动合并（≥5 分）也会跳过，且不再出现在待复核清单；
+  - `skip`：不处理，下次仍在清单里。
+  - 同一对有多行时：有 `final=1` 的裁定行就用最新一条裁定；否则全部“重复/不同”判定一致才采用；有分歧且未裁定的对不处理（统计为“分歧未裁定”）。只有一位审核人的旧格式文件照样能用。
+  - 每一边按 `source_ids` 中任一 id 找回原记录，所以只要来源快照不变，重跑后判定依然有效；统计写在 coverage_report 的“人工审核：…”几项。
+- 待复核清单更新后（例如加入新来源），运行 `python -I scripts/make_review_data.py .` 重新生成 `review/review_pairs.json`，再把它重新发布到网页（让 Claude 做即可）。已有判定按 `pair_key` 保留；记录的 source_ids 变了的对会以新的 `pair_key` 出现，需要重审。
+- `output/dedup_review_candidates.csv` 和 `dedup_auto_merged_pairs.csv` 新增首列 `pair_key` = 两边 source_ids（各自用 `;` 连接）排序后以 ` || ` 连接。
+
+## 设施—运营主体关系表（转租路径）`output/facility_operator_relations.csv`
+- 设施表按楼合并；被合并的每个列名运营主体都在这张表里各占一行，用 `dc_id` 关联设施表。同一公司的不同写法（如 iomart / iomart Hosting Limited）归为一行，原写法在 `entity_raw`。
+- `role` 与 `level`：
+  - 0 = 产权方/房东（REIT、地产、基础设施基金）
+  - 1 = 建筑运营商（只有一个主体时就是它；云/AI 自建标为“自建运营商（云/AI）”）；前运营商（并购/更名前，`parent_entity` 指向现名）；共同运营/另一运营商（待核：同址出现两个数据中心运营商，可能是分楼、并购或转租）
+  - 2 = 托管/转售商、云服务租户、网络/电信租户（PoP）、租户/转售商（未分类，推定）
+- `parent_entity` 是上一层主体，`relation_path` 是完整路径，如 `Allied Properties REIT → Digital Realty → IBM`（属于谁 → 谁运营 → 转租/入驻给谁）。
+- `basis` 写判定依据（规则类别、并购表或来源优先级），`confidence` 为 高/中/低：
+  - 高：已知数据中心运营商且是该楼唯一或优先运营主体，或有多个来源佐证
+  - 中：按名称类别（云厂商、电信、托管商、地产）推定的角色，或并购/更名表
+  - 低：类别未知，仅因同门牌地址推定为租户；或同址两个运营商需人工核对
+- 局限：角色由名称类别和“同门牌地址”推定，不是租约数据；转售商的下游客户不在任何公开来源里，需另行收集（如 PeeringDB 网络-设施关系、DNS/IP 归属）。
+
+## 服务覆盖范围 `output/facility_coverage.csv`
+由 `scripts/coverage.py <global_dc 目录> [ALL|GBR,DEU…]` 生成（默认全球；M1–M3 的 PeeringDB 数据目前只有英国、德国），依赖设施表、运营主体关系表和 `raw/peeringdb_gb_de_2026-12-07/`（PeeringDB 2026-12-07 的网络在场聚合与 IXP 列表，经内置浏览器从 PeeringDB API 获取，AUP 允许研究使用）。
+
+每行 = 一个设施 × 一个覆盖地区。字段：
+| 字段 | 含义 |
+|---|---|
+| dc_id / facility_name / operator / country_iso3 / city | 设施信息，与设施表一致 |
+| coverage_level | 覆盖层级：全球、洲际/大区、跨境国家、国家、国家/区域（次国家）、多城市互联、城域、以及 M5 的服务层级名称 |
+| region_type | 地区类型：global / continent / country / metro / radius / operator_footprint / unknown |
+| region_code / region_name | 地区代码（ISO3、大区代码、IXP 所在国）与名称 |
+| metric / value / share | 指标名、数值、占该设施在场网络总数的比例（M1、M2） |
+| method | 方法代号，见下 |
+| basis | 判定依据 |
+| confidence | 高 / 中 / 低 |
+| source | 数据来源与日期，含 PeeringDB 设施 id |
+
+方法：
+- **M1_网络服务地域**：设施内有接入的网络（PeeringDB netfac）按其自报服务地域（info_scope）计数。全球型网络占比高说明该设施服务全球流量；Regional 记为本国。置信度：中（网络自报）。
+- **M2_网络来源国**：在场网络所属组织的国家；外国网络比例反映跨境服务/中转作用。置信度：中。
+- **M3_IXP**：设施内的互联网交换中心及其覆盖城市（城域互联范围）。置信度：高。
+- **M4_云区域**：设施属于云厂商（或有云厂商租户）时，覆盖本国（数据驻留，中）与欧洲大区（低延迟服务，低）。
+- **M5_延迟半径**：按设施层级设服务半径（云/AI 1,500 km；互联枢纽 ≥50 个网络或 ≥3 个 IXP：1,000 km；一般托管 300 km；企业/小型 50 km；名称含 edge 50 km），列出半径内的国家及最近边界距离。往返时延按 1 ms/100 km × 1.5 估算。置信度：低（规则推定）。
+- **M7_DCWMap**：Data Centers World Map 档案列出的 IXP、在场网络、云接入（on-ramp）、CDN、光纤接入商；名单写在 basis 列，可直接用于下游服务对象分析。置信度：中（数据可能较旧）。
+- **M6_运营商市场**：该设施运营商在本数据集中覆盖的国家（不是这个设施本身的客户范围）。置信度：中。
+
+`output/facility_coverage_summary.csv` 每设施一行：PeeringDB 设施 id、在场网络数、IXP 数、全球型网络占比、外国网络占比、服务层级、半径、运营商覆盖国家数、使用到的方法。
+
+局限：一个设施合并了多个 PeeringDB 设施时，网络数为相加（同一网络可能重复计数，视为上限）；PeeringDB 只覆盖有对等互联的设施（英德约 1/5 的设施），其余设施只有 M5/M6 推定值；组织国家缺失的网络未计入 M2。
+
+## Data Centers World Map（map.datacente.rs）合并说明
+- 快照：`raw/datacenters_rs_2026-12-07/world.json`（条款无法核实，见 raw/SOURCES.md）。build.py 第 8e 步合并：坐标（被 ≥2 个设施共用的坐标视为城市中心点）、`gross_max_power`（kW，总电力，写入 it_capacity_mw 并标“总电力（非 IT 负载）”）、`m2`（白空间，写入 building_area_m2）、投产日期推定运营状态；来源 id 记为 `DCWMap:<id>`。
+- 6,421 个设施中 6,244 个与已有记录匹配（大部分是 ATLAS 已有的同一设施），177 个为新增。
+
+## 服务对象关系（数据中心 → 企业 → 行业，v0.1，2026-12-07）
+由 `scripts/service_relations.py <global_dc 目录>` 生成（约 30 秒），依赖 `scripts/sector_map.py`（行业映射规则）、`scripts/cloud_regions.py`（云区域城市表）。
+原始数据 `raw/service_2026-12-07/` 由 `scripts/fetch_global_service.py` 在用户电脑上下载（云端访问 PeeringDB/Wikidata 被拦截），来源见 raw/SOURCES.md。
+
+输出 `output/service/`：
+| 文件 | 内容 |
+| --- | --- |
+| dc_dependency.csv | 依赖边：企业 → 设施（沿用剑桥试点字段，并加 company_name、via_node、weight、行业列） |
+| company.csv | 企业：PeeringDB 组织（`PDBORG:id`）、Wikidata 企业（`WD:Qid`）、仅有名称的主体（`NAME:标准化名`），含 ISIC Rev.4、ICIO 部门、行业依据与置信度 |
+| network_entity.csv | 网络（ASN）→ PeeringDB 组织 → 企业 → ICIO；含 CAIDA as2org 组织名、在场设施数 |
+| cloud_region_facility.csv | 云区域节点（如 `CLOUD:Amazon:eu-west-2`）→ 设施表中该云厂商的设施及权重 |
+| facility_service_summary.csv | 每设施一行：直接/间接企业数、涉及 ICIO 部门数、非电信/IT 企业数、前 5 部门（按权重） |
+| facility_sector_exposure.csv | 设施 × ICIO 部门 × 直接/间接：边数与权重和（投入产出分析的输入） |
+| service_coverage_report.json | 覆盖率统计 |
+
+`relation_type`（关系类型）：
+- 直接：`network_presence`（PeeringDB netfac：该企业的网络在该设施有接入，置信度高）、`network_presence_dcwmap` / `cloud_onramp_dcwmap` / `cdn_node_dcwmap`（DCWMap 列名，按名称匹配企业，中）、`tenant`（运营主体关系表中的租户，置信度沿用该表）、`operator` / `owner`（运营商、房东；是服务提供方，统计“服务对象”时不计入）。
+- 间接（企业官网 DNS 推断，置信度均为低）：
+  - `cloud_customer`：www 的 IP 落在 AWS/Azure/Google Cloud/Oracle 官方公布的区域 IP 段 → 云区域 → 该云厂商在区域城市 150 km 内的设施（没有则取该国全部设施），`weight` = 1/设施数，`via_company` = 云厂商。
+  - `hosting_customer`：IP 的 ASN（iptoasn）是 PeeringDB 中的托管商/电信网络 → 该组织自己运营的机房（设施表运营商名一致）优先，否则取该 AS 的 PeeringDB 在场设施；优先限企业所在国。
+  - `cdn_customer`：CNAME 或 IP 指向 Cloudflare/Akamai/CloudFront/Fastly/Azure Front Door 等 → 该 CDN 在企业所在国的 PeeringDB 设施（源站位置未知，`criticality=edge`）。
+  - `saas_customer`：MX 指向 Microsoft 365 / Google Workspace 等 → 该厂商在企业所在国的设施（数据驻留推定）；邮件网关（Proofpoint 等）只记 `via_company`，不落到设施。
+  - 未能定位设施时 `dc_id` 为空，只保留 `via_node`。
+
+行业判定顺序（`sector_basis` 写依据，`sector_confidence` 写置信度）：
+1. Wikidata 企业的行业（P452）标签 → ISIC（规则见 sector_map.IND）；PeeringDB 组织与 Wikidata 按官网注册域名一致匹配（中），仅名称一致时降为低。
+2. PeeringDB 明确类型：NSP、接入 ISP、路由服务器 → J61；教育科研 → P；政府 → O（中）。
+3. 名称关键词（银行、保险、大学、医院、政府、能源、媒体、游戏、电信、云/托管等，低）。
+4. PeeringDB 缺省类型：Content、Network Services → J62_63；Non-Profit → S（低）。数据中心运营商本身归 J62_63（ISIC 6311）。
+ISIC → ICIO 按 2 位大类对应 OECD ICIO 45 部门代码（D、E、K、L、M、N、O、P、Q、R、S、T 用字母码，其余如 C10T12、J62_63）。
+
+v0.1 覆盖率（23,174 个设施）：有任意企业依赖 6,013（25.9%）；直接 4,691（20.2%）；间接 2,531（10.9%）；含非电信/IT 行业企业 2,924（12.6%）。
+依赖边 203,256 条，涉及企业 34,512 家，行业已识别 27,014 家（中 19,531、低 7,483）。PeeringDB 5,914 个设施中 5,883 个能对应到设施表。
+
+局限：
+- 直接依赖只来自 PeeringDB/DCWMap，几乎都是网络运营商、云/内容商和大学；普通企业很少在 PeeringDB 登记，所以电信（J61）和 IT（J62_63）占绝大多数，其他行业主要来自间接推断。
+- 约 68% 的设施（主要是 ATLAS、OSM、Compute Atlas、中国 SciData 来源、多为企业自用或超大规模园区）只有运营商关系，没有任何服务对象。
+- DNS 推断只看企业官网和邮件，不代表核心业务系统所在；网站常在 CDN 后面，源站位置未知；云区域到具体楼栋按距离均分权重，不是真实分布。
+- 企业样本是 Wikidata 中有官网的上市公司和 ≥1000 员工的企业（17,353 家），偏向大企业和欧美；中国企业的云（阿里云、腾讯云）没有官方带区域的 IP 段，只能按 ASN 落到设施。
+- Oracle 等云厂商在设施表中缺少自有设施，部分区域（34/177）无法落到设施。
+- 名称关键词分类有误判（如 “Ministry …”、“… Networks” 等），低置信度行业应抽查后再用于投入产出分析。
+
+覆盖范围 M1–M3 已推广到全球：`coverage.py` 优先读取 `raw/peeringdb_global_2026-12-07/`（由 service_relations.py 从 PeeringDB 全量快照生成，格式同英德试点），4,092 个设施有在场网络（M1、M2），1,925 个有 IXP（M3）；英、德结果与试点逐条一致。
+图：`viz/service_relations_overview.png`（`viz/make_service_overview.py` 生成）。

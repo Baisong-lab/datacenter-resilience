@@ -1,0 +1,704 @@
+﻿node_id,provider,region_code,region_city,country_iso3,dc_id,facility_name,distance_km,weight,basis,confidence
+CLOUD:Amazon:af-south-1,Amazon,af-south-1,Cape Town,ZAF,DC007667,AWS CPT Atlantic,17,0.3333,Amazon 自有/租用设施，距区域城市 Cape Town ≤150 km,中
+CLOUD:Amazon:af-south-1,Amazon,af-south-1,Cape Town,ZAF,DC016685,Amazon Web Services,30,0.3333,Amazon 自有/租用设施，距区域城市 Cape Town ≤150 km,中
+CLOUD:Amazon:af-south-1,Amazon,af-south-1,Cape Town,ZAF,DC021891,AWS Africa (Cape Town) Region,1,0.3333,Amazon 自有/租用设施，距区域城市 Cape Town ≤150 km,中
+CLOUD:Amazon:ap-east-1,Amazon,ap-east-1,Hong Kong,HKG,DC022002,AWS Asia Pacific (Hong Kong),0,1.0,Amazon 自有/租用设施，距区域城市 Hong Kong ≤150 km,中
+CLOUD:Amazon:ap-east-2,Amazon,ap-east-2,Taipei,TWN,DC005107,Taipei,7,1.0,Amazon 自有/租用设施，距区域城市 Taipei ≤150 km,中
+CLOUD:Amazon:ap-northeast-1,Amazon,ap-northeast-1,Tokyo,JPN,DC005251,Tokyo,4,0.5,Amazon 自有/租用设施，距区域城市 Tokyo ≤150 km,中
+CLOUD:Amazon:ap-northeast-1,Amazon,ap-northeast-1,Tokyo,JPN,DC022021,AWS Asia Pacific (Tokyo),0,0.5,Amazon 自有/租用设施，距区域城市 Tokyo ≤150 km,中
+CLOUD:Amazon:ap-northeast-2,Amazon,ap-northeast-2,Seoul,KOR,DC021723,AWS Incheon AI Data Center,27,0.5,Amazon 自有/租用设施，距区域城市 Seoul ≤150 km,中
+CLOUD:Amazon:ap-northeast-2,Amazon,ap-northeast-2,Seoul,KOR,DC022027,AWS Asia Pacific (Seoul),0,0.5,Amazon 自有/租用设施，距区域城市 Seoul ≤150 km,中
+CLOUD:Amazon:ap-northeast-3,Amazon,ap-northeast-3,Osaka,JPN,DC022020,AWS Asia Pacific (Osaka),0,1.0,Amazon 自有/租用设施，距区域城市 Osaka ≤150 km,中
+CLOUD:Amazon:ap-south-1,Amazon,ap-south-1,Mumbai,IND,DC022012,AWS Asia Pacific (Mumbai),0,1.0,Amazon 自有/租用设施，距区域城市 Mumbai ≤150 km,中
+CLOUD:Amazon:ap-south-2,Amazon,ap-south-2,Hyderabad,IND,DC021902,AWS Asia Pacific (Hyderabad) Expansion,14,1.0,Amazon 自有/租用设施，距区域城市 Hyderabad ≤150 km,中
+CLOUD:Amazon:ap-southeast-1,Amazon,ap-southeast-1,Singapore,SGP,DC012943,AWS SIN - 20 Loyang,17,0.5,Amazon 自有/租用设施，距区域城市 Singapore ≤150 km,中
+CLOUD:Amazon:ap-southeast-1,Amazon,ap-southeast-1,Singapore,SGP,DC022035,AWS Asia Pacific (Singapore),0,0.5,Amazon 自有/租用设施，距区域城市 Singapore ≤150 km,中
+CLOUD:Amazon:ap-southeast-2,Amazon,ap-southeast-2,Sydney,AUS,DC005040,Sydney 1,12,0.0833,Amazon 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Amazon:ap-southeast-2,Amazon,ap-southeast-2,Sydney,AUS,DC005050,DigiCo SYD1,1,0.0833,Amazon 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Amazon:ap-southeast-2,Amazon,ap-southeast-2,Sydney,AUS,DC007668,AWS 1 William A,33,0.0833,Amazon 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Amazon:ap-southeast-2,Amazon,ap-southeast-2,Sydney,AUS,DC007673,AWS 148 Turner,33,0.0833,Amazon 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Amazon:ap-southeast-2,Amazon,ap-southeast-2,Sydney,AUS,DC007680,AWS 146 Turner,33,0.0833,Amazon 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Amazon:ap-southeast-2,Amazon,ap-southeast-2,Sydney,AUS,DC007681,AWS 42A Bluett,33,0.0833,Amazon 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Amazon:ap-southeast-2,Amazon,ap-southeast-2,Sydney,AUS,DC007682,AWS 1 William B,33,0.0833,Amazon 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Amazon:ap-southeast-2,Amazon,ap-southeast-2,Sydney,AUS,DC007683,AWS 11-17 Khartoum Rd,13,0.0833,Amazon 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Amazon:ap-southeast-2,Amazon,ap-southeast-2,Sydney,AUS,DC007684,AWS 10 Eastern Creek Dr,35,0.0833,Amazon 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Amazon:ap-southeast-2,Amazon,ap-southeast-2,Sydney,AUS,DC008933,SYD51,33,0.0833,Amazon 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Amazon:ap-southeast-2,Amazon,ap-southeast-2,Sydney,AUS,DC012100,AWS Asia Pacific (Sydney) Region Data Centre,45,0.0833,Amazon 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Amazon:ap-southeast-2,Amazon,ap-southeast-2,Sydney,AUS,DC012123,Fujitsu Western Sydney Data Centre,27,0.0833,Amazon 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Amazon:ap-southeast-3,Amazon,ap-southeast-3,Jakarta,IDN,DC017567,Amazon Web Services,49,0.25,Amazon 自有/租用设施，距区域城市 Jakarta ≤150 km,中
+CLOUD:Amazon:ap-southeast-3,Amazon,ap-southeast-3,Jakarta,IDN,DC017572,Amazon Web Services,42,0.25,Amazon 自有/租用设施，距区域城市 Jakarta ≤150 km,中
+CLOUD:Amazon:ap-southeast-3,Amazon,ap-southeast-3,Jakarta,IDN,DC017576,Amazon Web Services,61,0.25,Amazon 自有/租用设施，距区域城市 Jakarta ≤150 km,中
+CLOUD:Amazon:ap-southeast-3,Amazon,ap-southeast-3,Jakarta,IDN,DC022005,AWS Asia Pacific (Jakarta),0,0.25,Amazon 自有/租用设施，距区域城市 Jakarta ≤150 km,中
+CLOUD:Amazon:ap-southeast-4,Amazon,ap-southeast-4,Melbourne,AUS,DC007662,AWS 54-80 Ferris Rd,34,0.25,Amazon 自有/租用设施，距区域城市 Melbourne ≤150 km,中
+CLOUD:Amazon:ap-southeast-4,Amazon,ap-southeast-4,Melbourne,AUS,DC007663,AWS 55 Donnybrook Rd,30,0.25,Amazon 自有/租用设施，距区域城市 Melbourne ≤150 km,中
+CLOUD:Amazon:ap-southeast-4,Amazon,ap-southeast-4,Melbourne,AUS,DC007664,AWS 22 Delivery Drive,18,0.25,Amazon 自有/租用设施，距区域城市 Melbourne ≤150 km,中
+CLOUD:Amazon:ap-southeast-4,Amazon,ap-southeast-4,Melbourne,AUS,DC021972,AWS Asia Pacific (Melbourne),0,0.25,Amazon 自有/租用设施，距区域城市 Melbourne ≤150 km,中
+CLOUD:Amazon:ap-southeast-5,Amazon,ap-southeast-5,Kuala Lumpur,MYS,DC021857,AWS Asia Pacific (Malaysia) Region,0,1.0,Amazon 自有/租用设施，距区域城市 Kuala Lumpur ≤150 km,中
+CLOUD:Amazon:ap-southeast-6,Amazon,ap-southeast-6,Auckland,NZL,DC017536,Amazon Web Services Data Centre,15,1.0,Amazon 自有/租用设施，距区域城市 Auckland ≤150 km,中
+CLOUD:Amazon:ap-southeast-7,Amazon,ap-southeast-7,Bangkok,THA,,,,,数据集中没有 Amazon 在 THA 的设施,
+CLOUD:Amazon:ca-central-1,Amazon,ca-central-1,Montreal,CAN,DC007689,AWS YUL 1790 Lionel-Boulet A,20,0.5,Amazon 自有/租用设施，距区域城市 Montreal ≤150 km,中
+CLOUD:Amazon:ca-central-1,Amazon,ca-central-1,Montreal,CAN,DC021977,AWS Canada (Central),2,0.5,Amazon 自有/租用设施，距区域城市 Montreal ≤150 km,中
+CLOUD:Amazon:ca-west-1,Amazon,ca-west-1,Calgary,CAN,DC021978,AWS Canada West (Calgary),6,1.0,Amazon 自有/租用设施，距区域城市 Calgary ≤150 km,中
+CLOUD:Amazon:cn-north-1,Amazon,cn-north-1,Beijing,CHN,DC000781,Beijing,1,1.0,Amazon 自有/租用设施，距区域城市 Beijing ≤150 km,中
+CLOUD:Amazon:cn-northwest-1,Amazon,cn-northwest-1,Ningxia (Zhongwei),CHN,DC003832,Ningxia,43,1.0,Amazon 自有/租用设施，距区域城市 Ningxia (Zhongwei) ≤150 km,中
+CLOUD:Amazon:eu-central-1,Amazon,eu-central-1,Frankfurt,DEU,DC002158,Frankfurt 1,0,0.2,Amazon 自有/租用设施，距区域城市 Frankfurt ≤150 km,中
+CLOUD:Amazon:eu-central-1,Amazon,eu-central-1,Frankfurt,DEU,DC002172,Frankfurt 3,22,0.2,Amazon 自有/租用设施，距区域城市 Frankfurt ≤150 km,中
+CLOUD:Amazon:eu-central-1,Amazon,eu-central-1,Frankfurt,DEU,DC002182,Frankfurt 9,0,0.2,Amazon 自有/租用设施，距区域城市 Frankfurt ≤150 km,中
+CLOUD:Amazon:eu-central-1,Amazon,eu-central-1,Frankfurt,DEU,DC010988,FRA50,4,0.2,Amazon 自有/租用设施，距区域城市 Frankfurt ≤150 km,中
+CLOUD:Amazon:eu-central-1,Amazon,eu-central-1,Frankfurt,DEU,DC021985,AWS Europe (Frankfurt),0,0.2,Amazon 自有/租用设施，距区域城市 Frankfurt ≤150 km,中
+CLOUD:Amazon:eu-central-2,Amazon,eu-central-2,Zurich,CHE,DC021981,AWS Europe (Zurich),1,1.0,Amazon 自有/租用设施，距区域城市 Zurich ≤150 km,中
+CLOUD:Amazon:eu-north-1,Amazon,eu-north-1,Stockholm,SWE,DC002835,Katrineholm,113,0.1429,Amazon 自有/租用设施，距区域城市 Stockholm ≤150 km,中
+CLOUD:Amazon:eu-north-1,Amazon,eu-north-1,Stockholm,SWE,DC005437,Vasteras,92,0.1429,Amazon 自有/租用设施，距区域城市 Stockholm ≤150 km,中
+CLOUD:Amazon:eu-north-1,Amazon,eu-north-1,Stockholm,SWE,DC007397,AWS Eskilstuna,89,0.1429,Amazon 自有/租用设施，距区域城市 Stockholm ≤150 km,中
+CLOUD:Amazon:eu-north-1,Amazon,eu-north-1,Stockholm,SWE,DC016515,AWS eu-north-1 Availability Zone V,91,0.1429,Amazon 自有/租用设施，距区域城市 Stockholm ≤150 km,中
+CLOUD:Amazon:eu-north-1,Amazon,eu-north-1,Stockholm,SWE,DC016599,AWS eu-north-1 Availability Zone K,111,0.1429,Amazon 自有/租用设施，距区域城市 Stockholm ≤150 km,中
+CLOUD:Amazon:eu-north-1,Amazon,eu-north-1,Stockholm,SWE,DC016615,AWS eu-north-1 Availability Zone E,78,0.1429,Amazon 自有/租用设施，距区域城市 Stockholm ≤150 km,中
+CLOUD:Amazon:eu-north-1,Amazon,eu-north-1,Stockholm,SWE,DC022033,AWS Europe (Stockholm),0,0.1429,Amazon 自有/租用设施，距区域城市 Stockholm ≤150 km,中
+CLOUD:Amazon:eu-south-1,Amazon,eu-south-1,Milan,ITA,DC022016,AWS Europe (Milan),0,1.0,Amazon 自有/租用设施，距区域城市 Milan ≤150 km,中
+CLOUD:Amazon:eu-south-2,Amazon,eu-south-2,Zaragoza (Aragon),ESP,DC016658,Amazon Web Services,16,0.25,Amazon 自有/租用设施，距区域城市 Zaragoza (Aragon) ≤150 km,中
+CLOUD:Amazon:eu-south-2,Amazon,eu-south-2,Zaragoza (Aragon),ESP,DC016682,Amazon Data Services Spain S.L.U.,62,0.25,Amazon 自有/租用设施，距区域城市 Zaragoza (Aragon) ≤150 km,中
+CLOUD:Amazon:eu-south-2,Amazon,eu-south-2,Zaragoza (Aragon),ESP,DC021841,AWS Aragon AI Campus,15,0.25,Amazon 自有/租用设施，距区域城市 Zaragoza (Aragon) ≤150 km,中
+CLOUD:Amazon:eu-south-2,Amazon,eu-south-2,Zaragoza (Aragon),ESP,DC021992,AWS Europe (Spain),0,0.25,Amazon 自有/租用设施，距区域城市 Zaragoza (Aragon) ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC001875,Dublin,0,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC001890,Dublin 2,7,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC001895,Dublin 3,0,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC005115,Tallaght,0,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016015,Amazon Web Services,9,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016028,Amazon Web Services,9,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016029,Amazon Web Services,9,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016030,Amazon Web Services,9,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016047,Amazon Web Services DUB10/50/51,6,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016050,Amazon Web Services,6,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016089,Amazon Web Services,7,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016424,Amazon Dublin Mulhuddart Campus,11,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016473,Amazon Web Services,9,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016480,Amazon Web Services,7,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016484,Amazon Web Services,8,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016608,Amazon Web Services,11,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016664,Amazon Web Services,7,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016694,Amazon Web Services,7,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016695,Amazon Web Services,7,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016697,Amazon Web Services,11,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016698,Amazon Web Services,11,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC016705,Amazon Web Services,40,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-1,Amazon,eu-west-1,Dublin,IRL,DC022007,AWS Europe (Ireland),0,0.0435,Amazon 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Amazon:eu-west-2,Amazon,eu-west-2,London,GBR,DC014833,Swindon,113,0.2,Amazon 自有/租用设施，距区域城市 London ≤150 km,中
+CLOUD:Amazon:eu-west-2,Amazon,eu-west-2,London,GBR,DC016727,Amazon Web Services,46,0.2,Amazon 自有/租用设施，距区域城市 London ≤150 km,中
+CLOUD:Amazon:eu-west-2,Amazon,eu-west-2,London,GBR,DC016793,AWS Didcot Data Centre,79,0.2,Amazon 自有/租用设施，距区域城市 London ≤150 km,中
+CLOUD:Amazon:eu-west-2,Amazon,eu-west-2,London,GBR,DC021998,AWS Europe (London),1,0.2,Amazon 自有/租用设施，距区域城市 London ≤150 km,中
+CLOUD:Amazon:eu-west-2,Amazon,eu-west-2,London,GBR,DC023174,Iver,26,0.2,Amazon 自有/租用设施，距区域城市 London ≤150 km,中
+CLOUD:Amazon:eu-west-3,Amazon,eu-west-3,Paris,FRA,DC021995,AWS Europe (Paris),0,1.0,Amazon 自有/租用设施，距区域城市 Paris ≤150 km,中
+CLOUD:Amazon:il-central-1,Amazon,il-central-1,Tel Aviv,ISR,DC022009,AWS Israel (Tel Aviv),1,1.0,Amazon 自有/租用设施，距区域城市 Tel Aviv ≤150 km,中
+CLOUD:Amazon:me-central-1,Amazon,me-central-1,Abu Dhabi/Dubai,ARE,DC016691,Amazon Web Services,89,0.25,Amazon 自有/租用设施，距区域城市 Abu Dhabi/Dubai ≤150 km,中
+CLOUD:Amazon:me-central-1,Amazon,me-central-1,Abu Dhabi/Dubai,ARE,DC016936,Amazon Web Services,22,0.25,Amazon 自有/租用设施，距区域城市 Abu Dhabi/Dubai ≤150 km,中
+CLOUD:Amazon:me-central-1,Amazon,me-central-1,Abu Dhabi/Dubai,ARE,DC016937,Amazon Web Services,47,0.25,Amazon 自有/租用设施，距区域城市 Abu Dhabi/Dubai ≤150 km,中
+CLOUD:Amazon:me-central-1,Amazon,me-central-1,Abu Dhabi/Dubai,ARE,DC021970,AWS Middle East (UAE),123,0.25,Amazon 自有/租用设施，距区域城市 Abu Dhabi/Dubai ≤150 km,中
+CLOUD:Amazon:me-south-1,Amazon,me-south-1,Manama,BHR,DC007685,AWS BAH Askar Road 5156,18,0.1667,Amazon 自有/租用设施，距区域城市 Manama ≤150 km,中
+CLOUD:Amazon:me-south-1,Amazon,me-south-1,Manama,BHR,DC007686,AWS BAH 1440 Road 1429,11,0.1667,Amazon 自有/租用设施，距区域城市 Manama ≤150 km,中
+CLOUD:Amazon:me-south-1,Amazon,me-south-1,Manama,BHR,DC007687,AWS BAH Zallaq,22,0.1667,Amazon 自有/租用设施，距区域城市 Manama ≤150 km,中
+CLOUD:Amazon:me-south-1,Amazon,me-south-1,Manama,BHR,DC016623,Amazon Web Services,14,0.1667,Amazon 自有/租用设施，距区域城市 Manama ≤150 km,中
+CLOUD:Amazon:me-south-1,Amazon,me-south-1,Manama,BHR,DC016857,Amazon Web Services,22,0.1667,Amazon 自有/租用设施，距区域城市 Manama ≤150 km,中
+CLOUD:Amazon:me-south-1,Amazon,me-south-1,Manama,BHR,DC021879,AWS Middle East (Bahrain) Region,18,0.1667,Amazon 自有/租用设施，距区域城市 Manama ≤150 km,中
+CLOUD:Amazon:mx-central-1,Amazon,mx-central-1,Queretaro,MEX,DC015774,Amazon AWS Querétaro,20,1.0,Amazon 自有/租用设施，距区域城市 Queretaro ≤150 km,中
+CLOUD:Amazon:sa-east-1,Amazon,sa-east-1,Sao Paulo,BRA,DC004398,Rio de Janeiro,360,1.0,Amazon 在 BRA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC000235,43790 Devin Shafron Dr,0,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC000237,IAD24,4,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC000318,7505 Mason King Court,28,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC000595,Ashburn,0,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC003187,43831 DEVIN SHAFRON DR,4,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC004930,Sterling,6,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC005783,Amazon AWS - 2300 Coates Road,5,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC005988,GI TC 7510 MASON KING CT LLC (Amazon),28,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC005995,Amazon AWS IAD - 8180 Bethlehem,29,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006005,Amazon AWS IAD - 8190 Bethlehem,29,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006043,22370 KIPPER DR AWS,7,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006050,Fadeley Campus,10,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006095,Amazon AWS IAD - Import Campus,5,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006125,Amazon AWS IAD - 44854 Interconnection,4,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006141,Amazon IAD-668,5,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006147,Renaissance Technology Park,13,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006193,21641 CHARLES VIEW DR,5,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006194,22945 INTERNATIONAL DR AWS,8,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006202,Amazon AWS IAD - 45950 Pathfinder,9,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006216,Amazon AWS IAD - 23845 Erins,9,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006227,Amazon IAD-285,5,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006245,Amazon AWS IAD - Mattermeade Campus,111,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006280,AWS Westfax A,16,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006304,Amazon AWS IAD - 15445 John Marshall,29,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC006335,Sutton Bay,14,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC007728,North Creek Tech Campus,126,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC007734,Birchwood AWS,87,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC007753,Wilderness Crossing,81,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC007813,Mattameade Tech Campus,102,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC007864,Cosner Tech Campus,93,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008350,Louisa County Campus 3,120,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008417,DC 11 DE LLC (Amazon),29,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008423,24244 QUAIL RIDGE LN,12,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008424,DC 12 14 DE LLC (Amazon),30,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008427,MANASSAS TECHNOLOGY PARTNERS LLC (Amazon),28,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008430,Thomasson Barn Rd. Campus,33,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008432,Innovation Drive (IAD‐104/105/106 cluster),33,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008434,Freedom Center Blvd. / Hornbaker corridor,31,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008437,Tanner Way campus (IAD‐101/102/103/100),34,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008442,IAD 18 AMAZON,14,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008444,AWS IAD61-IAD63 South Riding,14,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008445,AWS H&M Property,13,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008488,22350 KIPPER DR AWS,7,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008496,Perspecta Datacenter Campus,14,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008500,MARIES TECH PARK LLC,6,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008657,Marvell Development Data Center,75,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008658,Lake Anna Tech Campus,114,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008670,Warrenton Amazon Data Center,43,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008678,Gainsville Campus,29,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008689,42139 REEDS FARM LN,12,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008714,Northwoods Property,7,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008725,Carter's Store Tech Campus,94,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008726,AVION DATA CENTER,15,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008733,Parsons Business Park (Dumfries Rd.),44,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008736,Summit Crossing Tech Campus,95,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008746,Loudoun Commerce Center,7,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008747,Manekin Plaza,7,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008748,Old Potomac Church Data Center,70,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008750,AWS Loisdale Station,42,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008780,Amazon Bristow Data Center,31,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC008912,AWS Calvert Cliffs Data Center Campus,113,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC015768,Amazon IAD-667,5,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC020397,Bridgefield Tech Center,2,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC020399,Amazon Devlin Technology Park,36,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC020458,North Creek Technology Campus (NCTC),123,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-1,Amazon,us-east-1,Ashburn (N. Virginia),USA,DC022039,AWS US East (N. Virginia),5,0.0152,Amazon 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC002464,Hilliard,16,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC003752,New Albany,21,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC003956,Orange Township,26,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC007188,Industrial Parkway Campus,27,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC007189,Crosby Campus,23,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC007193,Scioto Campus,12,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC008646,AWS Sunbury,32,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC008761,Amazon Project Cosmos.,40,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC008857,Amazon Project Galaxy,107,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC009608,Cosgray Campus,18,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC015424,Amazon Web Services Datacenter Complex,26,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC015467,Amazon Web Services  CMH50,26,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC015607,Amazon Web Services  CMH53,26,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC015608,Amazon Web Services CMH56,26,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC015609,Amazon Web Services  CMH59,26,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC015682,Amazon Web Services CMH62,26,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC015683,,25,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC020452,"AWS Project Galaxy — Sidney, OH",105,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC020456,AWS Fayette County (Jefferson Township),59,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC020462,AWS Project Cosmos,43,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC020464,AWS Trenton / Madison–St. Clair Township Campus,136,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC020468,AWS Wilmington Data Center Campus,91,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-east-2,Amazon,us-east-2,Columbus (Ohio),USA,DC022040,AWS US East (Ohio),4,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC002464,Hilliard,16,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC003752,New Albany,21,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC003956,Orange Township,26,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC007188,Industrial Parkway Campus,27,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC007189,Crosby Campus,23,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC007193,Scioto Campus,12,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC008646,AWS Sunbury,32,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC008761,Amazon Project Cosmos.,40,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC008857,Amazon Project Galaxy,107,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC009608,Cosgray Campus,18,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC015424,Amazon Web Services Datacenter Complex,26,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC015467,Amazon Web Services  CMH50,26,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC015607,Amazon Web Services  CMH53,26,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC015608,Amazon Web Services CMH56,26,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC015609,Amazon Web Services  CMH59,26,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC015682,Amazon Web Services CMH62,26,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC015683,,25,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC020452,"AWS Project Galaxy — Sidney, OH",105,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC020456,AWS Fayette County (Jefferson Township),59,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC020462,AWS Project Cosmos,43,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC020464,AWS Trenton / Madison–St. Clair Township Campus,136,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC020468,AWS Wilmington Data Center Campus,91,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-east-1,Amazon,us-gov-east-1,Columbus (GovCloud),USA,DC022040,AWS US East (Ohio),4,0.0435,Amazon 自有/租用设施，距区域城市 Columbus (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-gov-west-1,Amazon,us-gov-west-1,Oregon (GovCloud),USA,DC022042,AWS US West (Oregon),13,1.0,Amazon 自有/租用设施，距区域城市 Oregon (GovCloud) ≤150 km,中
+CLOUD:Amazon:us-west-1,Amazon,us-west-1,San Jose (N. California),USA,DC007709,Gilroy,46,0.1667,Amazon 自有/租用设施，距区域城市 San Jose (N. California) ≤150 km,中
+CLOUD:Amazon:us-west-1,Amazon,us-west-1,San Jose (N. California),USA,DC008116,Amazon Gilroy Data Center,46,0.1667,Amazon 自有/租用设施，距区域城市 San Jose (N. California) ≤150 km,中
+CLOUD:Amazon:us-west-1,Amazon,us-west-1,San Jose (N. California),USA,DC020403,Amazon Data Center SF011 (26415 Corporate Avenue),37,0.1667,Amazon 自有/租用设施，距区域城市 San Jose (N. California) ≤150 km,中
+CLOUD:Amazon:us-west-1,Amazon,us-west-1,San Jose (N. California),USA,DC020404,Amazon Data Center SF09 (26464 Corporate Avenue),37,0.1667,Amazon 自有/租用设施，距区域城市 San Jose (N. California) ≤150 km,中
+CLOUD:Amazon:us-west-1,Amazon,us-west-1,San Jose (N. California),USA,DC021916,AWS Silicon Valley us-west-1 Campus,8,0.1667,Amazon 自有/租用设施，距区域城市 San Jose (N. California) ≤150 km,中
+CLOUD:Amazon:us-west-1,Amazon,us-west-1,San Jose (N. California),USA,DC022041,AWS US West (N. California),20,0.1667,Amazon 自有/租用设施，距区域城市 San Jose (N. California) ≤150 km,中
+CLOUD:Amazon:us-west-2,Amazon,us-west-2,Boardman (Oregon),USA,DC000897,Boardman,4,0.1,Amazon 自有/租用设施，距区域城市 Boardman (Oregon) ≤150 km,中
+CLOUD:Amazon:us-west-2,Amazon,us-west-2,Boardman (Oregon),USA,DC003363,McNary,35,0.1,Amazon 自有/租用设施，距区域城市 Boardman (Oregon) ≤150 km,中
+CLOUD:Amazon:us-west-2,Amazon,us-west-2,Boardman (Oregon),USA,DC005378,Umatilla,30,0.1,Amazon 自有/租用设施，距区域城市 Boardman (Oregon) ≤150 km,中
+CLOUD:Amazon:us-west-2,Amazon,us-west-2,Boardman (Oregon),USA,DC008363,Amazon: PDX80,26,0.1,Amazon 自有/租用设施，距区域城市 Boardman (Oregon) ≤150 km,中
+CLOUD:Amazon:us-west-2,Amazon,us-west-2,Boardman (Oregon),USA,DC008468,Amazon Web Services Mallory,6,0.1,Amazon 自有/租用设施，距区域城市 Boardman (Oregon) ≤150 km,中
+CLOUD:Amazon:us-west-2,Amazon,us-west-2,Boardman (Oregon),USA,DC015851,,13,0.1,Amazon 自有/租用设施，距区域城市 Boardman (Oregon) ≤150 km,中
+CLOUD:Amazon:us-west-2,Amazon,us-west-2,Boardman (Oregon),USA,DC020447,AWS Arlington Data Center Campus,41,0.1,Amazon 自有/租用设施，距区域城市 Boardman (Oregon) ≤150 km,中
+CLOUD:Amazon:us-west-2,Amazon,us-west-2,Boardman (Oregon),USA,DC020455,AWS Hermiston Data Center Campuses,32,0.1,Amazon 自有/租用设施，距区域城市 Boardman (Oregon) ≤150 km,中
+CLOUD:Amazon:us-west-2,Amazon,us-west-2,Boardman (Oregon),USA,DC020459,AWS PDX 154 (Boardman Airport Campus),9,0.1,Amazon 自有/租用设施，距区域城市 Boardman (Oregon) ≤150 km,中
+CLOUD:Amazon:us-west-2,Amazon,us-west-2,Boardman (Oregon),USA,DC020465,AWS Wallula Gap Campus,66,0.1,Amazon 自有/租用设施，距区域城市 Boardman (Oregon) ≤150 km,中
+CLOUD:Google:africa-south1,Google,africa-south1,Johannesburg,ZAF,DC022054,Google Cloud africa-south1,0,1.0,Google 自有/租用设施，距区域城市 Johannesburg ≤150 km,中
+CLOUD:Google:asia-east1,Google,asia-east1,Changhua County,TWN,DC001224,Changhua,13,0.5,Google 自有/租用设施，距区域城市 Changhua County ≤150 km,中
+CLOUD:Google:asia-east1,Google,asia-east1,Changhua County,TWN,DC022038,Google Cloud asia-east1,0,0.5,Google 自有/租用设施，距区域城市 Changhua County ≤150 km,中
+CLOUD:Google:asia-east2,Google,asia-east2,Hong Kong,HKG,DC022004,Google Cloud asia-east2,0,1.0,Google 自有/租用设施，距区域城市 Hong Kong ≤150 km,中
+CLOUD:Google:asia-northeast1,Google,asia-northeast1,Tokyo,JPN,DC007355,Inzai,43,0.3333,Google 自有/租用设施，距区域城市 Tokyo ≤150 km,中
+CLOUD:Google:asia-northeast1,Google,asia-northeast1,Tokyo,JPN,DC021862,Google Inzai Data Center,40,0.3333,Google 自有/租用设施，距区域城市 Tokyo ≤150 km,中
+CLOUD:Google:asia-northeast1,Google,asia-northeast1,Tokyo,JPN,DC022023,Google Cloud asia-northeast1,0,0.3333,Google 自有/租用设施，距区域城市 Tokyo ≤150 km,中
+CLOUD:Google:asia-northeast2,Google,asia-northeast2,Osaka,JPN,DC022024,Google Cloud asia-northeast2,0,1.0,Google 自有/租用设施，距区域城市 Osaka ≤150 km,中
+CLOUD:Google:asia-northeast3,Google,asia-northeast3,Seoul,KOR,DC022028,Google Cloud asia-northeast3,0,1.0,Google 自有/租用设施，距区域城市 Seoul ≤150 km,中
+CLOUD:Google:asia-south1,Google,asia-south1,Mumbai,IND,DC022014,Google Cloud asia-south1,0,1.0,Google 自有/租用设施，距区域城市 Mumbai ≤150 km,中
+CLOUD:Google:asia-south2,Google,asia-south2,Delhi,IND,DC022015,Google Cloud asia-south2,0,1.0,Google 自有/租用设施，距区域城市 Delhi ≤150 km,中
+CLOUD:Google:asia-southeast1,Google,asia-southeast1,Jurong West,SGP,DC004771,Singapore,17,0.2,Google 自有/租用设施，距区域城市 Jurong West ≤150 km,中
+CLOUD:Google:asia-southeast1,Google,asia-southeast1,Jurong West,SGP,DC012992,Jurong West Campus,1,0.2,Google 自有/租用设施，距区域城市 Jurong West ≤150 km,中
+CLOUD:Google:asia-southeast1,Google,asia-southeast1,Jurong West,SGP,DC012995,Lok Yang Data Center,2,0.2,Google 自有/租用设施，距区域城市 Jurong West ≤150 km,中
+CLOUD:Google:asia-southeast1,Google,asia-southeast1,Jurong West,SGP,DC017349,,1,0.2,Google 自有/租用设施，距区域城市 Jurong West ≤150 km,中
+CLOUD:Google:asia-southeast1,Google,asia-southeast1,Jurong West,SGP,DC022037,Google Cloud asia-southeast1,12,0.2,Google 自有/租用设施，距区域城市 Jurong West ≤150 km,中
+CLOUD:Google:asia-southeast2,Google,asia-southeast2,Jakarta,IDN,DC022006,Google Cloud asia-southeast2,0,1.0,Google 自有/租用设施，距区域城市 Jakarta ≤150 km,中
+CLOUD:Google:asia-southeast3,Google,asia-southeast3,Bangkok,THA,DC021728,Google Chonburi Data Center,110,1.0,Google 自有/租用设施，距区域城市 Bangkok ≤150 km,中
+CLOUD:Google:australia-southeast1,Google,australia-southeast1,Sydney,AUS,DC021974,Google Cloud australia-southeast1,0,1.0,Google 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Google:australia-southeast2,Google,australia-southeast2,Melbourne,AUS,DC021975,Google Cloud australia-southeast2,0,1.0,Google 自有/租用设施，距区域城市 Melbourne ≤150 km,中
+CLOUD:Google:europe-central2,Google,europe-central2,Warsaw,POL,,,,,数据集中没有 Google 在 POL 的设施,
+CLOUD:Google:europe-north1,Google,europe-north1,Hamina,FIN,DC002389,Hamina,5,0.2,Google 自有/租用设施，距区域城市 Hamina ≤150 km,中
+CLOUD:Google:europe-north1,Google,europe-north1,Hamina,FIN,DC016350,Google,6,0.2,Google 自有/租用设施，距区域城市 Hamina ≤150 km,中
+CLOUD:Google:europe-north1,Google,europe-north1,Hamina,FIN,DC016351,Google Haminan palvelinkeskus,6,0.2,Google 自有/租用设施，距区域城市 Hamina ≤150 km,中
+CLOUD:Google:europe-north1,Google,europe-north1,Hamina,FIN,DC016843,,6,0.2,Google 自有/租用设施，距区域城市 Hamina ≤150 km,中
+CLOUD:Google:europe-north1,Google,europe-north1,Hamina,FIN,DC021994,Google Cloud europe-north1,1,0.2,Google 自有/租用设施，距区域城市 Hamina ≤150 km,中
+CLOUD:Google:europe-north2,Google,europe-north2,Stockholm,SWE,,,,,数据集中没有 Google 在 SWE 的设施,
+CLOUD:Google:europe-southwest1,Google,europe-southwest1,Madrid,ESP,DC021993,Google Cloud europe-southwest1,0,1.0,Google 自有/租用设施，距区域城市 Madrid ≤150 km,中
+CLOUD:Google:europe-west1,Google,europe-west1,St. Ghislain,BEL,DC004503,Saint-Ghislain,3,0.3333,Google 自有/租用设施，距区域城市 St. Ghislain ≤150 km,中
+CLOUD:Google:europe-west1,Google,europe-west1,St. Ghislain,BEL,DC016954,Google Datacenter,54,0.3333,Google 自有/租用设施，距区域城市 St. Ghislain ≤150 km,中
+CLOUD:Google:europe-west1,Google,europe-west1,St. Ghislain,BEL,DC021976,Google Cloud europe-west1,2,0.3333,Google 自有/租用设施，距区域城市 St. Ghislain ≤150 km,中
+CLOUD:Google:europe-west10,Google,europe-west10,Berlin,DEU,DC021989,Google Cloud europe-west10,0,1.0,Google 自有/租用设施，距区域城市 Berlin ≤150 km,中
+CLOUD:Google:europe-west12,Google,europe-west12,Turin,ITA,DC022018,Google Cloud europe-west12,0,0.5,Google 自有/租用设施，距区域城市 Turin ≤150 km,中
+CLOUD:Google:europe-west12,Google,europe-west12,Turin,ITA,DC022019,Google Cloud europe-west8,125,0.5,Google 自有/租用设施，距区域城市 Turin ≤150 km,中
+CLOUD:Google:europe-west2,Google,europe-west2,London,GBR,DC007670,Waltham Cross,21,0.5,Google 自有/租用设施，距区域城市 London ≤150 km,中
+CLOUD:Google:europe-west2,Google,europe-west2,London,GBR,DC022000,Google Cloud europe-west2,1,0.5,Google 自有/租用设施，距区域城市 London ≤150 km,中
+CLOUD:Google:europe-west3,Google,europe-west3,Frankfurt,DEU,DC007688,Hanau,21,0.5,Google 自有/租用设施，距区域城市 Frankfurt ≤150 km,中
+CLOUD:Google:europe-west3,Google,europe-west3,Frankfurt,DEU,DC021990,Google Cloud europe-west3,0,0.5,Google 自有/租用设施，距区域城市 Frankfurt ≤150 km,中
+CLOUD:Google:europe-west4,Google,europe-west4,Eemshaven,NLD,DC001967,Eemshaven,3,0.25,Google 自有/租用设施，距区域城市 Eemshaven ≤150 km,中
+CLOUD:Google:europe-west4,Google,europe-west4,Eemshaven,NLD,DC001968,Eemshaven,3,0.25,Google 自有/租用设施，距区域城市 Eemshaven ≤150 km,中
+CLOUD:Google:europe-west4,Google,europe-west4,Eemshaven,NLD,DC015267,Middenmeer,140,0.25,Google 自有/租用设施，距区域城市 Eemshaven ≤150 km,中
+CLOUD:Google:europe-west4,Google,europe-west4,Eemshaven,NLD,DC022030,Google Cloud europe-west4,1,0.25,Google 自有/租用设施，距区域城市 Eemshaven ≤150 km,中
+CLOUD:Google:europe-west6,Google,europe-west6,Zurich,CHE,,,,,数据集中没有 Google 在 CHE 的设施,
+CLOUD:Google:europe-west8,Google,europe-west8,Milan,ITA,DC022018,Google Cloud europe-west12,125,0.5,Google 自有/租用设施，距区域城市 Milan ≤150 km,中
+CLOUD:Google:europe-west8,Google,europe-west8,Milan,ITA,DC022019,Google Cloud europe-west8,0,0.5,Google 自有/租用设施，距区域城市 Milan ≤150 km,中
+CLOUD:Google:europe-west9,Google,europe-west9,Paris,FRA,DC021997,Google Cloud europe-west9,0,1.0,Google 自有/租用设施，距区域城市 Paris ≤150 km,中
+CLOUD:Google:me-central1,Google,me-central1,Doha,QAT,,,,,数据集中没有 Google 在 QAT 的设施,
+CLOUD:Google:me-central2,Google,me-central2,Dammam,SAU,,,,,数据集中没有 Google 在 SAU 的设施,
+CLOUD:Google:me-west1,Google,me-west1,Tel Aviv,ISR,DC022011,Google Cloud me-west1,1,1.0,Google 自有/租用设施，距区域城市 Tel Aviv ≤150 km,中
+CLOUD:Google:northamerica-northeast1,Google,northamerica-northeast1,Montreal,CAN,DC021980,Google Cloud northamerica-northeast1,2,1.0,Google 自有/租用设施，距区域城市 Montreal ≤150 km,中
+CLOUD:Google:northamerica-northeast2,Google,northamerica-northeast2,Toronto,CAN,DC021980,Google Cloud northamerica-northeast1,502,1.0,Google 在 CAN 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:northamerica-south1,Google,northamerica-south1,Queretaro,MEX,,,,,数据集中没有 Google 在 MEX 的设施,
+CLOUD:Google:southamerica-east1,Google,southamerica-east1,Sao Paulo,BRA,,,,,数据集中没有 Google 在 BRA 的设施,
+CLOUD:Google:southamerica-west1,Google,southamerica-west1,Santiago,CHL,DC004286,Quilicura,10,0.3333,Google 自有/租用设施，距区域城市 Santiago ≤150 km,中
+CLOUD:Google:southamerica-west1,Google,southamerica-west1,Santiago,CHL,DC021712,Google Cerrillos Data Center,7,0.3333,Google 自有/租用设施，距区域城市 Santiago ≤150 km,中
+CLOUD:Google:southamerica-west1,Google,southamerica-west1,Santiago,CHL,DC021983,Google Cloud southamerica-west1,0,0.3333,Google 自有/租用设施，距区域城市 Santiago ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC001517,Council Bluffs,7,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC005756,Google Midlothian - Bldg 1,11,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC007116,Google Omaha Campus,24,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC007118,Google Papillion Campus,18,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC007906,Council Bluffs Data Center - Campus 2 West,10,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC008010,Papillion Data Center - Phase 2,28,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC008023,Council Bluffs Data Center - Campus 2 East,10,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC008041,Papillion Data Center - Phase 1,28,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC008385,Omaha Campus - Phase 1,21,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC008386,Council Bluffs Data Center - Campus 1,4,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC008575,Lincoln Hyperscale Campus - Phase 2,77,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC008576,Lincoln Hyperscale Campus - Phase 1,77,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC008578,Omaha Campus - Phase 2,21,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC020868,Google Lincoln Data Center,77,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC020872,Google Nebraska AI Campus (proposed),97,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-central1,Google,us-central1,Council Bluffs (Iowa),USA,DC022048,Google Cloud us-central1,0,0.0625,Google 自有/租用设施，距区域城市 Council Bluffs (Iowa) ≤150 km,中
+CLOUD:Google:us-east1,Google,us-east1,Moncks Corner (S. Carolina),USA,DC000829,Berkeley County,16,0.1667,Google 自有/租用设施，距区域城市 Moncks Corner (S. Carolina) ≤150 km,中
+CLOUD:Google:us-east1,Google,us-east1,Moncks Corner (S. Carolina),USA,DC008411,Berkeley County (Moncks Corner) Campus,15,0.1667,Google 自有/租用设施，距区域城市 Moncks Corner (S. Carolina) ≤150 km,中
+CLOUD:Google:us-east1,Google,us-east1,Moncks Corner (S. Carolina),USA,DC008644,Dorchester County Google Center,39,0.1667,Google 自有/租用设施，距区域城市 Moncks Corner (S. Carolina) ≤150 km,中
+CLOUD:Google:us-east1,Google,us-east1,Moncks Corner (S. Carolina),USA,DC020878,Google Ridgeville Data Center (Project Dawson),31,0.1667,Google 自有/租用设施，距区域城市 Moncks Corner (S. Carolina) ≤150 km,中
+CLOUD:Google:us-east1,Google,us-east1,Moncks Corner (S. Carolina),USA,DC020883,Google Winding Woods Campus,53,0.1667,Google 自有/租用设施，距区域城市 Moncks Corner (S. Carolina) ≤150 km,中
+CLOUD:Google:us-east1,Google,us-east1,Moncks Corner (S. Carolina),USA,DC022049,Google Cloud us-east1,1,0.1667,Google 自有/租用设施，距区域城市 Moncks Corner (S. Carolina) ≤150 km,中
+CLOUD:Google:us-east4,Google,us-east4,Ashburn (N. Virginia),USA,DC006177,Google Arcola Campus,11,0.125,Google 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Google:us-east4,Google,us-east4,Ashburn (N. Virginia),USA,DC008693,Leesburg Gateway,8,0.125,Google 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Google:us-east4,Google,us-east4,Ashburn (N. Virginia),USA,DC008906,Google Stonewall Campus,4,0.125,Google 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Google:us-east4,Google,us-east4,Ashburn (N. Virginia),USA,DC008907,Google Bristow Campus,29,0.125,Google 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Google:us-east4,Google,us-east4,Ashburn (N. Virginia),USA,DC015692,Google Mango Farm,31,0.125,Google 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Google:us-east4,Google,us-east4,Ashburn (N. Virginia),USA,DC015795,Google Mango Farm Building 3,30,0.125,Google 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Google:us-east4,Google,us-east4,Ashburn (N. Virginia),USA,DC021836,Google Loudoun County (Ashburn),2,0.125,Google 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Google:us-east4,Google,us-east4,Ashburn (N. Virginia),USA,DC022050,Google Cloud us-east4,5,0.125,Google 自有/租用设施，距区域城市 Ashburn (N. Virginia) ≤150 km,中
+CLOUD:Google:us-east5,Google,us-east5,Columbus (Ohio),USA,DC007198,Google New Albany Data Center,16,0.0714,Google 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Google:us-east5,Google,us-east5,Columbus (Ohio),USA,DC007222,Google Lockbourne Data Center,11,0.0714,Google 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Google:us-east5,Google,us-east5,Columbus (Ohio),USA,DC007228,Google Lancaster Data Center,46,0.0714,Google 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Google:us-east5,Google,us-east5,Columbus (Ohio),USA,DC007268,Google Project BOSC,128,0.0714,Google 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Google:us-east5,Google,us-east5,Columbus (Ohio),USA,DC008400,Columbus Data Center - Phase 1,12,0.0714,Google 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Google:us-east5,Google,us-east5,Columbus (Ohio),USA,DC008402,New Albany Data Center - Phase 1,23,0.0714,Google 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Google:us-east5,Google,us-east5,Columbus (Ohio),USA,DC008405,Lancaster Data Center - Phase 1,37,0.0714,Google 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Google:us-east5,Google,us-east5,Columbus (Ohio),USA,DC008636,Columbus Data Center - Phase 2,12,0.0714,Google 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Google:us-east5,Google,us-east5,Columbus (Ohio),USA,DC008858,Google Lima Data Center,133,0.0714,Google 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Google:us-east5,Google,us-east5,Columbus (Ohio),USA,DC008878,Lancaster Data Center - Phase 2,37,0.0714,Google 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Google:us-east5,Google,us-east5,Columbus (Ohio),USA,DC015301,New Albany Data Center - Phase 3,27,0.0714,Google 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Google:us-east5,Google,us-east5,Columbus (Ohio),USA,DC015302,New Albany Data Center - Phase 2,23,0.0714,Google 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Google:us-east5,Google,us-east5,Columbus (Ohio),USA,DC020874,Project Dazzler,144,0.0714,Google 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Google:us-east5,Google,us-east5,Columbus (Ohio),USA,DC021918,Google New Albany Cloud Campus,23,0.0714,Google 自有/租用设施，距区域城市 Columbus (Ohio) ≤150 km,中
+CLOUD:Google:us-south1,Google,us-south1,Dallas,USA,DC008371,Midlothian Campus,45,0.3333,Google 自有/租用设施，距区域城市 Dallas ≤150 km,中
+CLOUD:Google:us-south1,Google,us-south1,Dallas,USA,DC008564,Sharka Data Center - Building 4,44,0.3333,Google 自有/租用设施，距区域城市 Dallas ≤150 km,中
+CLOUD:Google:us-south1,Google,us-south1,Dallas,USA,DC008568,Red Oak Campus,27,0.3333,Google 自有/租用设施，距区域城市 Dallas ≤150 km,中
+CLOUD:Google:us-west1,Google,us-west1,The Dalles (Oregon),USA,DC005195,The Dalles,3,0.3333,Google 自有/租用设施，距区域城市 The Dalles (Oregon) ≤150 km,中
+CLOUD:Google:us-west1,Google,us-west1,The Dalles (Oregon),USA,DC008360,The Dalles Data Center,4,0.3333,Google 自有/租用设施，距区域城市 The Dalles (Oregon) ≤150 km,中
+CLOUD:Google:us-west1,Google,us-west1,The Dalles (Oregon),USA,DC022051,Google Cloud us-west1,1,0.3333,Google 自有/租用设施，距区域城市 The Dalles (Oregon) ≤150 km,中
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC000030,Douglas County,3093,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC000040,111 8th Avenue,3936,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC000829,Berkeley County,3520,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC001517,Council Bluffs,2114,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC002724,Jackson County,2967,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC003038,Lenoir,3330,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC003356,Mayes County,2092,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC003513,Montgomery County,2812,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC005195,The Dalles,1311,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC005756,Google Midlothian - Bldg 1,2122,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC006101,Google Loudoun County Data Center 1,1399,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC006177,Google Arcola Campus,3649,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC006242,Google Project Loch,3649,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC006244,Google Project Skye,3643,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC006794,Google Project Mica Campus,2182,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC006949,Google Mesa Campus,617,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007116,Google Omaha Campus,2097,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007118,Google Papillion Campus,2103,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007198,Google New Albany Data Center,3191,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007222,Google Lockbourne Data Center,3175,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007228,Google Lancaster Data Center,3213,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007268,Google Project BOSC,3085,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007773,Google Monrovia Data Center,2880,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007776,Project Zodiac - Phase 2,3008,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007791,Project Cannoli,3149,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007804,Google Wilbarger County Data Center,1756,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007805,Meitner Data Center,1609,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007831,Cedar Rapids Data Center,2471,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007877,Project Zodiac - Phase 1,3008,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007880,Project Pyramid,2559,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007896,Imperial Valley AI Data Center,283,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC007906,Council Bluffs Data Center - Campus 2 West,2121,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008010,Papillion Data Center - Phase 2,2092,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008023,Council Bluffs Data Center - Campus 2 East,2121,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008041,Papillion Data Center - Phase 1,2093,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008101,Henderson Data Center,369,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008360,The Dalles Data Center,1312,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008362,Tahoe-Reno Industrial Center Campus,615,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008371,Midlothian Campus,1974,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008385,Omaha Campus - Phase 1,2103,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008386,Council Bluffs Data Center - Campus 1,2118,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008388,Pryor Creek Campus,2092,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008393,Clarksville Data Center,2812,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008396,Jackson County Data Center,2967,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008398,Douglas County Campus,3092,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008400,Columbus Data Center - Phase 1,3176,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008402,New Albany Data Center - Phase 1,3196,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008405,Lancaster Data Center - Phase 1,3202,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008408,Lenoir Data Center,3330,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008411,Berkeley County (Moncks Corner) Campus,3521,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008529,Google Botetourt Center Campus,3458,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008564,Sharka Data Center - Building 4,1975,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008565,Google Stillwater,1938,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008568,Red Oak Campus,1997,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008575,Lincoln Hyperscale Campus - Phase 2,2045,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008576,Lincoln Hyperscale Campus - Phase 1,2045,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008578,Omaha Campus - Phase 2,2103,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008602,Project Flo,2919,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008636,Columbus Data Center - Phase 2,3176,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008644,Dorchester County Google Center,3499,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008645,Greenfield,3456,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008693,Leesburg Gateway,3647,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008759,Mesa Campus - Redhawk 1,612,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008760,Mesa Campus - Redhawk 2,612,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008781,Project Peanut,3686,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008784,Google Muskogee County Campus,2075,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008792,Project Skyway - Phase 1,2466,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008799,Quantum Campus,1730,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008802,Haskell County Campus,1733,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008807,Google Little Rock Data Center,2386,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008849,Project Spade Data Center,2447,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008858,Google Lima Data Center,3084,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008864,Google Project Spring,2022,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008866,Google Franklin Furnace Data Center,3191,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008878,Lancaster Data Center - Phase 2,3202,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008880,Project Pumpkin 2A,1614,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008906,Google Stonewall Campus,3647,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008907,Google Bristow Campus,3645,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC008908,Google Putnam County Data Center,3268,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC010242,West Memphis Data Center,2563,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC015301,New Albany Data Center - Phase 3,3198,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC015302,New Albany Data Center - Phase 2,3196,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC015414,Google - Thornton,1344,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC015692,Google Mango Farm,3646,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC015795,Google Mango Farm Building 3,3645,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020858,Goodnight Campus,1548,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020859,Google Evans Data Center,3308,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020860,Google 5079–5087 Disk Drive Compute Campus (North San José),504,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020861,Google Douglasville Data Center,3077,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020862,Google Eagle Mountain Site,888,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020863,Google Fort Wayne Data Center (Project Zodiac),3007,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020864,Google Franklin Township Data Center (rezoning withdrawn),2922,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020865,Google Hermantown Data Center,2599,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020866,Google Kansas City Data Center (Hunt Midwest Business Center),2190,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020867,Google LaGrange Data Center,3066,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020868,Google Lincoln Data Center,2045,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020869,Google Meitner Energy Center,1584,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020870,Google Michigan City Data Center,2862,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020871,Google Muskogee County Data Center Campuses,2065,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020872,Google Nebraska AI Campus (proposed),2056,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020873,Google Palo Data Center Campus,2469,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020874,Project Dazzler,3202,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020875,Google Data Center (Project Helium),1822,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020876,Google Project Louie (Morgan County),2889,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020877,Google Pryor Data Center Campus (Mayes County Expansion),2094,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020878,Google Ridgeville Data Center (Project Dawson),3494,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020879,Google Project Skyway (Pine Island),2465,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020880,Project Spring (Sand Springs),2022,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020881,Google Cable Landing Station at UH West Oʻahu,4136,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020882,Google Wilbarger County Campus,1742,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC020883,Google Winding Woods Campus,3469,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC021453,Project Tembo,1417,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC021608,Google Cedar Rapids (Big Cedar),2475,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC021614,Google Kansas City East,2194,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC021644,Google Storey County,620,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC021835,Google Pryor (Mayes County),2102,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC021836,Google Loudoun County (Ashburn),3653,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC021837,Google West Memphis,2562,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC021904,Google Haskell County (Homebound/Thelma),1715,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC021917,Google Henderson Cloud Campus,366,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC021918,Google New Albany Cloud Campus,3194,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC022048,Google Cloud us-central1,2119,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC022049,Google Cloud us-east1,3521,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC022050,Google Cloud us-east4,3651,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west2,Google,us-west2,Los Angeles,USA,DC022051,Google Cloud us-west1,1307,0.008,Google 在 USA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Google:us-west3,Google,us-west3,Salt Lake City,USA,DC020862,Google Eagle Mountain Site,51,1.0,Google 自有/租用设施，距区域城市 Salt Lake City ≤150 km,中
+CLOUD:Google:us-west4,Google,us-west4,Las Vegas,USA,DC008101,Henderson Data Center,17,0.5,Google 自有/租用设施，距区域城市 Las Vegas ≤150 km,中
+CLOUD:Google:us-west4,Google,us-west4,Las Vegas,USA,DC021917,Google Henderson Cloud Campus,17,0.5,Google 自有/租用设施，距区域城市 Las Vegas ≤150 km,中
+CLOUD:Microsoft:australiacentral,Microsoft,australiacentral,Canberra,AUS,DC012105,Microsoft MEL04,475,0.1429,Microsoft 在 AUS 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:australiacentral,Microsoft,australiacentral,Canberra,AUS,DC017545,Microsoft MEL11,484,0.1429,Microsoft 在 AUS 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:australiacentral,Microsoft,australiacentral,Canberra,AUS,DC017546,Microsoft SYD05 Data Centre,220,0.1429,Microsoft 在 AUS 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:australiacentral,Microsoft,australiacentral,Canberra,AUS,DC017551,Microsoft MEL07,465,0.1429,Microsoft 在 AUS 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:australiacentral,Microsoft,australiacentral,Canberra,AUS,DC017554,Microsoft MEL05,475,0.1429,Microsoft 在 AUS 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:australiacentral,Microsoft,australiacentral,Canberra,AUS,DC017562,Microsoft SYD06 Data Centre,220,0.1429,Microsoft 在 AUS 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:australiacentral,Microsoft,australiacentral,Canberra,AUS,DC021973,Azure Australia East,247,0.1429,Microsoft 在 AUS 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:australiacentral2,Microsoft,australiacentral2,Canberra,AUS,DC012105,Microsoft MEL04,475,0.1429,Microsoft 在 AUS 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:australiacentral2,Microsoft,australiacentral2,Canberra,AUS,DC017545,Microsoft MEL11,484,0.1429,Microsoft 在 AUS 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:australiacentral2,Microsoft,australiacentral2,Canberra,AUS,DC017546,Microsoft SYD05 Data Centre,220,0.1429,Microsoft 在 AUS 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:australiacentral2,Microsoft,australiacentral2,Canberra,AUS,DC017551,Microsoft MEL07,465,0.1429,Microsoft 在 AUS 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:australiacentral2,Microsoft,australiacentral2,Canberra,AUS,DC017554,Microsoft MEL05,475,0.1429,Microsoft 在 AUS 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:australiacentral2,Microsoft,australiacentral2,Canberra,AUS,DC017562,Microsoft SYD06 Data Centre,220,0.1429,Microsoft 在 AUS 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:australiacentral2,Microsoft,australiacentral2,Canberra,AUS,DC021973,Azure Australia East,247,0.1429,Microsoft 在 AUS 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:australiaeast,Microsoft,australiaeast,Sydney,AUS,DC017546,Microsoft SYD05 Data Centre,41,0.3333,Microsoft 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Microsoft:australiaeast,Microsoft,australiaeast,Sydney,AUS,DC017562,Microsoft SYD06 Data Centre,40,0.3333,Microsoft 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Microsoft:australiaeast,Microsoft,australiaeast,Sydney,AUS,DC021973,Azure Australia East,0,0.3333,Microsoft 自有/租用设施，距区域城市 Sydney ≤150 km,中
+CLOUD:Microsoft:australiasoutheast,Microsoft,australiasoutheast,Melbourne,AUS,DC012105,Microsoft MEL04,9,0.25,Microsoft 自有/租用设施，距区域城市 Melbourne ≤150 km,中
+CLOUD:Microsoft:australiasoutheast,Microsoft,australiasoutheast,Melbourne,AUS,DC017545,Microsoft MEL11,21,0.25,Microsoft 自有/租用设施，距区域城市 Melbourne ≤150 km,中
+CLOUD:Microsoft:australiasoutheast,Microsoft,australiasoutheast,Melbourne,AUS,DC017551,Microsoft MEL07,16,0.25,Microsoft 自有/租用设施，距区域城市 Melbourne ≤150 km,中
+CLOUD:Microsoft:australiasoutheast,Microsoft,australiasoutheast,Melbourne,AUS,DC017554,Microsoft MEL05,9,0.25,Microsoft 自有/租用设施，距区域城市 Melbourne ≤150 km,中
+CLOUD:Microsoft:austriaeast,Microsoft,austriaeast,Vienna,AUT,DC016816,Microsoft,10,1.0,Microsoft 自有/租用设施，距区域城市 Vienna ≤150 km,中
+CLOUD:Microsoft:belgiumcentral,Microsoft,belgiumcentral,Brussels,BEL,,,,,数据集中没有 Microsoft 在 BEL 的设施,
+CLOUD:Microsoft:brazilsouth,Microsoft,brazilsouth,Sao Paulo State,BRA,DC005076,São Paulo,1,1.0,Microsoft 自有/租用设施，距区域城市 Sao Paulo State ≤150 km,中
+CLOUD:Microsoft:brazilsoutheast,Microsoft,brazilsoutheast,Rio,BRA,DC005076,São Paulo,362,1.0,Microsoft 在 BRA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:canadacentral,Microsoft,canadacentral,Toronto,CAN,DC005297,Toronto,0,0.3333,Microsoft 自有/租用设施，距区域城市 Toronto ≤150 km,中
+CLOUD:Microsoft:canadacentral,Microsoft,canadacentral,Toronto,CAN,DC021754,Microsoft Vaughan YTO11,26,0.3333,Microsoft 自有/租用设施，距区域城市 Toronto ≤150 km,中
+CLOUD:Microsoft:canadacentral,Microsoft,canadacentral,Toronto,CAN,DC021979,Azure Canada Central,0,0.3333,Microsoft 自有/租用设施，距区域城市 Toronto ≤150 km,中
+CLOUD:Microsoft:canadaeast,Microsoft,canadaeast,Quebec City,CAN,DC004274,Quebec City,3,1.0,Microsoft 自有/租用设施，距区域城市 Quebec City ≤150 km,中
+CLOUD:Microsoft:centralindia,Microsoft,centralindia,Pune,IND,DC004256,Pune,0,0.5,Microsoft 自有/租用设施，距区域城市 Pune ≤150 km,中
+CLOUD:Microsoft:centralindia,Microsoft,centralindia,Pune,IND,DC022013,Azure Central India,0,0.5,Microsoft 自有/租用设施，距区域城市 Pune ≤150 km,中
+CLOUD:Microsoft:centralus,Microsoft,centralus,Iowa,USA,DC005607,West Des Moines 3,19,0.1,Microsoft 自有/租用设施，距区域城市 Iowa ≤150 km,中
+CLOUD:Microsoft:centralus,Microsoft,centralus,Iowa,USA,DC007866,Microsoft Project Ginger East,13,0.1,Microsoft 自有/租用设施，距区域城市 Iowa ≤150 km,中
+CLOUD:Microsoft:centralus,Microsoft,centralus,Iowa,USA,DC007870,Microsoft Van Meter,29,0.1,Microsoft 自有/租用设施，距区域城市 Iowa ≤150 km,中
+CLOUD:Microsoft:centralus,Microsoft,centralus,Iowa,USA,DC007971,Microsoft Project Ginger West,23,0.1,Microsoft 自有/租用设施，距区域城市 Iowa ≤150 km,中
+CLOUD:Microsoft:centralus,Microsoft,centralus,Iowa,USA,DC008014,Microsoft Project Osmium,19,0.1,Microsoft 自有/租用设施，距区域城市 Iowa ≤150 km,中
+CLOUD:Microsoft:centralus,Microsoft,centralus,Iowa,USA,DC008033,Microsoft Project Ruthenium,20,0.1,Microsoft 自有/租用设施，距区域城市 Iowa ≤150 km,中
+CLOUD:Microsoft:centralus,Microsoft,centralus,Iowa,USA,DC008389,Microsoft Project Mountain,20,0.1,Microsoft 自有/租用设施，距区域城市 Iowa ≤150 km,中
+CLOUD:Microsoft:centralus,Microsoft,centralus,Iowa,USA,DC008390,Microsoft Project Alluvion,12,0.1,Microsoft 自有/租用设施，距区域城市 Iowa ≤150 km,中
+CLOUD:Microsoft:centralus,Microsoft,centralus,Iowa,USA,DC021919,Microsoft Des Moines Cloud Hub (Project Mountain),11,0.1,Microsoft 自有/租用设施，距区域城市 Iowa ≤150 km,中
+CLOUD:Microsoft:centralus,Microsoft,centralus,Iowa,USA,DC022043,Azure Central US,2,0.1,Microsoft 自有/租用设施，距区域城市 Iowa ≤150 km,中
+CLOUD:Microsoft:chilecentral,Microsoft,chilecentral,Santiago,CHL,DC017656,Microsoft Data Center,13,0.3333,Microsoft 自有/租用设施，距区域城市 Santiago ≤150 km,中
+CLOUD:Microsoft:chilecentral,Microsoft,chilecentral,Santiago,CHL,DC017657,COLO 2,13,0.3333,Microsoft 自有/租用设施，距区域城市 Santiago ≤150 km,中
+CLOUD:Microsoft:chilecentral,Microsoft,chilecentral,Santiago,CHL,DC017658,COLO 1,13,0.3333,Microsoft 自有/租用设施，距区域城市 Santiago ≤150 km,中
+CLOUD:Microsoft:eastasia,Microsoft,eastasia,Hong Kong,HKG,DC022003,Azure East Asia,0,1.0,Microsoft 自有/租用设施，距区域城市 Hong Kong ≤150 km,中
+CLOUD:Microsoft:eastus,Microsoft,eastus,Virginia,USA,DC000952,Boydton Virginia,149,0.0909,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus,Microsoft,eastus,Virginia,USA,DC008647,Lakeside Commerce Park,142,0.0909,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus,Microsoft,eastus,Virginia,USA,DC008648,Skipwith Road Campus: LYH03,142,0.0909,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus,Microsoft,eastus,Virginia,USA,DC008649,Ridge Road Campus,149,0.0909,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus,Microsoft,eastus,Virginia,USA,DC008815,Person County Mega Park Data Center,124,0.0909,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus,Microsoft,eastus,Virginia,USA,DC008879,Prison Road Campus,149,0.0909,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus,Microsoft,eastus,Virginia,USA,DC021073,Microsoft Panhandle Road Campus (AVC17 expansion),149,0.0909,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus,Microsoft,eastus,Virginia,USA,DC021074,Microsoft Person County Mega Park,131,0.0909,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus,Microsoft,eastus,Virginia,USA,DC021076,Microsoft Skipwith Road Campus (LYH03),146,0.0909,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus,Microsoft,eastus,Virginia,USA,DC022044,Azure East US,57,0.0909,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus,Microsoft,eastus,Virginia,USA,DC022045,Azure East US 2,140,0.0909,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus2,Microsoft,eastus2,Virginia,USA,DC000952,Boydton Virginia,2,0.0714,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus2,Microsoft,eastus2,Virginia,USA,DC007895,Hillcrest Campus,2,0.0714,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus2,Microsoft,eastus2,Virginia,USA,DC008412,Boydton Campus,2,0.0714,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus2,Microsoft,eastus2,Virginia,USA,DC008647,Lakeside Commerce Park,12,0.0714,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus2,Microsoft,eastus2,Virginia,USA,DC008648,Skipwith Road Campus: LYH03,12,0.0714,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus2,Microsoft,eastus2,Virginia,USA,DC008649,Ridge Road Campus,3,0.0714,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus2,Microsoft,eastus2,Virginia,USA,DC008815,Person County Mega Park Data Center,58,0.0714,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus2,Microsoft,eastus2,Virginia,USA,DC008879,Prison Road Campus,3,0.0714,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus2,Microsoft,eastus2,Virginia,USA,DC021073,Microsoft Panhandle Road Campus (AVC17 expansion),0,0.0714,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus2,Microsoft,eastus2,Virginia,USA,DC021074,Microsoft Person County Mega Park,61,0.0714,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus2,Microsoft,eastus2,Virginia,USA,DC021076,Microsoft Skipwith Road Campus (LYH03),3,0.0714,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus2,Microsoft,eastus2,Virginia,USA,DC021077,Microsoft Tunstall Road Campus (Hillcrest / AVC09),27,0.0714,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus2,Microsoft,eastus2,Virginia,USA,DC022044,Azure East US,105,0.0714,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:eastus2,Microsoft,eastus2,Virginia,USA,DC022045,Azure East US 2,17,0.0714,Microsoft 自有/租用设施，距区域城市 Virginia ≤150 km,中
+CLOUD:Microsoft:francecentral,Microsoft,francecentral,Paris,FRA,DC021996,Azure France Central,0,1.0,Microsoft 自有/租用设施，距区域城市 Paris ≤150 km,中
+CLOUD:Microsoft:francesouth,Microsoft,francesouth,Marseille,FRA,DC021996,Azure France Central,661,1.0,Microsoft 在 FRA 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:germanynorth,Microsoft,germanynorth,Berlin,DEU,DC021988,Azure Germany West Central,423,1.0,Microsoft 在 DEU 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:germanywestcentral,Microsoft,germanywestcentral,Frankfurt,DEU,DC021988,Azure Germany West Central,0,1.0,Microsoft 自有/租用设施，距区域城市 Frankfurt ≤150 km,中
+CLOUD:Microsoft:indonesiacentral,Microsoft,indonesiacentral,Jakarta,IDN,DC012844,Indonesia Central,0,0.2,Microsoft 自有/租用设施，距区域城市 Jakarta ≤150 km,中
+CLOUD:Microsoft:indonesiacentral,Microsoft,indonesiacentral,Jakarta,IDN,DC017566,Microsoft JKT09,48,0.2,Microsoft 自有/租用设施，距区域城市 Jakarta ≤150 km,中
+CLOUD:Microsoft:indonesiacentral,Microsoft,indonesiacentral,Jakarta,IDN,DC017568,Microsoft JKT02,50,0.2,Microsoft 自有/租用设施，距区域城市 Jakarta ≤150 km,中
+CLOUD:Microsoft:indonesiacentral,Microsoft,indonesiacentral,Jakarta,IDN,DC017570,Microsoft JKT05,42,0.2,Microsoft 自有/租用设施，距区域城市 Jakarta ≤150 km,中
+CLOUD:Microsoft:indonesiacentral,Microsoft,indonesiacentral,Jakarta,IDN,DC017571,Microsoft JKT11,42,0.2,Microsoft 自有/租用设施，距区域城市 Jakarta ≤150 km,中
+CLOUD:Microsoft:israelcentral,Microsoft,israelcentral,Israel,ISR,DC022010,Azure Israel Central,1,1.0,Microsoft 自有/租用设施，距区域城市 Israel ≤150 km,中
+CLOUD:Microsoft:italynorth,Microsoft,italynorth,Milan,ITA,DC007358,Bornasco,23,0.5,Microsoft 自有/租用设施，距区域城市 Milan ≤150 km,中
+CLOUD:Microsoft:italynorth,Microsoft,italynorth,Milan,ITA,DC022017,Azure Italy North,0,0.5,Microsoft 自有/租用设施，距区域城市 Milan ≤150 km,中
+CLOUD:Microsoft:japaneast,Microsoft,japaneast,Tokyo,JPN,DC004504,Saitama Prefecture,32,0.5,Microsoft 自有/租用设施，距区域城市 Tokyo ≤150 km,中
+CLOUD:Microsoft:japaneast,Microsoft,japaneast,Tokyo,JPN,DC022022,Azure Japan East,0,0.5,Microsoft 自有/租用设施，距区域城市 Tokyo ≤150 km,中
+CLOUD:Microsoft:japanwest,Microsoft,japanwest,Osaka,JPN,DC003971,Osaka Prefecture,16,1.0,Microsoft 自有/租用设施，距区域城市 Osaka ≤150 km,中
+CLOUD:Microsoft:koreacentral,Microsoft,koreacentral,Seoul,KOR,DC002896,Korea,0,1.0,Microsoft 自有/租用设施，距区域城市 Seoul ≤150 km,中
+CLOUD:Microsoft:koreasouth,Microsoft,koreasouth,Busan,KOR,DC002896,Korea,325,1.0,Microsoft 在 KOR 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:malaysiawest,Microsoft,malaysiawest,Kuala Lumpur,MYS,DC013382,Malaysia West,1,1.0,Microsoft 自有/租用设施，距区域城市 Kuala Lumpur ≤150 km,中
+CLOUD:Microsoft:mexicocentral,Microsoft,mexicocentral,Queretaro,MEX,DC013283,Mexico Central,16,1.0,Microsoft 自有/租用设施，距区域城市 Queretaro ≤150 km,中
+CLOUD:Microsoft:newzealandnorth,Microsoft,newzealandnorth,Auckland,NZL,DC013908,New Zealand North,0,0.3333,Microsoft 自有/租用设施，距区域城市 Auckland ≤150 km,中
+CLOUD:Microsoft:newzealandnorth,Microsoft,newzealandnorth,Auckland,NZL,DC017527,Microsoft Data Centre,28,0.3333,Microsoft 自有/租用设施，距区域城市 Auckland ≤150 km,中
+CLOUD:Microsoft:newzealandnorth,Microsoft,newzealandnorth,Auckland,NZL,DC017538,Microsoft Data Centre,15,0.3333,Microsoft 自有/租用设施，距区域城市 Auckland ≤150 km,中
+CLOUD:Microsoft:northcentralus,Microsoft,northcentralus,Illinois,USA,DC003879,Northlake,24,0.0714,Microsoft 自有/租用设施，距区域城市 Illinois ≤150 km,中
+CLOUD:Microsoft:northcentralus,Microsoft,northcentralus,Illinois,USA,DC007761,Fairwater 1 - Mount Pleasant,94,0.0714,Microsoft 自有/租用设施，距区域城市 Illinois ≤150 km,中
+CLOUD:Microsoft:northcentralus,Microsoft,northcentralus,Illinois,USA,DC007794,Microsoft Granger Data Center,126,0.0714,Microsoft 自有/租用设施，距区域城市 Illinois ≤150 km,中
+CLOUD:Microsoft:northcentralus,Microsoft,northcentralus,Illinois,USA,DC007836,La Porte Data Center,84,0.0714,Microsoft 自有/租用设施，距区域城市 Illinois ≤150 km,中
+CLOUD:Microsoft:northcentralus,Microsoft,northcentralus,Illinois,USA,DC008005,Northlake Chicago CH1,24,0.0714,Microsoft 自有/租用设施，距区域城市 Illinois ≤150 km,中
+CLOUD:Microsoft:northcentralus,Microsoft,northcentralus,Illinois,USA,DC008349,Caledonia Campus (Oak Creek),108,0.0714,Microsoft 自有/租用设施，距区域城市 Illinois ≤150 km,中
+CLOUD:Microsoft:northcentralus,Microsoft,northcentralus,Illinois,USA,DC008592,Kenosha Campus,87,0.0714,Microsoft 自有/租用设施，距区域城市 Illinois ≤150 km,中
+CLOUD:Microsoft:northcentralus,Microsoft,northcentralus,Illinois,USA,DC008808,Fairwater Expansion - Durand Ave,94,0.0714,Microsoft 自有/租用设施，距区域城市 Illinois ≤150 km,中
+CLOUD:Microsoft:northcentralus,Microsoft,northcentralus,Illinois,USA,DC008809,Fairwater Expansion - International Dr,95,0.0714,Microsoft 自有/租用设施，距区域城市 Illinois ≤150 km,中
+CLOUD:Microsoft:northcentralus,Microsoft,northcentralus,Illinois,USA,DC008840,Microsoft Rome Data Center,32,0.0714,Microsoft 自有/租用设施，距区域城市 Illinois ≤150 km,中
+CLOUD:Microsoft:northcentralus,Microsoft,northcentralus,Illinois,USA,DC010343,Mount Pleasant,96,0.0714,Microsoft 自有/租用设施，距区域城市 Illinois ≤150 km,中
+CLOUD:Microsoft:northcentralus,Microsoft,northcentralus,Illinois,USA,DC021075,Project Nova Data Center Campus (Caledonia),106,0.0714,Microsoft 自有/租用设施，距区域城市 Illinois ≤150 km,中
+CLOUD:Microsoft:northcentralus,Microsoft,northcentralus,Illinois,USA,DC021716,Microsoft Chicago metro,32,0.0714,Microsoft 自有/租用设施，距区域城市 Illinois ≤150 km,中
+CLOUD:Microsoft:northcentralus,Microsoft,northcentralus,Illinois,USA,DC021834,Fairwater AI Datacenter (Mount Pleasant),100,0.0714,Microsoft 自有/租用设施，距区域城市 Illinois ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC001879,Dublin,0,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC001893,Dublin 2,0,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC013241,Grange Castle,13,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC016388,Microsoft DUB03 / DUB04,13,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC016389,Microsoft DUB05,13,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC016419,Microsoft DUB06,12,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC016429,Microsoft DUB07,13,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC016448,Microsoft DSF,12,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC016500,Microsoft DUB08,13,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC016501,Microsoft DUB09,13,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC016522,Microsoft DUB10,13,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC016523,Microsoft DUB12,13,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC016638,Microsoft DUB13,13,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC016693,Microsoft DUB14,13,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC016736,Microsoft DUB15,13,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:northeurope,Microsoft,northeurope,Dublin,IRL,DC022008,Azure North Europe,0,0.0625,Microsoft 自有/租用设施，距区域城市 Dublin ≤150 km,中
+CLOUD:Microsoft:norwayeast,Microsoft,norwayeast,Oslo,NOR,DC022031,Azure Norway East,0,1.0,Microsoft 自有/租用设施，距区域城市 Oslo ≤150 km,中
+CLOUD:Microsoft:norwaywest,Microsoft,norwaywest,Stavanger,NOR,DC021868,Microsoft Narvik (Norway AI expansion),1196,0.5,Microsoft 在 NOR 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:norwaywest,Microsoft,norwaywest,Stavanger,NOR,DC022031,Azure Norway East,302,0.5,Microsoft 在 NOR 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:polandcentral,Microsoft,polandcentral,Warsaw,POL,DC021894,Microsoft Cloud Region Poland (Mazovia expansion),0,1.0,Microsoft 自有/租用设施，距区域城市 Warsaw ≤150 km,中
+CLOUD:Microsoft:qatarcentral,Microsoft,qatarcentral,Doha,QAT,,,,,数据集中没有 Microsoft 在 QAT 的设施,
+CLOUD:Microsoft:southafricanorth,Microsoft,southafricanorth,Johannesburg,ZAF,DC021889,Microsoft Azure South Africa Regions (Johannesburg & Cape Town),1,1.0,Microsoft 自有/租用设施，距区域城市 Johannesburg ≤150 km,中
+CLOUD:Microsoft:southafricawest,Microsoft,southafricawest,Cape Town,ZAF,DC021889,Microsoft Azure South Africa Regions (Johannesburg & Cape Town),1262,1.0,Microsoft 在 ZAF 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:southcentralus,Microsoft,southcentralus,Texas,USA,DC000269,5200 Rogers Road,1,0.1,Microsoft 自有/租用设施，距区域城市 Texas ≤150 km,中
+CLOUD:Microsoft:southcentralus,Microsoft,southcentralus,Texas,USA,DC004523,San Antonio,39,0.1,Microsoft 自有/租用设施，距区域城市 Texas ≤150 km,中
+CLOUD:Microsoft:southcentralus,Microsoft,southcentralus,Texas,USA,DC005618,Westover Hills 2,1,0.1,Microsoft 自有/租用设施，距区域城市 Texas ≤150 km,中
+CLOUD:Microsoft:southcentralus,Microsoft,southcentralus,Texas,USA,DC005908,Wiseman Boulevard campus (SAT14 cluster),20,0.1,Microsoft 自有/租用设施，距区域城市 Texas ≤150 km,中
+CLOUD:Microsoft:southcentralus,Microsoft,southcentralus,Texas,USA,DC008368,Texas Research Park (SAT46),30,0.1,Microsoft 自有/租用设施，距区域城市 Texas ≤150 km,中
+CLOUD:Microsoft:southcentralus,Microsoft,southcentralus,Texas,USA,DC008382,Westover Link campus (SAT15/SAT16),21,0.1,Microsoft 自有/租用设施，距区域城市 Texas ≤150 km,中
+CLOUD:Microsoft:southcentralus,Microsoft,southcentralus,Texas,USA,DC008555,SAT 81 Data Center,37,0.1,Microsoft 自有/租用设施，距区域城市 Texas ≤150 km,中
+CLOUD:Microsoft:southcentralus,Microsoft,southcentralus,Texas,USA,DC008556,SAT40 Data Center,30,0.1,Microsoft 自有/租用设施，距区域城市 Texas ≤150 km,中
+CLOUD:Microsoft:southcentralus,Microsoft,southcentralus,Texas,USA,DC008557,Castroville Hwy 90 campus (SAT89 & SAT90),44,0.1,Microsoft 自有/租用设施，距区域城市 Texas ≤150 km,中
+CLOUD:Microsoft:southcentralus,Microsoft,southcentralus,Texas,USA,DC022046,Azure South Central US,0,0.1,Microsoft 自有/租用设施，距区域城市 Texas ≤150 km,中
+CLOUD:Microsoft:southeastasia,Microsoft,southeastasia,Singapore,SGP,DC022036,Azure Southeast Asia,0,1.0,Microsoft 自有/租用设施，距区域城市 Singapore ≤150 km,中
+CLOUD:Microsoft:southindia,Microsoft,southindia,Chennai,IND,DC004256,Pune,915,0.3333,Microsoft 在 IND 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:southindia,Microsoft,southindia,Chennai,IND,DC021901,Microsoft India South Central Region (Hyderabad),525,0.3333,Microsoft 在 IND 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:southindia,Microsoft,southindia,Chennai,IND,DC022013,Azure Central India,914,0.3333,Microsoft 在 IND 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:spaincentral,Microsoft,spaincentral,Madrid,ESP,DC012788,Spain Central,0,0.3333,Microsoft 自有/租用设施，距区域城市 Madrid ≤150 km,中
+CLOUD:Microsoft:spaincentral,Microsoft,spaincentral,Madrid,ESP,DC016684,Microsoft MAD01,23,0.3333,Microsoft 自有/租用设施，距区域城市 Madrid ≤150 km,中
+CLOUD:Microsoft:spaincentral,Microsoft,spaincentral,Madrid,ESP,DC016944,Microsoft MAD02,16,0.3333,Microsoft 自有/租用设施，距区域城市 Madrid ≤150 km,中
+CLOUD:Microsoft:swedencentral,Microsoft,swedencentral,Gavle,SWE,DC016634,Microsoft,22,0.1111,Microsoft 自有/租用设施，距区域城市 Gavle ≤150 km,中
+CLOUD:Microsoft:swedencentral,Microsoft,swedencentral,Gavle,SWE,DC016723,Microsoft,5,0.1111,Microsoft 自有/租用设施，距区域城市 Gavle ≤150 km,中
+CLOUD:Microsoft:swedencentral,Microsoft,swedencentral,Gavle,SWE,DC016724,Microsoft,5,0.1111,Microsoft 自有/租用设施，距区域城市 Gavle ≤150 km,中
+CLOUD:Microsoft:swedencentral,Microsoft,swedencentral,Gavle,SWE,DC016759,Microsoft,10,0.1111,Microsoft 自有/租用设施，距区域城市 Gavle ≤150 km,中
+CLOUD:Microsoft:swedencentral,Microsoft,swedencentral,Gavle,SWE,DC016846,Microsoft,10,0.1111,Microsoft 自有/租用设施，距区域城市 Gavle ≤150 km,中
+CLOUD:Microsoft:swedencentral,Microsoft,swedencentral,Gavle,SWE,DC016873,Microsoft,22,0.1111,Microsoft 自有/租用设施，距区域城市 Gavle ≤150 km,中
+CLOUD:Microsoft:swedencentral,Microsoft,swedencentral,Gavle,SWE,DC016880,Microsoft,22,0.1111,Microsoft 自有/租用设施，距区域城市 Gavle ≤150 km,中
+CLOUD:Microsoft:swedencentral,Microsoft,swedencentral,Gavle,SWE,DC016918,Microsoft,10,0.1111,Microsoft 自有/租用设施，距区域城市 Gavle ≤150 km,中
+CLOUD:Microsoft:swedencentral,Microsoft,swedencentral,Gavle,SWE,DC022034,Azure Sweden Central,0,0.1111,Microsoft 自有/租用设施，距区域城市 Gavle ≤150 km,中
+CLOUD:Microsoft:switzerlandnorth,Microsoft,switzerlandnorth,Zurich,CHE,DC021982,Azure Switzerland North,1,1.0,Microsoft 自有/租用设施，距区域城市 Zurich ≤150 km,中
+CLOUD:Microsoft:switzerlandwest,Microsoft,switzerlandwest,Geneva,CHE,DC021982,Azure Switzerland North,224,1.0,Microsoft 在 CHE 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:uaecentral,Microsoft,uaecentral,Abu Dhabi,ARE,DC021971,Azure UAE North,123,1.0,Microsoft 自有/租用设施，距区域城市 Abu Dhabi ≤150 km,中
+CLOUD:Microsoft:uaenorth,Microsoft,uaenorth,Dubai,ARE,DC021971,Azure UAE North,0,1.0,Microsoft 自有/租用设施，距区域城市 Dubai ≤150 km,中
+CLOUD:Microsoft:uksouth,Microsoft,uksouth,London,GBR,DC021865,Microsoft Acton (UK South expansion),10,0.5,Microsoft 自有/租用设施，距区域城市 London ≤150 km,中
+CLOUD:Microsoft:uksouth,Microsoft,uksouth,London,GBR,DC021999,Azure UK South,1,0.5,Microsoft 自有/租用设施，距区域城市 London ≤150 km,中
+CLOUD:Microsoft:ukwest,Microsoft,ukwest,Cardiff,GBR,DC003960,Orkney,832,0.3333,Microsoft 在 GBR 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:ukwest,Microsoft,ukwest,Cardiff,GBR,DC021865,Microsoft Acton (UK South expansion),201,0.3333,Microsoft 在 GBR 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:ukwest,Microsoft,ukwest,Cardiff,GBR,DC021999,Azure UK South,211,0.3333,Microsoft 在 GBR 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Microsoft:westcentralus,Microsoft,westcentralus,Wyoming,USA,DC001263,Cheyenne,0,0.3333,Microsoft 自有/租用设施，距区域城市 Wyoming ≤150 km,中
+CLOUD:Microsoft:westcentralus,Microsoft,westcentralus,Wyoming,USA,DC002960,Laramie - Cheyenne,66,0.3333,Microsoft 自有/租用设施，距区域城市 Wyoming ≤150 km,中
+CLOUD:Microsoft:westcentralus,Microsoft,westcentralus,Wyoming,USA,DC008898,Microsoft Azure Cheyenne,8,0.3333,Microsoft 自有/租用设施，距区域城市 Wyoming ≤150 km,中
+CLOUD:Microsoft:westeurope,Microsoft,westeurope,Amsterdam,NLD,DC003453,Middenmeer,45,0.25,Microsoft 自有/租用设施，距区域城市 Amsterdam ≤150 km,中
+CLOUD:Microsoft:westeurope,Microsoft,westeurope,Amsterdam,NLD,DC016151,Microsoft Datacenter,46,0.25,Microsoft 自有/租用设施，距区域城市 Amsterdam ≤150 km,中
+CLOUD:Microsoft:westeurope,Microsoft,westeurope,Amsterdam,NLD,DC016895,Microsoft Datacenter,47,0.25,Microsoft 自有/租用设施，距区域城市 Amsterdam ≤150 km,中
+CLOUD:Microsoft:westeurope,Microsoft,westeurope,Amsterdam,NLD,DC022029,Azure West Europe,0,0.25,Microsoft 自有/租用设施，距区域城市 Amsterdam ≤150 km,中
+CLOUD:Microsoft:westindia,Microsoft,westindia,Mumbai,IND,DC004256,Pune,120,0.5,Microsoft 自有/租用设施，距区域城市 Mumbai ≤150 km,中
+CLOUD:Microsoft:westindia,Microsoft,westindia,Mumbai,IND,DC022013,Azure Central India,120,0.5,Microsoft 自有/租用设施，距区域城市 Mumbai ≤150 km,中
+CLOUD:Microsoft:westus,Microsoft,westus,California,USA,DC005890,Microsoft Texas Research Park (TRP2),62,0.25,Microsoft 自有/租用设施，距区域城市 California ≤150 km,中
+CLOUD:Microsoft:westus,Microsoft,westus,California,USA,DC008059,Alviso-Milpitas San Jose Campus,59,0.25,Microsoft 自有/租用设施，距区域城市 California ≤150 km,中
+CLOUD:Microsoft:westus,Microsoft,westus,California,USA,DC008061,SJDC 04,62,0.25,Microsoft 自有/租用设施，距区域城市 California ≤150 km,中
+CLOUD:Microsoft:westus,Microsoft,westus,California,USA,DC008353,Santa Clara SV Campus,59,0.25,Microsoft 自有/租用设施，距区域城市 California ≤150 km,中
+CLOUD:Microsoft:westus2,Microsoft,westus2,Washington,USA,DC004288,Quincy,1,0.1111,Microsoft 自有/租用设施，距区域城市 Washington ≤150 km,中
+CLOUD:Microsoft:westus2,Microsoft,westus2,Washington,USA,DC004291,Quincy 2,3,0.1111,Microsoft 自有/租用设施，距区域城市 Washington ≤150 km,中
+CLOUD:Microsoft:westus2,Microsoft,westus2,Washington,USA,DC006412,Microsoft East Wenatchee Campus,34,0.1111,Microsoft 自有/租用设施，距区域城市 Washington ≤150 km,中
+CLOUD:Microsoft:westus2,Microsoft,westus2,Washington,USA,DC006413,Microsoft Malaga Campus,27,0.1111,Microsoft 自有/租用设施，距区域城市 Washington ≤150 km,中
+CLOUD:Microsoft:westus2,Microsoft,westus2,Washington,USA,DC007889,East Wenatchee Campus,40,0.1111,Microsoft 自有/租用设施，距区域城市 Washington ≤150 km,中
+CLOUD:Microsoft:westus2,Microsoft,westus2,Washington,USA,DC008361,Quincy Columbia Campus,1,0.1111,Microsoft 自有/租用设施，距区域城市 Washington ≤150 km,中
+CLOUD:Microsoft:westus2,Microsoft,westus2,Washington,USA,DC009803,Microsoft Quincy Campus,0,0.1111,Microsoft 自有/租用设施，距区域城市 Washington ≤150 km,中
+CLOUD:Microsoft:westus2,Microsoft,westus2,Washington,USA,DC015617,Microsoft EAT02,34,0.1111,Microsoft 自有/租用设施，距区域城市 Washington ≤150 km,中
+CLOUD:Microsoft:westus2,Microsoft,westus2,Washington,USA,DC015651,Microsoft EAT04,35,0.1111,Microsoft 自有/租用设施，距区域城市 Washington ≤150 km,中
+CLOUD:Microsoft:westus3,Microsoft,westus3,Phoenix,USA,DC006915,Microsoft Goodyear (PHX70),31,0.1111,Microsoft 自有/租用设施，距区域城市 Phoenix ≤150 km,中
+CLOUD:Microsoft:westus3,Microsoft,westus3,Phoenix,USA,DC006916,Microsoft El Mirage Campus,28,0.1111,Microsoft 自有/租用设施，距区域城市 Phoenix ≤150 km,中
+CLOUD:Microsoft:westus3,Microsoft,westus3,Phoenix,USA,DC015280,Microsoft Goodyear Campus,35,0.1111,Microsoft 自有/租用设施，距区域城市 Phoenix ≤150 km,中
+CLOUD:Microsoft:westus3,Microsoft,westus3,Phoenix,USA,DC015522,PHX-10,28,0.1111,Microsoft 自有/租用设施，距区域城市 Phoenix ≤150 km,中
+CLOUD:Microsoft:westus3,Microsoft,westus3,Phoenix,USA,DC015637,PHX-11,28,0.1111,Microsoft 自有/租用设施，距区域城市 Phoenix ≤150 km,中
+CLOUD:Microsoft:westus3,Microsoft,westus3,Phoenix,USA,DC015903,PHX-12,28,0.1111,Microsoft 自有/租用设施，距区域城市 Phoenix ≤150 km,中
+CLOUD:Microsoft:westus3,Microsoft,westus3,Phoenix,USA,DC015904,PHX-13,28,0.1111,Microsoft 自有/租用设施，距区域城市 Phoenix ≤150 km,中
+CLOUD:Microsoft:westus3,Microsoft,westus3,Phoenix,USA,DC015905,PHX-14,28,0.1111,Microsoft 自有/租用设施，距区域城市 Phoenix ≤150 km,中
+CLOUD:Microsoft:westus3,Microsoft,westus3,Phoenix,USA,DC022047,Azure West US 3,0,0.1111,Microsoft 自有/租用设施，距区域城市 Phoenix ≤150 km,中
+CLOUD:Oracle:af-johannesburg-1,Oracle,af-johannesburg-1,Johannesburg,ZAF,DC021890,Oracle Cloud Johannesburg Region,1,1.0,Oracle 自有/租用设施，距区域城市 Johannesburg ≤150 km,中
+CLOUD:Oracle:ap-batam-1,Oracle,ap-batam-1,Batam,IDN,DC021677,Oracle Indonesia North (Batam),17,1.0,Oracle 自有/租用设施，距区域城市 Batam ≤150 km,中
+CLOUD:Oracle:ap-chuncheon-1,Oracle,ap-chuncheon-1,Chuncheon,KOR,,,,,数据集中没有 Oracle 在 KOR 的设施,
+CLOUD:Oracle:ap-hyderabad-1,Oracle,ap-hyderabad-1,Hyderabad,IND,,,,,数据集中没有 Oracle 在 IND 的设施,
+CLOUD:Oracle:ap-melbourne-1,Oracle,ap-melbourne-1,Melbourne,AUS,,,,,数据集中没有 Oracle 在 AUS 的设施,
+CLOUD:Oracle:ap-mumbai-1,Oracle,ap-mumbai-1,Mumbai,IND,,,,,数据集中没有 Oracle 在 IND 的设施,
+CLOUD:Oracle:ap-osaka-1,Oracle,ap-osaka-1,Osaka,JPN,DC002741,Japan,17,1.0,Oracle 自有/租用设施，距区域城市 Osaka ≤150 km,中
+CLOUD:Oracle:ap-seoul-1,Oracle,ap-seoul-1,Seoul,KOR,,,,,数据集中没有 Oracle 在 KOR 的设施,
+CLOUD:Oracle:ap-singapore-1,Oracle,ap-singapore-1,Singapore,SGP,,,,,数据集中没有 Oracle 在 SGP 的设施,
+CLOUD:Oracle:ap-singapore-2,Oracle,ap-singapore-2,Singapore,SGP,,,,,数据集中没有 Oracle 在 SGP 的设施,
+CLOUD:Oracle:ap-sydney-1,Oracle,ap-sydney-1,Sydney,AUS,,,,,数据集中没有 Oracle 在 AUS 的设施,
+CLOUD:Oracle:ap-tokyo-1,Oracle,ap-tokyo-1,Tokyo,JPN,DC011952,Japan East ap-tokyo-1,4,0.5,Oracle 自有/租用设施，距区域城市 Tokyo ≤150 km,中
+CLOUD:Oracle:ap-tokyo-1,Oracle,ap-tokyo-1,Tokyo,JPN,DC022026,Oracle Cloud Tokyo,0,0.5,Oracle 自有/租用设施，距区域城市 Tokyo ≤150 km,中
+CLOUD:Oracle:ca-montreal-1,Oracle,ca-montreal-1,Montreal,CAN,,,,,数据集中没有 Oracle 在 CAN 的设施,
+CLOUD:Oracle:ca-toronto-1,Oracle,ca-toronto-1,Toronto,CAN,,,,,数据集中没有 Oracle 在 CAN 的设施,
+CLOUD:Oracle:eu-amsterdam-1,Oracle,eu-amsterdam-1,Amsterdam,NLD,,,,,数据集中没有 Oracle 在 NLD 的设施,
+CLOUD:Oracle:eu-frankfurt-1,Oracle,eu-frankfurt-1,Frankfurt,DEU,DC002139,Frankfurt,0,1.0,Oracle 自有/租用设施，距区域城市 Frankfurt ≤150 km,中
+CLOUD:Oracle:eu-jovanovac-1,Oracle,eu-jovanovac-1,Jovanovac,SRB,,,,,数据集中没有 Oracle 在 SRB 的设施,
+CLOUD:Oracle:eu-madrid-1,Oracle,eu-madrid-1,Madrid,ESP,,,,,数据集中没有 Oracle 在 ESP 的设施,
+CLOUD:Oracle:eu-marseille-1,Oracle,eu-marseille-1,Marseille,FRA,,,,,数据集中没有 Oracle 在 FRA 的设施,
+CLOUD:Oracle:eu-milan-1,Oracle,eu-milan-1,Milan,ITA,,,,,数据集中没有 Oracle 在 ITA 的设施,
+CLOUD:Oracle:eu-paris-1,Oracle,eu-paris-1,Paris,FRA,,,,,数据集中没有 Oracle 在 FRA 的设施,
+CLOUD:Oracle:eu-stockholm-1,Oracle,eu-stockholm-1,Stockholm,SWE,,,,,数据集中没有 Oracle 在 SWE 的设施,
+CLOUD:Oracle:eu-zurich-1,Oracle,eu-zurich-1,Zurich,CHE,,,,,数据集中没有 Oracle 在 CHE 的设施,
+CLOUD:Oracle:il-jerusalem-1,Oracle,il-jerusalem-1,Jerusalem,ISR,,,,,数据集中没有 Oracle 在 ISR 的设施,
+CLOUD:Oracle:me-abudhabi-1,Oracle,me-abudhabi-1,Abu Dhabi,ARE,,,,,数据集中没有 Oracle 在 ARE 的设施,
+CLOUD:Oracle:me-dubai-1,Oracle,me-dubai-1,Dubai,ARE,,,,,数据集中没有 Oracle 在 ARE 的设施,
+CLOUD:Oracle:me-jeddah-1,Oracle,me-jeddah-1,Jeddah,SAU,DC022032,Oracle Cloud Jeddah,0,1.0,Oracle 自有/租用设施，距区域城市 Jeddah ≤150 km,中
+CLOUD:Oracle:me-riyadh-1,Oracle,me-riyadh-1,Riyadh,SAU,DC022032,Oracle Cloud Jeddah,845,1.0,Oracle 在 SAU 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Oracle:mx-monterrey-1,Oracle,mx-monterrey-1,Monterrey,MEX,DC021886,Oracle Cloud Mexico Northeast,2,1.0,Oracle 自有/租用设施，距区域城市 Monterrey ≤150 km,中
+CLOUD:Oracle:mx-queretaro-1,Oracle,mx-queretaro-1,Queretaro,MEX,DC021886,Oracle Cloud Mexico Northeast,565,1.0,Oracle 在 MEX 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Oracle:sa-bogota-1,Oracle,sa-bogota-1,Bogota,COL,,,,,数据集中没有 Oracle 在 COL 的设施,
+CLOUD:Oracle:sa-santiago-1,Oracle,sa-santiago-1,Santiago,CHL,,,,,数据集中没有 Oracle 在 CHL 的设施,
+CLOUD:Oracle:sa-saopaulo-1,Oracle,sa-saopaulo-1,Sao Paulo,BRA,DC001106,Campinas,84,1.0,Oracle 自有/租用设施，距区域城市 Sao Paulo ≤150 km,中
+CLOUD:Oracle:sa-valparaiso-1,Oracle,sa-valparaiso-1,Valparaiso,CHL,,,,,数据集中没有 Oracle 在 CHL 的设施,
+CLOUD:Oracle:sa-vinhedo-1,Oracle,sa-vinhedo-1,Vinhedo,BRA,DC001106,Campinas,16,1.0,Oracle 自有/租用设施，距区域城市 Vinhedo ≤150 km,中
+CLOUD:Oracle:uk-cardiff-1,Oracle,uk-cardiff-1,Newport,GBR,DC022001,Oracle Cloud London,199,1.0,Oracle 在 GBR 的设施（无 150 km 内设施，取全国）,低
+CLOUD:Oracle:uk-london-1,Oracle,uk-london-1,London,GBR,DC022001,Oracle Cloud London,1,1.0,Oracle 自有/租用设施，距区域城市 London ≤150 km,中
+CLOUD:Oracle:us-ashburn-1,Oracle,us-ashburn-1,Ashburn,USA,DC021921,Oracle Cloud us-ashburn-1 Flagship Hub,3,0.5,Oracle 自有/租用设施，距区域城市 Ashburn ≤150 km,中
+CLOUD:Oracle:us-ashburn-1,Oracle,us-ashburn-1,Ashburn,USA,DC022053,Oracle Cloud Ashburn,5,0.5,Oracle 自有/租用设施，距区域城市 Ashburn ≤150 km,中
+CLOUD:Oracle:us-chicago-1,Oracle,us-chicago-1,Chicago,USA,DC021177,Oracle Elk Grove Village Data Center,34,1.0,Oracle 自有/租用设施，距区域城市 Chicago ≤150 km,中
+CLOUD:Oracle:us-phoenix-1,Oracle,us-phoenix-1,Phoenix,USA,DC021922,Oracle Cloud us-phoenix-1 Western Flagship,0,1.0,Oracle 自有/租用设施，距区域城市 Phoenix ≤150 km,中
+CLOUD:Oracle:us-sanjose-1,Oracle,us-sanjose-1,San Jose,USA,DC021923,Oracle Cloud us-sanjose-1 Silicon Valley Hub,0,1.0,Oracle 自有/租用设施，距区域城市 San Jose ≤150 km,中

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>重复数据中心审核</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet, exact work tool; the record pair is the whole show.
+   IDEA: a railway timetable proof sheet: two columns of the same schedule, differences struck in red.
+   PICTURE: the side-by-side field table plus a drawn locator map with distance.
+   COLOUR and TYPE: white, black, signal red #e4002b, one grey; Archivo wide for numbers and titles.
+   LAYOUT: thick top rule, control strip, comparison table left, map and decision keys right; stacks under 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mut:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f3f3f3,#1a1a1a);--red:#e4002b;--redbg:light-dark(#ffe3e8,#3a0f18);--ok:light-dark(#111,#eee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+header{border-top:8px solid var(--ink);padding:14px max(3vw,14px) 10px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end}
+h1{font-size:28px;line-height:1.05;margin:0;font-weight:800;font-stretch:112%}
+.prog{flex:1 1 320px}
+.pnum{font-size:13px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap}
+.pnum b{color:var(--ink);font-stretch:112%}
+.bar{height:8px;background:var(--soft);display:flex;margin-top:5px}
+.bar i{display:block;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px max(3vw,14px);border-block:1px solid var(--line);font-size:14px}
+.ctl label{display:flex;gap:6px;align-items:center;color:var(--mut)}
+select,input,button{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);min-height:36px;padding:4px 8px;border-radius:0}
+input[type=number]{width:72px}
+button{cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.sp{flex:1}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:0;align-items:start}
+.cmp{padding:14px max(3vw,14px);border-right:1px solid var(--line)}
+.side{padding:14px max(2vw,14px);position:sticky;top:0}
+.meta{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.score{font-size:44px;font-weight:800;font-stretch:120%;line-height:1}
+.score small{font-size:13px;font-weight:500;color:var(--mut);font-stretch:100%;margin-left:6px}
+.pos{color:var(--mut);font-size:13px}
+.ev{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 12px}
+.ev span{font-size:13px;padding:2px 7px;border:1px solid var(--line)}
+.ev .neg{border-color:var(--red);color:var(--red)}
+.ev .pos2{background:var(--soft)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+thead th{font-size:13px;border-bottom:3px solid var(--ink);font-weight:700}
+thead th .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+tbody th{width:7.5em;font-weight:500;color:var(--mut);font-size:13px}
+tr.df td{background:var(--redbg)}
+tr.df th::after{content:" ≠";color:var(--red);font-weight:700}
+td mark{background:none;color:var(--red);font-weight:700;text-decoration:underline 2px}
+td.na{color:var(--mut)}
+.ids{font-size:12px;color:var(--mut)}
+.fig{position:relative;height:240px;border:1px solid var(--line);background:var(--soft)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.none{height:56px}
+.dist{font-size:30px;font-weight:800;font-stretch:115%;margin:10px 0 2px}
+.dist small{font-size:13px;font-weight:500;color:var(--mut)}
+.lk{font-size:13px;display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
+.lk a{color:var(--ink)}
+.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dec button{min-height:64px;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.dec button kbd{font:600 12px Archivo,sans-serif;color:var(--mut)}
+#bDup{background:var(--ink);color:var(--bg);border-color:var(--ink)}#bDup kbd{color:inherit;opacity:.7}
+#bDif{border:2px solid var(--red);color:var(--red)}
+.dec button.on{outline:4px solid var(--red);outline-offset:2px}
+.nav{display:flex;gap:6px;margin-top:6px}.nav button{flex:1;font-weight:500}
+textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);margin-top:10px;min-height:44px;padding:6px 8px}
+.st{font-size:13px;color:var(--mut);margin-top:8px}
+.st.cur{color:var(--ink)}
+.help{font-size:12px;color:var(--mut);margin-top:16px;line-height:1.7}
+.who{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.who b{color:var(--ink)}.who input{width:120px;min-height:30px;font-size:14px}
+.votes{margin:0 0 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.votes div{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.votes .vd{font-weight:700}.votes .vt{color:var(--mut);font-size:12px}
+.lock{background:var(--soft);border-left:4px solid var(--red);padding:6px 10px;font-size:14px;margin-bottom:10px}
+.conf{color:var(--red);font-weight:700}
+.fin{display:none;gap:6px;align-items:center;margin-top:8px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.fin button{min-height:32px;font-size:14px}
+.warn{background:var(--red);color:#fff;padding:6px max(3vw,14px);font-size:14px;display:none}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.empty{padding:60px 0;font-size:18px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.cmp{border-right:0}.side{position:static;border-top:1px solid var(--line)}}
+@media(max-width:600px){tbody th{width:5.5em}h1{font-size:24px}.score{font-size:34px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>重复数据中心审核</h1>
+  <div class="who" id="who"></div>
+  <div class="prog">
+    <div class="pnum" id="pnum">正在载入记录对…</div>
+    <div class="bar" id="bar"></div>
+  </div>
+</header>
+<div class="warn" id="warn">云端存储不可用：判定只保存在这个浏览器里，别人看不到。请登录 claude.ai 后刷新，或定期导出 CSV。</div>
+<div class="ctl">
+  <label>国家 <select id="fC"><option value="">全部</option></select></label>
+  <label>分数 <input id="fMin" type="number" step="0.5" placeholder="最低"> – <input id="fMax" type="number" step="0.5" placeholder="最高"></label>
+  <label>状态 <select id="fS"><option value="todo">待审（无人判过）</option><option value="mine">我还没判</option><option value="conflict">有分歧</option><option value="duplicate">一致：重复</option><option value="different">一致：不同</option><option value="final">已裁定</option><option value="skip">有人跳过</option><option value="all">全部</option></select></label>
+  <label>排序 <select id="fO"><option value="desc">分数从高到低</option><option value="asc">分数从低到高</option><option value="country">按国家</option></select></label>
+  <label>搜索 <input id="fQ" type="search" placeholder="名称/运营商/地址" style="width:160px"></label>
+  <span class="sp"></span>
+  <button id="bExp">导出 CSV</button>
+  <button id="bCopy">复制 CSV</button>
+</div>
+<main>
+  <section class="cmp" id="cmp"><div class="empty">正在载入…</div></section>
+  <aside class="side">
+    <div class="dec">
+      <button id="bDup">重复<kbd>D 或 1</kbd></button>
+      <button id="bDif">不同<kbd>F 或 2</kbd></button>
+      <button id="bSkip">跳过<kbd>S 或 3</kbd></button>
+    </div>
+    <div class="nav">
+      <button id="bPrev">← 上一对</button>
+      <button id="bUndo">撤销判定 (U)</button>
+      <button id="bNext">下一对 →</button>
+    </div>
+    <textarea id="note" placeholder="备注（可选，随判定一起保存）"></textarea>
+    <div class="fin" id="fin"><span>管理员裁定：</span><button id="bFinDup">裁定为重复</button><button id="bFinDif">裁定为不同</button></div>
+    <div class="st" id="st"></div>
+    <div class="fig" id="fig" style="margin-top:14px"><svg id="map" role="img" aria-label="两条记录的位置"></svg></div>
+    <div class="dist" id="dist"></div>
+    <div class="lk" id="lk"></div>
+    <div class="help">快捷键：D/1 重复，F/2 不同，S/3 跳过，←/→ 或 J/K 翻页，U 撤销，N 写备注。判定后自动跳到下一对。<br>多人协作：每人的判定分开保存并署名；打开某一对时会锁定 5 分钟，其他人翻页会自动跳过它。两人判定不一致时标为“有分歧”，由页面所有者或编辑者裁定。导出的 CSV 每条判定一行，放到 global_dc/review/dedup_decisions.csv，重跑 build.py 即生效。</div>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FIELDS=[["name","名称"],["operator","运营商"],["address","地址"],["city","城市"],["postcode","邮编"],["coord","坐标"],["coord_precision","坐标精度"],["sources","来源"],["source_ids","来源记录 ID"]];
+const LBL={duplicate:"重复",different:"不同",skip:"跳过"};
+const COL={duplicate:"var(--ink)",different:"var(--red)",skip:"var(--mut)"};
+const STL={todo:"待审",dup:"一致：重复",dif:"一致：不同",conflict:"有分歧",skip:"仅跳过"};
+const LOCK_MS=5*60*1000;
+let P=[],V=new Map(),L=new Map(),list=[],cur=0,col=null,lcol=null,user=null,admin=false,undoStack=[],NM={},lastLock="";
+const me={id:null,key:null};
+const LS="dcreview.v2.";
+const ls={get(k,d){try{const v=localStorage.getItem(LS+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}}};
+function hid(s){let h1=0x811c9dc5,h2=0x01000193^0x5bd1e995;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2246822519)^(h2>>>13)}return"p"+(h1>>>0).toString(16).padStart(8,"0")+(h2>>>0).toString(16).padStart(8,"0")}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1600)}
+const nameOf=v=>v.uid?(NM[v.uid]||"某位审核人"):(v.nick||"未署名");
+const mine=k=>me.key&&V.get(k)?.get(me.key);
+
+// 汇总一对的所有判定
+function agg(k){
+  const m=V.get(k);if(!m||!m.size)return{st:"todo",votes:[]};
+  const votes=[...m.values()].sort((a,b)=>(a.at||"").localeCompare(b.at||""));
+  const fin=votes.filter(v=>v.final).pop();
+  if(fin)return{st:fin.d==="duplicate"?"dup":"dif",fin,votes};
+  const ds=new Set(votes.map(v=>v.d).filter(d=>d!=="skip"));
+  return{st:ds.size===2?"conflict":ds.has("duplicate")?"dup":ds.has("different")?"dif":"skip",votes};
+}
+const lockedByOther=k=>{const l=L.get(k);return l&&l.key!==me.key&&l.until>Date.now()?l:null};
+
+async function load(){
+  const r=await fetch("review_pairs.json");
+  const reader=r.body.getReader();let got=0,chunks=[];
+  for(;;){const{done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;$("pnum").textContent=`正在载入记录对… ${(got/1048576).toFixed(1)} MB`}
+  P=JSON.parse(new TextDecoder().decode(await new Blob(chunks).arrayBuffer()));
+  const cnt={};P.forEach(p=>cnt[p.c]=(cnt[p.c]||0)+1);
+  $("fC").insertAdjacentHTML("beforeend",Object.keys(cnt).sort().map(c=>`<option value="${esc(c)}">${esc(c||"未知")} (${cnt[c]})</option>`).join(""));
+  const f=ls.get("filters",{});
+  if(f.c!=null)$("fC").value=f.c;if(f.min!=null)$("fMin").value=f.min;if(f.max!=null)$("fMax").value=f.max;if(f.s)$("fS").value=f.s;if(f.o)$("fO").value=f.o;
+  await initUser();
+  loadLocal();
+  rebuild(ls.get("curKey",null));
+  initDb();
+}
+
+async function initUser(){
+  try{user=await claude.use("user")}catch(e){user=null}
+  if(user){const m=await user.me();me.id=m.id;admin=m.canEdit||m.isOwner;if(m.id&&m.name)NM[m.id]=m.name}
+  const nick=ls.get("nick","");
+  me.key=me.id||(nick?"nick:"+nick:null);
+  drawWho();
+}
+function drawWho(){
+  const w=$("who");
+  if(me.id){w.innerHTML=`审核人 <b></b>${admin?" · 可裁定":""}`;w.querySelector("b").textContent=NM[me.id]||"你"}
+  else{w.innerHTML=`你的名字 <input id="nick" placeholder="用于署名">`;const i=$("nick");i.value=ls.get("nick","");
+    i.addEventListener("change",()=>{const v=i.value.trim();ls.set("nick",v);me.key=v?"nick:"+v:null;render()})}
+}
+
+function loadLocal(){for(const v of Object.values(ls.get("local",{}))){put(v)}}
+function put(v){if(!V.has(v.k))V.set(v.k,new Map());V.get(v.k).set(v.key,v)}
+
+async function initDb(){
+  const timer=setTimeout(()=>{if(!col){$("warn").style.display="block";$("st").textContent="云端存储未连接"}},10000);
+  let db=null;try{db=await claude.use("db")}catch(e){}
+  if(!db){clearTimeout(timer);$("warn").style.display="block";render();return}
+  col=db.collection("votes");lcol=db.collection("locks");
+  let pushed=false;
+  col.onSnapshot(snap=>{
+    clearTimeout(timer);$("warn").style.display="none";
+    const nv=new Map();
+    snap.docs.forEach(d=>{const v=d.data();if(v&&v.k&&v.key){if(!nv.has(v.k))nv.set(v.k,new Map());nv.get(v.k).set(v.key,v)}});
+    const local=ls.get("local",{});
+    if(!pushed&&!snap.metadata.fromCache){pushed=true;
+      const up=Object.values(local).filter(v=>!(nv.get(v.k)?.get(v.key))||(nv.get(v.k).get(v.key).at||"")<(v.at||""));
+      if(up.length)setTimeout(async()=>{for(const v of up){try{await col.doc(hid(v.k)+"."+hid(v.key)).set(v)}catch(e){return}}ls.set("local",{});toast(`已把本机 ${up.length} 条判定上传到云端`)},0);
+      else ls.set("local",{});}
+    for(const v of Object.values(local)){if(!nv.get(v.k)?.get(v.key)){if(!nv.has(v.k))nv.set(v.k,new Map());nv.get(v.k).set(v.key,v)}}
+    V=nv;$("st").textContent=`云端已同步 ${snap.size} 条判定`;updProg();render(true);
+  },err=>{clearTimeout(timer);$("warn").style.display="block";$("st").textContent="云端读取失败："+(err&&err.message||err)});
+  lcol.onSnapshot(snap=>{const nl=new Map();snap.docs.forEach(d=>{const v=d.data();if(v&&v.k)nl.set(v.k,v)});L=nl;render(true)},()=>{});
+}
+
+function filt(){
+  const c=$("fC").value,mn=parseFloat($("fMin").value),mx=parseFloat($("fMax").value),s=$("fS").value,o=$("fO").value,q=$("fQ").value.trim().toLowerCase();
+  ls.set("filters",{c,min:$("fMin").value,max:$("fMax").value,s,o});
+  let Lst=P.filter(p=>(!c||p.c===c)&&(isNaN(mn)||p.s>=mn)&&(isNaN(mx)||p.s<=mx));
+  if(q)Lst=Lst.filter(p=>[p.a.name,p.b.name,p.a.operator,p.b.operator,p.a.address,p.b.address,p.a.city,p.b.city].join(" ").toLowerCase().includes(q));
+  const ok={todo:p=>{const st=agg(p.k).st;return st==="todo"||st==="skip"},mine:p=>!mine(p.k),conflict:p=>agg(p.k).st==="conflict",
+    duplicate:p=>{const a=agg(p.k);return a.st==="dup"&&!a.fin},different:p=>{const a=agg(p.k);return a.st==="dif"&&!a.fin},
+    final:p=>!!agg(p.k).fin,skip:p=>agg(p.k).votes.some(v=>v.d==="skip"),all:()=>true}[s]||(()=>true);
+  Lst=Lst.filter(ok);
+  Lst.sort(o==="asc"?(x,y)=>x.s-y.s:o==="country"?(x,y)=>x.c.localeCompare(y.c)||y.s-x.s:(x,y)=>y.s-x.s);
+  return Lst;
+}
+function rebuild(keepKey){list=filt();const i=keepKey?list.findIndex(p=>p.k===keepKey):-1;cur=i>=0?i:0;
+  if(i<0&&list.length&&lockedByOther(list[0].k)){const j=list.findIndex(p=>!lockedByOther(p.k));if(j>=0)cur=j}
+  updProg();render()}
+
+function updProg(){
+  const n={dup:0,dif:0,conflict:0,skip:0,todo:0};let fin=0,my=0;
+  for(const p of P){const a=agg(p.k);n[a.st]++;if(a.fin)fin++;if(mine(p.k))my++}
+  const tot=P.length,done=n.dup+n.dif,pc=x=>(100*x/tot).toFixed(2)+"%";
+  $("pnum").innerHTML=`<span>已有结论 <b>${done}</b> / ${tot}（${(100*done/tot).toFixed(1)}%）</span><span>重复 <b>${n.dup}</b></span><span style="color:var(--red)">不同 <b style="color:var(--red)">${n.dif}</b></span><span class="conf">分歧 ${n.conflict}</span><span>已裁定 <b>${fin}</b></span><span>我判了 <b>${my}</b></span><span>当前筛选 <b>${list.length}</b> 对</span>`;
+  $("bar").innerHTML=`<i style="width:${pc(n.dup)};background:var(--ink)"></i><i style="width:${pc(n.dif)};background:var(--red)"></i><i style="width:${pc(n.conflict)};background:repeating-linear-gradient(45deg,var(--red) 0 3px,var(--ink) 3px 6px)"></i><i style="width:${pc(n.skip)};background:var(--mut);opacity:.5"></i>`;
+}
+
+const tok=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+function hi(a,b){const tb=new Set(tok(b));return String(a).split(/([^\p{L}\p{N}]+)/u).map(w=>{const t=tok(w)[0];return t&&!tb.has(t)?`<mark>${esc(w)}</mark>`:esc(w)}).join("")}
+const nrm=s=>tok(s).join(" ");
+function val(r,f){if(f==="coord")return r.lat!=null?`${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}`:"";if(f==="sources"||f==="source_ids")return String(r[f]||"").split(";").join("; ");return r[f]||""}
+
+async function resolveNames(ids){
+  ids=[...new Set(ids.filter(Boolean))];if(!user||!ids.length)return;
+  try{const ps=await user.profiles(ids);let ch=false;for(const id of ids){const n=ps[id]?.name||"";if(n&&NM[id]!==n){NM[id]=n;ch=true}}if(ch)render(true)}catch(e){}
+}
+
+// quiet=true：数据刷新引起的重绘，不改备注框、不重新锁定
+function render(quiet){
+  const p=list[cur];
+  if(!p){$("cmp").innerHTML=`<div class="empty">${P.length?"当前筛选下没有记录对。换个筛选条件，或把“状态”改成“全部”。":"没有数据。"}</div>`;$("map").innerHTML="";$("dist").textContent="";$("lk").innerHTML="";$("fin").style.display="none";return}
+  ls.set("curKey",p.k);
+  const a=agg(p.k),my=mine(p.k),lk=lockedByOther(p.k);
+  const ev=p.ev.split("；").filter(Boolean).map(e=>`<span class="${/不同|冲突|独立|km/.test(e)?"neg":"pos2"}">${esc(e)}</span>`).join("");
+  const rows=FIELDS.map(([f,l])=>{
+    const x=val(p.a,f),y=val(p.b,f);
+    const diff=f==="coord"?!!(x&&y&&p.km!=null&&p.km>0.05):f==="source_ids"?false:!!(x&&y&&nrm(x)!==nrm(y));
+    const cell=(u,w)=>diff&&f!=="coord"&&f!=="coord_precision"?hi(u,w):esc(u);
+    const cls=v=>(v?"":"na")+(f==="source_ids"?" ids":"");
+    return `<tr class="${diff?"df":""}"><th scope="row">${l}</th><td class="${cls(x)}">${x?cell(x,y):"—"}</td><td class="${cls(y)}">${y?cell(y,x):"—"}</td></tr>`}).join("");
+  const vt=a.votes.map(v=>`<div><span>${esc(nameOf(v))}${v.key===me.key?"（我）":""}</span><span class="vd" style="color:${COL[v.d]}">${v.final?"裁定：":""}${LBL[v.d]}</span><span class="vt">${esc(new Date(v.at).toLocaleString())}</span>${v.note?`<span>备注：${esc(v.note)}</span>`:""}</div>`).join("");
+  const stTxt=a.fin?`已裁定：${LBL[a.fin.d]}`:a.votes.length?STL[a.st]:"";
+  $("cmp").innerHTML=`${lk?`<div class="lock">${esc(lk.uid?(NM[lk.uid]||"另一位审核人"):(lk.nick||"另一位审核人"))} 正在审这一对（锁定还剩 ${Math.ceil((lk.until-Date.now())/60000)} 分钟）。你也可以判，但最好先审别的。</div>`:""}
+  <div class="meta"><div class="score">${p.s.toFixed(1)}<small>匹配分（≥5 自动合并）</small></div><div class="pos">第 ${cur+1} / ${list.length} 对 · ${esc(p.c)}</div>${stTxt?`<div class="pos ${a.st==="conflict"?"conf":""}" style="font-weight:700">${esc(stTxt)}</div>`:""}</div>
+  <div class="ev">${ev}</div>${vt?`<div class="votes">${vt}</div>`:""}
+  <table><thead><tr><th style="width:7.5em"></th><th><span class="dot" style="background:var(--ink)"></span>记录 A</th><th><span class="dot" style="background:var(--red)"></span>记录 B</th></tr></thead><tbody>${rows}</tbody></table>`;
+  ["bDup","bDif","bSkip"].forEach((id,i)=>$(id).classList.toggle("on",my?.d===["duplicate","different","skip"][i]));
+  $("fin").style.display=admin&&me.key&&(a.st==="conflict"||a.fin)?"flex":"none";
+  if(!quiet){$("note").value=my?.note||"";drawMap(p);clearTimeout(takeLock.t);takeLock.t=setTimeout(()=>{if(list[cur]===p)takeLock(p)},1500)}
+  if(my)$("st").textContent=`你判为“${LBL[my.d]}”，${new Date(my.at).toLocaleString()}`;
+  resolveNames([...a.votes.map(v=>v.uid),lk?.uid]);
+}
+
+async function takeLock(p){
+  if(!lcol||!me.key||mine(p.k)||lockedByOther(p.k))return;
+  const l=L.get(p.k);if(l&&l.key===me.key&&l.until-Date.now()>3*60*1000)return;
+  if(lastLock===p.k)return;lastLock=p.k;
+  try{await lcol.doc(hid(p.k)).set({k:p.k,key:me.key,uid:me.id,nick:me.id?"":ls.get("nick",""),until:Date.now()+LOCK_MS})}catch(e){}
+  setTimeout(()=>{if(lastLock===p.k)lastLock=""},60000);
+}
+
+function nice(x){const e=10**Math.floor(Math.log10(x)),m=x/e;return(m>=5?5:m>=2?2:1)*e}
+function drawMap(p){
+  const s=$("map"),W=s.clientWidth||360,H=s.clientHeight||240;
+  const pts=[["A",p.a,"var(--ink)"],["B",p.b,"var(--red)"]].filter(x=>x[1].lat!=null);
+  $("lk").innerHTML=pts.map(([n,r])=>`<a href="https://www.openstreetmap.org/?mlat=${r.lat}&mlon=${r.lon}#map=18/${r.lat}/${r.lon}" target="_blank" rel="noopener">在地图中打开 ${n}</a>`).join("")+
+    ["a","b"].filter(k=>p[k].address).map(k=>`<a href="https://www.google.com/maps/search/${encodeURIComponent([p[k].address,p[k].city,p.c].filter(Boolean).join(", "))}" target="_blank" rel="noopener">搜索 ${k.toUpperCase()} 地址</a>`).join("");
+  $("fig").classList.toggle("none",!pts.length);
+  if(!pts.length){s.innerHTML=`<text x="50%" y="34" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14">两条记录都没有坐标</text>`;$("dist").innerHTML="";return}
+  const lat0=pts.reduce((a,x)=>a+x[1].lat,0)/pts.length,kx=111.32*Math.cos(lat0*Math.PI/180),ky=110.57;
+  const xy=pts.map(x=>[x[1].lon*kx,x[1].lat*ky]);
+  const cx=(Math.min(...xy.map(v=>v[0]))+Math.max(...xy.map(v=>v[0])))/2,cy=(Math.min(...xy.map(v=>v[1]))+Math.max(...xy.map(v=>v[1])))/2;
+  const span=Math.max(0.3,(p.km||0)*1.6),sc=Math.min(W,H)/span,X=v=>W/2+(v[0]-cx)*sc,Y=v=>H/2-(v[1]-cy)*sc;
+  const gs=nice(span/4),g=[];
+  for(let gx=Math.floor((cx-W/sc/2)/gs)*gs;gx<cx+W/sc/2;gx+=gs)g.push(`<line x1="${X([gx,0])}" x2="${X([gx,0])}" y1="0" y2="${H}"/>`);
+  for(let gy=Math.floor((cy-H/sc/2)/gs)*gs;gy<cy+H/sc/2;gy+=gs)g.push(`<line y1="${Y([0,gy])}" y2="${Y([0,gy])}" x1="0" x2="${W}"/>`);
+  const sb=nice(span/3),sbp=sb*sc,sbl=sb>=1?sb+" km":Math.round(sb*1000)+" m";
+  const line=pts.length===2?`<line x1="${X(xy[0])}" y1="${Y(xy[0])}" x2="${X(xy[1])}" y2="${Y(xy[1])}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>`:"";
+  const dots=pts.map(([n,r,c],i)=>{const x=X(xy[i]),y=Y(xy[i]),dx=pts.length===2&&xy[i][0]<xy[1-i][0]?-14:14;
+    return `<circle cx="${x}" cy="${y}" r="13" fill="${c}" opacity=".15"/><circle cx="${x}" cy="${y}" r="6" fill="${c}" stroke="var(--bg)" stroke-width="2"/><text x="${x+dx}" y="${y+5}" text-anchor="${dx<0?"end":"start"}" font-weight="800" font-size="16" fill="${c}">${n}</text>`}).join("");
+  s.innerHTML=`<g stroke="currentColor" opacity=".12">${g.join("")}</g>${line}${dots}<g transform="translate(12,${H-14})"><rect x="0" y="-4" width="${sbp}" height="4" fill="currentColor"/><text x="${sbp+6}" y="1" font-size="12" fill="currentColor">${sbl}</text></g><text x="${W-10}" y="18" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${pts.length===1?`只有 ${pts[0][0]} 有坐标`:""}</text>`;
+  $("dist").innerHTML=p.km!=null?`${p.km<1?Math.round(p.km*1000)+" m":p.km.toFixed(2)+" km"}<small> 两点直线距离 · 精度 A：${esc(p.a.coord_precision||"未知")}，B：${esc(p.b.coord_precision||"未知")}</small>`:`<small>只有一条记录有坐标，无法算距离</small>`;
+}
+const ro=new ResizeObserver(()=>{if(list[cur])drawMap(list[cur])});ro.observe($("fig"));
+
+async function save(k,v){
+  const key=me.key;if(v)put(v);else V.get(k)?.delete(key);
+  updProg();
+  const local=()=>{const l=ls.get("local",{});const id=hid(k)+"."+hid(key);if(v)l[id]=v;else delete l[id];ls.set("local",l)};
+  if(col){try{const d=col.doc(hid(k)+"."+hid(key));v?await d.set(v):await d.delete();$("st").textContent="已保存到云端"}
+    catch(e){$("st").textContent="云端保存失败，已暂存本机："+(e&&e.message||e);local()}}
+  else{local();$("st").textContent="已暂存本机"}
+}
+function needName(){if(me.key)return false;toast("请先在页面顶部填写你的名字");$("nick")?.focus();return true}
+function decide(dec,final){
+  const p=list[cur];if(!p||needName())return;
+  undoStack.push([p.k,mine(p.k)||null]);
+  save(p.k,{k:p.k,key:me.key,uid:me.id,nick:me.id?"":ls.get("nick",""),d:dec,final:!!final,note:$("note").value.trim(),at:new Date().toISOString(),s:p.s,c:p.c,a_name:p.a.name,b_name:p.b.name,a_ids:p.a.source_ids,b_ids:p.b.source_ids});
+  if(lcol&&L.get(p.k)?.key===me.key)lcol.doc(hid(p.k)).delete().catch(()=>{});
+  toast(`第 ${cur+1} 对：${final?"裁定为":""}${LBL[dec]}`);
+  if(final){render();return}
+  const free=q=>!mine(q.k)&&!lockedByOther(q.k);
+  let j=cur+1;while(j<list.length&&!free(list[j]))j++;
+  if(j>=list.length){j=list.findIndex(free);if(j<0){j=cur;toast("当前筛选下已全部审完")}}
+  cur=j;render();
+}
+function undo(){
+  const u=undoStack.pop();
+  if(!u){const p=list[cur];if(p&&mine(p.k)){save(p.k,null);toast("已清除我对本对的判定");render()}return}
+  const[k,prev]=u;save(k,prev);const i=list.findIndex(p=>p.k===k);if(i>=0)cur=i;toast("已撤销");render();
+}
+function go(n){if(!list.length)return;cur=Math.max(0,Math.min(list.length-1,cur+n));render()}
+
+async function csv(){
+  const q=v=>{v=String(v??"");return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const all=[];V.forEach(m=>m.forEach(v=>all.push(v)));
+  await resolveNames(all.map(v=>v.uid));
+  const H=["pair_key","decision","final","reviewer","reviewer_id","consensus","note","reviewed_at","score","country_iso3","a_name","a_source_ids","b_name","b_source_ids"];
+  const rows=all.sort((x,y)=>(x.k).localeCompare(y.k)||(x.at||"").localeCompare(y.at||"")).map(v=>{const a=agg(v.k);
+    return[v.k,v.d,v.final?1:0,nameOf(v),v.uid||v.key,a.fin?"裁定："+LBL[a.fin.d]:STL[a.st],v.note,v.at,v.s,v.c,v.a_name,v.a_ids,v.b_name,v.b_ids].map(q).join(",")});
+  return{text:"﻿"+[H.join(","),...rows].join("\r\n")+"\r\n",n:all.length};
+}
+$("bExp").onclick=async()=>{
+  try{const dl=await claude.use("downloads");if(!dl)throw 0;const c=await csv();await dl.save({filename:"dedup_decisions.csv",data:new Blob([c.text],{type:"text/csv"})});toast(`已导出 ${c.n} 条判定`)}
+  catch(e){toast("下载不可用，请用“复制 CSV”")}
+};
+$("bCopy").onclick=async()=>{try{const c=await csv();await navigator.clipboard.writeText(c.text);toast(`已复制 ${c.n} 条判定`)}catch(e){toast("复制失败")}};
+$("bDup").onclick=()=>decide("duplicate");$("bDif").onclick=()=>decide("different");$("bSkip").onclick=()=>decide("skip");
+$("bFinDup").onclick=()=>decide("duplicate",true);$("bFinDif").onclick=()=>decide("different",true);
+$("bPrev").onclick=()=>go(-1);$("bNext").onclick=()=>go(1);$("bUndo").onclick=undo;
+["fC","fMin","fMax","fS","fO"].forEach(id=>$(id).addEventListener("change",()=>rebuild(list[cur]?.k)));
+$("fQ").addEventListener("input",()=>{clearTimeout(rebuild.t);rebuild.t=setTimeout(()=>rebuild(list[cur]?.k),250)});
+$("note").addEventListener("change",()=>{const p=list[cur],d=p&&mine(p.k);if(d)save(p.k,{...d,note:$("note").value.trim(),at:new Date().toISOString()})});
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const t=e.target.tagName;
+  if(t==="TEXTAREA"||t==="SELECT"||t==="INPUT"){if(e.key==="Escape")e.target.blur();return}
+  const m={d:()=>decide("duplicate"),"1":()=>decide("duplicate"),f:()=>decide("different"),"2":()=>decide("different"),s:()=>decide("skip"),"3":()=>decide("skip"),arrowleft:()=>go(-1),k:()=>go(-1),arrowright:()=>go(1),j:()=>go(1),u:undo,n:()=>$("note").focus()}[e.key.toLowerCase()];
+  if(m){e.preventDefault();m()}
+});
+setInterval(()=>{if(list[cur])render(true)},60000);
+load().catch(e=>{$("cmp").innerHTML=`<div class="empty">数据载入失败：${esc(e&&e.message||e)}</div>`});
+}
+</script>
+</body>
+</html>

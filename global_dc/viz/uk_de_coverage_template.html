@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>英国与德国数据中心服务覆盖范围</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/*LEAFLET_CSS*/</style>
+<script>/*LEAFLET_JS*/</script>
+<style>
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#2B2540;background:#FAF9FC}
+#map{position:absolute;top:0;left:340px;right:0;bottom:0}
+#side{position:absolute;top:0;left:0;width:340px;bottom:0;overflow:auto;padding:16px;box-sizing:border-box;background:#fff;border-right:1px solid #DDD8E8;font-size:13px;line-height:1.6}
+h1{font-size:18px;margin:0 0 6px}h2{font-size:14px;margin:16px 0 6px}
+.muted{color:#7A7590;font-size:12px}.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+label{display:block;cursor:pointer}.pop b{color:#5B3F8C}.pop td{padding:1px 6px 1px 0;vertical-align:top}
+.tag{display:inline-block;padding:0 5px;border-radius:3px;font-size:11px;background:#EEEAF5;color:#5B3F8C}
+</style></head><body>
+<div id="side">
+<h1>英国与德国数据中心服务覆盖范围</h1>
+<div class="muted">点击设施查看推测服务半径、在场网络和外国网络来源国。数据：global_dc v0.1 + PeeringDB 2026-12-07。</div>
+<h2>显示</h2>
+<label><input type="checkbox" id="cGBR" checked> 英国设施</label>
+<label><input type="checkbox" id="cDEU" checked> 德国设施</label>
+<label><input type="checkbox" id="cOnlyNet"> 只看有 PeeringDB 网络数据的设施</label>
+<h2>推测服务半径 <span class="tag">M5 · 低置信度 · 规则推定</span></h2>
+<div id="tiers"></div>
+<h2>跨境服务 <span class="tag">M2 · 中置信度</span></h2>
+<label><input type="checkbox" id="cFlow" checked> 外国网络来源国连线（线宽 = 网络数）</label>
+<label>最少网络数 <input type="range" id="fmin" min="3" max="100" value="10"> <span id="fminv">10</span></label>
+<div class="muted">点的颜色深浅 = 设施内外国网络占比（灰色 = 无数据）；点击设施会画出该设施自己的推测半径圈；勾选上方层级可一次显示该层全部半径圈。</div>
+<h2>摘要</h2><div id="stats"></div>
+<h2>方法说明</h2>
+<div class="muted">M5 半径：云/AI 1,500 km，互联枢纽（≥50 网络或 ≥3 IXP）1,000 km，一般托管 300 km，企业/小型与边缘 50 km；往返时延约 半径×1.5/100 km（ms）。这是推测值，不代表真实客户分布。<br>
+M2：PeeringDB 中在该设施接入的网络按其组织注册国计数，多设施合并时会重复计数（上限）。PeeringDB 只覆盖约 1/5 的英德设施。</div>
+</div>
+<div id="map"></div>
+<script>
+/*DATA*/
+const map=L.map('map',{preferCanvas:true}).setView([52.5,4],5);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:18}).addTo(map);
+const ring=L.layerGroup().addTo(map), dots=L.layerGroup().addTo(map), flowL=L.layerGroup().addTo(map), sel=L.layerGroup().addTo(map);
+const show={}; const tierDiv=document.getElementById('tiers');
+Object.entries(TIERS).forEach(([t,[r,c,lab]])=>{const n=PTS.filter(p=>p.tier===t).length;show[t]=false;
+ tierDiv.insertAdjacentHTML('beforeend',`<label><input type="checkbox" data-t="${t}" ${show[t]?'checked':''}> <span class="sw" style="background:${c}"></span>${lab}（${n}）</label>`)});
+tierDiv.querySelectorAll('input').forEach(i=>i.onchange=()=>{show[i.dataset.t]=i.checked;draw()});
+const fcol=f=>f==null?'#B5B0C2':`rgb(${Math.round(240-f*150)},${Math.round(235-f*180)},${Math.round(250-f*110)})`;
+const pct=v=>v==null?'无数据':(v*100).toFixed(0)+'%';
+function pop(p){return `<div class="pop"><b>${p.n}</b><br>${p.op} · ${p.city} ${p.c==='GBR'?'英国':'德国'}<table>
+<tr><td>层级</td><td>${p.tier}</td></tr><tr><td>推测半径</td><td>${p.r.toLocaleString()} km（推测）</td></tr>
+<tr><td>半径内外国</td><td>${p.m5x||'无'}</td></tr><tr><td>在场网络</td><td>${p.net}，IXP ${p.ixp}</td></tr>
+<tr><td>全球型网络</td><td>${pct(p.g)}</td></tr><tr><td>外国网络</td><td>${pct(p.f)}</td></tr>
+<tr><td>外国来源国</td><td>${p.m2||'无'}</td></tr><tr><td>坐标精度</td><td>${p.prec}</td></tr></table><span class="muted">${p.id}</span></div>`}
+function draw(){ring.clearLayers();dots.clearLayers();flowL.clearLayers();
+ const only=document.getElementById('cOnlyNet').checked;
+ const ok=p=>document.getElementById('c'+p.c).checked&&(!only||p.net>0);
+ PTS.filter(ok).forEach(p=>{const [r,c]=TIERS[p.tier]||[p.r,'#888'];
+  if(show[p.tier]&&r>=300) L.circle([p.lat,p.lon],{radius:r*1000,color:c,weight:0.6,opacity:0.25,fill:r===300,fillOpacity:0.03,interactive:false}).addTo(ring);
+  L.circleMarker([p.lat,p.lon],{radius:p.net>0?3+Math.sqrt(p.net)/2:2.5,color:c,weight:1,fillColor:fcol(p.f),fillOpacity:0.9})
+   .bindPopup(pop(p),{maxWidth:360}).on('click',()=>{sel.clearLayers();L.circle([p.lat,p.lon],{radius:p.r*1000,color:c,weight:2,dashArray:'6 4',fill:false}).addTo(sel)}).addTo(dots)});
+ if(document.getElementById('cFlow').checked){const m=+document.getElementById('fmin').value;
+  FLOWS.filter(f=>f.v>=m&&document.getElementById('c'+f.src).checked).forEach(f=>{
+   L.polyline([f.a,f.b],{color:f.src==='GBR'?'#2E86AB':'#C0392B',weight:1+f.v/25,opacity:0.5})
+    .bindTooltip(`${f.to} 的网络在${f.src==='GBR'?'英国':'德国'}设施中：${f.v}`).addTo(flowL)})}}
+['cGBR','cDEU','cOnlyNet','cFlow'].forEach(i=>document.getElementById(i).onchange=draw);
+document.getElementById('fmin').oninput=e=>{document.getElementById('fminv').textContent=e.target.value;draw()};
+document.getElementById('stats').innerHTML=Object.entries(STATS).map(([k,v])=>`<b>${k==='GBR'?'英国':'德国'}</b>：设施 ${v.n}，有坐标 ${v.coords}，有网络数据 ${v.pdb}；外国网络占比 ${(v.fshare*100).toFixed(0)}%；推测半径跨出国境 ${v.m5x} 个`).join('<br>');
+draw();
+</script></body></html>

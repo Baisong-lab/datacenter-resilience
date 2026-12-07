@@ -1,0 +1,10 @@
+company_id,name,domain,isic_rev4,icio_sector,sector_label,source
+CO001,Arm Holdings,arm.com,C26,C26,计算机、电子和光学产品,公开资料
+CO002,AstraZeneca,astrazeneca.com,C21,C21,医药,公开资料
+CO003,Darktrace,darktrace.com,J62,J62_63,IT 与信息服务,公开资料
+CO004,Raspberry Pi,raspberrypi.com,C26,C26,计算机、电子和光学产品,公开资料
+CO005,Abcam,abcam.com,C21,C21,医药（抗体试剂）,公开资料
+CO006,University of Cambridge,cam.ac.uk,P85,P,教育,公开资料
+CO007,Cambridge University Press & Assessment,cambridge.org,J58,J58T60,出版,公开资料
+CO008,Cambridge University Hospitals NHS FT,cuh.nhs.uk,Q86,Q,卫生与社会工作,公开资料
+CO009,Cambridgeshire County Council,cambridgeshire.gov.uk,O84,O,公共管理,公开资料
