@@ -30,4 +30,4 @@
 
 已上传的原始数据：OpenStreetMap（ODbL）、Compute Atlas（CC BY 4.0）、中国大型数据中心 POI（Science Data Bank，CC BY 4.0，须引用原文）、iptoasn（PDDL）、Wikidata 企业表（CC0）、企业域名 DNS 观测结果（自行采集）。
 
-注意：`output/` 中的合并结果表包含由上述未上传来源（含 DCWMap、PeeringDB）派生的字段。本仓库为私有仓库；如果将来公开，需要先确认这些来源的条款或剔除相应字段。
+注意：`output/` 中的合并结果表包含由上述未上传来源（含 DCWMap、PeeringDB）派生的字段，使用时请注明来源并遵守各自条款（见 SOURCES.md）。
