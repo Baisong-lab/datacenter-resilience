@@ -37,6 +37,24 @@ python dcm_scraper.py parse
 - 电脑休眠会中断，重跑即可续上。
 - 跑之前可以先运行离线测试：`python tests/test_dcm_scraper.py`（本地模拟站点，不联网）。
 
+## 多人协作爬取
+
+全站约 1.6 万个设施页，一个人按 7 秒一页要跑约 31 小时。分给几个人同时跑，每人只抓自己那一份：
+
+1. 下载脚本：<https://raw.githubusercontent.com/Baisong-lab/datacenter-resilience/main/global_dc/scripts/dcm_scraper.py>（右键另存为），或下载整个仓库 <https://github.com/Baisong-lab/datacenter-resilience/archive/refs/heads/main.zip>。
+2. 先说好一共几个人（M）、自己是第几号（N），然后：
+   ```bash
+   python dcm_scraper.py sitemap
+   python dcm_scraper.py crawl --part N/M --limit 20   # 试跑
+   python dcm_scraper.py crawl --part N/M --ecosystem   # 正式跑，可随时中断、重跑续上
+   python dcm_scraper.py parse
+   ```
+   `--part` 按网址哈希分份，各份互不重叠，和谁先下载 sitemap 无关。6 个人时每人约 2,650 页，约 5 小时（加 `--ecosystem` 会更久）。
+3. 想按地区分工也可以用 `--country`，例如 `--country germany,france` 或 `--country usa/virginia,usa/texas`。`python dcm_scraper.py countries` 会列出各国家和美国各州的页数（2026-12-08：美国 6,587，其中弗吉尼亚 939、得州 781；英国 731，德国 645，中国 537）。
+4. 跑完把整个 `dcm_data` 文件夹压缩发回给项目负责人。`cache/` 里是原始数据，合并时会重新 `parse`，所以请连同 `cache/` 一起发。
+
+请不要调低 `--delay`，也不要同一个人开多个窗口并行跑：几个人分开跑时，每个人仍然各自限速。
+
 ## 输出
 
 默认在 `./dcm_data/`：

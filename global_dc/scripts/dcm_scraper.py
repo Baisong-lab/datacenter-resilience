@@ -21,6 +21,9 @@ URL 清单来自站点公开的 sitemap.xml（sitemap/dcs_*.xml）。
     python dcm_scraper.py crawl                         #    全量（约 1.6 万页 × 6 秒 ≈ 27 小时，可随时 Ctrl+C，重跑会续上）
     python dcm_scraper.py crawl --ecosystem             #    同时抓有服务商的设施的 ecosystem 页（请求数会增加）
     python dcm_scraper.py parse                         # 3) 从缓存生成 CSV（随时可跑，不联网）
+    python dcm_scraper.py countries                     #    各国家/美国各州的页数，多人分工时用
+    python dcm_scraper.py crawl --country usa/virginia,usa/texas   # 美国可按州分
+    python dcm_scraper.py crawl --part 2/6              # 多人分工：共 6 人，我负责第 2 份（各份互不重叠）
 
 输出（默认目录 ./dcm_data/，用 --out 改）
     cache/sitemap/*.xml          sitemap 原文
@@ -45,6 +48,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import urllib.robotparser
+import zlib
 
 BASE = "https://www.datacentermap.com"
 UA = "dc-research-crawler/0.1 (academic research; low-rate)"
@@ -225,6 +229,22 @@ def has_ecosystem(pp):
     return any(int(st.get(k) or 0) > 0 for k in ("networkproviders", "serviceproviders", "clouds", "ixps", "networkpresence"))
 
 
+def cmd_countries(a):
+    """统计 urls.txt 里每个国家（美国按州）的设施页数，方便分工。"""
+    from collections import Counter
+    up = os.path.join(a.out, "urls.txt")
+    if not os.path.exists(up):
+        sys.exit("没有 urls.txt，请先运行: python dcm_scraper.py sitemap")
+    c = Counter()
+    for u in open(up, encoding="utf-8"):
+        parts = urllib.parse.urlparse(u.strip()).path.strip("/").split("/")
+        if parts and parts[0]:
+            c[parts[0] + ("/" + parts[1] if parts[0] == "usa" and len(parts) > 1 else "")] += 1
+    for k, n in c.most_common():
+        print(f"{n:6d}  {k}")
+    print(f"共 {sum(c.values())} 页，{len(c)} 个国家/州")
+
+
 def cmd_crawl(a):
     up = os.path.join(a.out, "urls.txt")
     if a.urls_file:
@@ -233,8 +253,17 @@ def cmd_crawl(a):
         sys.exit("没有 urls.txt，请先运行: python dcm_scraper.py sitemap")
     urls = [u.strip() for u in open(up, encoding="utf-8") if u.strip().startswith("http")]
     if a.country:
-        cs = {c.strip().lower() for c in a.country.split(",")}
-        urls = [u for u in urls if urllib.parse.urlparse(u).path.strip("/").split("/")[0] in cs]
+        # 可写国家（usa）或国家/州（usa/virginia），逗号分隔；按网址路径前缀匹配
+        cs = [c.strip().lower().strip("/") for c in a.country.split(",") if c.strip()]
+        urls = [u for u in urls if any((urllib.parse.urlparse(u).path.strip("/") + "/").startswith(c + "/") for c in cs)]
+    if a.part:
+        # 多人分工：按 URL 的 CRC32 哈希分成 M 份，取第 N 份；与 urls.txt 的顺序和抓取时间无关，各人结果不重叠
+        try:
+            k, m = (int(x) for x in a.part.split("/"))
+            assert 1 <= k <= m
+        except Exception:
+            sys.exit("--part 写成 N/M，如 2/6 表示共 6 人、我负责第 2 份")
+        urls = [u for u in urls if zlib.crc32(u.encode("utf-8")) % m == k - 1]
     nf_path = os.path.join(a.out, "not_found.txt")  # 404/410 的 URL 记下来，续爬时不再请求
     not_found = set(open(nf_path, encoding="utf-8").read().split()) if os.path.exists(nf_path) else set()
     todo = [u for u in urls if not os.path.exists(cache_path(a.out, u)) and u not in not_found]
@@ -481,16 +510,18 @@ def main():
     s1 = sp.add_parser("sitemap", help="下载 sitemap，生成 urls.txt")
     s1.add_argument("--refresh", action="store_true", help="重新下载已缓存的子 sitemap")
     s2 = sp.add_parser("crawl", help="抓取设施页（可断点续爬）")
-    s2.add_argument("--country", help="只抓这些国家的 URL 段，逗号分隔，如 united-kingdom,germany,usa")
+    s2.add_argument("--country", help="只抓这些国家（或美国的州），逗号分隔，如 united-kingdom,germany 或 usa/virginia,usa/texas")
+    s2.add_argument("--part", help="多人分工：N/M，共 M 人时负责第 N 份，如 --part 2/6")
     s2.add_argument("--limit", type=int, default=0, help="本次最多抓多少页（试跑用）")
     s2.add_argument("--ecosystem", action="store_true", help="对有服务商/网络的设施，再抓其 /ecosystem/ 页")
     s2.add_argument("--urls-file", help="用自定义 URL 清单代替 urls.txt")
     sp.add_parser("parse", help="从缓存生成 CSV（不联网）")
+    sp.add_parser("countries", help="列出各国家/美国各州的设施页数（不联网，用于分工）")
     a = ap.parse_args()
     if a.delay < 3:
         sys.exit("--delay 不能低于 3 秒")
     os.makedirs(a.out, exist_ok=True)
-    {"sitemap": cmd_sitemap, "crawl": cmd_crawl, "parse": cmd_parse}[a.cmd](a)
+    {"sitemap": cmd_sitemap, "crawl": cmd_crawl, "parse": cmd_parse, "countries": cmd_countries}[a.cmd](a)
 
 
 if __name__ == "__main__":

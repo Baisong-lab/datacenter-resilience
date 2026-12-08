@@ -2,6 +2,7 @@
 
 ## 2026-12-08
 - **Data Center Map 爬虫**：新增 `global_dc/scripts/dcm_scraper.py`（用户本机运行；遵守 robots.txt、单线程低频、断点续爬、遇访问控制即停）与运行说明 `DCM_SCRAPER.md`；`build.py` 新增 8f 步，读取 `raw/datacentermap_*/dcm_facilities.csv` 合并。
+- 爬虫新增多人分工：`--part N/M` 按网址哈希分份、`--country usa/<州>`、`countries` 子命令；说明里加了协作步骤。
 - `build.py` 同步为项目文件夹最新版（含中国 SciData 气候字段、中国候选对复核）。
 
 ## 2026-12-07
