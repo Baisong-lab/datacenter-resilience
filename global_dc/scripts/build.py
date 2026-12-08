@@ -240,7 +240,9 @@ FIELDS = ["dc_id", "name", "operator", "operator_raw", "address", "city", "admin
           "status", "status_source",
           "cooling_type", "cooling_raw", "cooling_source",
           "pue", "pue_source",
-          "operator_category", "postcode", "dedup_note", "sources", "source_ids"]
+          "operator_category", "postcode",
+          "climate_temp_c", "climate_precip_mm", "elevation_m", "climate_zone", "climate_source",
+          "dedup_note", "sources", "source_ids"]
 recs = []
 
 
@@ -684,6 +686,25 @@ if os.path.exists(cn_path):
         if row["type"] == "Internet enterprise" and not r["facility_type"]:
             r["facility_type"], r["facility_type_basis"] = "云计算相关", "SciData 运营主体=互联网企业"
 
+# 8d-2. 同一 SciData POI 的完整版（2026-12-08 用户提供，同 1,004 个 Object-ID、坐标一致），多出气候/海拔字段：
+#   temp_C（年均气温 ℃）、precip_mm（降水，原文单位 mm，数值量级为日均）、elevation_m（海拔）、climate_zone_CN（气候区）。
+#   只给含 SciData 来源 id 的记录补这几个字段；多个 POI 合到同一记录时取 id 排序第一个。
+cl_path = os.path.join(RAW, "china_scidata_poi_2024_climate.csv")
+if os.path.exists(cl_path):
+    CL = {row["Object-ID"]: row for row in csv.DictReader(open(cl_path, encoding="utf-8-sig"))}
+    for r in recs:
+        ids = sorted(x.split(":", 1)[1] for x in r["source_ids"] if x.startswith("SciData_CN2024:"))
+        row = next((CL[x] for x in ids if x in CL), None)
+        if row is None:
+            continue
+        r["climate_temp_c"] = round(float(row["temp_C"]), 2) if row["temp_C"] else ""
+        r["climate_precip_mm"] = round(float(row["precip_mm"]), 3) if row["precip_mm"] else ""
+        r["elevation_m"] = row["elevation_m"]
+        z = row["climate_zone_CN"].strip().replace("鈥揟", "–T").lower()  # 原文件有一处 GBK 乱码与大小写不统一
+        r["climate_zone"] = {"subtropical monsoon": "subtropical monsoon climate"}.get(z, z)
+        r["climate_source"] = "SciData_CN2024:" + row["Object-ID"]
+        stats["SciData 中国 气候字段补充"] += 1
+
 # ---------------------------------------------------------------- 8e. Data Centers World Map（map.datacente.rs，DCWMap/ColoResearch）
 # 2026-12-07 经用户电脑从地图公开接口 /api/geo/world 下载一次（用户决定采集并自担风险；站点条款链接失效，无法核实）。
 # 字段：名称、公司、国家、坐标、gross_max_power（kW，总电力）、m2（白空间）、投产时间、IXP/网络/云/CDN/光纤列表、认证。
@@ -719,6 +740,51 @@ if os.path.exists(dcw_path):
 
     merge_source(dcw_items, "DCWMap", dcw_fields)
 
+# ---------------------------------------------------------------- 8f. Data Center Map（datacentermap.com 公开设施页）
+# 用户在自己电脑上用 scripts/dcm_scraper.py 低频抓取（用户自担条款风险），把 dcm_facilities.csv 放到
+# raw/datacentermap_<日期>/ 下即可；有多份时取日期最新的一份。没有文件时本步跳过。
+# 园区（Campus）且有子楼的记录只是楼的汇总，跳过，避免与子楼重复；园区子楼关系见 dcm_relations.csv。
+import glob as _glob
+_dcm_files = sorted(_glob.glob(os.path.join(RAW, "datacentermap_*", "dcm_facilities.csv")))
+if _dcm_files:
+    dcm_items = []
+    for row in csv.DictReader(open(_dcm_files[-1], encoding="utf-8-sig")):
+        if row["listing_type"] == "Campus" and int(float(row["n_children"] or 0)) > 0:
+            stats["DCM 园区汇总记录（跳过）"] += 1
+            continue
+        lat, lon = to_f(row["lat"]), to_f(row["lon"])
+        if lat is None or lon is None or not (-90 <= lat <= 90 and -180 <= lon <= 180) or (lat == 0 and lon == 0):
+            lat = lon = None
+        addr = ", ".join(x for x in (row["address"], row["address_details"]) if x)
+        dcm_items.append(dict(name=norm_txt(row["name"]), operator=norm_txt(row["operator"]), address=norm_txt(addr),
+                              city=row["city"], admin1=row["admin1"], postcode=row["postcode"],
+                              iso=iso3(row["country"]) or (iso3_from_point(lat, lon) if lat is not None else ""),
+                              lat=lat, lon=lon, sid=row["dcm_id"], row=row))
+
+    def dcm_fields(r, it):
+        row, src = it["row"], f"DCM:{it['sid']}"
+        put_coords(r, it, "DCM", "建筑级")
+        if fnum(row["it_capacity_mw"]):
+            if setf(r, "it_capacity_mw", fnum(row["it_capacity_mw"]), src, {"capacity_type": row["capacity_type"]}):
+                r["capacity_source"] = src
+        if fnum(row["building_area_m2"]):
+            if setf(r, "building_area_m2", fnum(row["building_area_m2"]), src, {"building_area_type": row["building_area_type"]}):
+                r["building_area_source"] = src
+        if row["status"]:
+            setf(r, "status", row["status"], src + "（stage 推定）")
+        if fnum(row["pue"]):
+            setf(r, "pue", fnum(row["pue"]), src)
+        if row["cooling_raw"]:
+            c = cooling_class(row["cooling_raw"])
+            if c:
+                setf(r, "cooling_type", c, src, {"cooling_raw": row["cooling_raw"]})
+        if row["facility_type"] and row["facility_type"] != "普通" and not r["facility_type"]:
+            r["facility_type"], r["facility_type_basis"] = row["facility_type"], row["facility_type_basis"]
+        r["sources"].add("DCM")
+
+    merge_source(dcm_items, "DCM", dcm_fields)
+    print("DCM 文件:", os.path.relpath(_dcm_files[-1], RAW))
+
 # ---------------------------------------------------------------- 8b. 全局去重：跨来源实体匹配（综合打分）
 # 对同一国家内的候选记录对计算综合得分：
 #   坐标距离（仅两条都是建筑级/轮廓坐标时）、地址（街道 + 门牌号）、邮编、城市、运营商、名称核心词、站点代码、
@@ -726,7 +792,7 @@ if os.path.exists(dcw_path):
 # 合并时保留全部 source_ids 与各字段 *_source 溯源。
 ER_AUTO, ER_REVIEW = 5.0, 3.0
 PRECISE = ("建筑轮廓", "建筑级")
-CURATED = {"OSM", "SciData_CN2024", "PeeringDB", "ComputeAtlas", "DCWMap"}  # 这些来源内部各条记录本身就是不同设施
+CURATED = {"OSM", "SciData_CN2024", "PeeringDB", "ComputeAtlas", "DCWMap", "DCM"}  # 这些来源内部各条记录本身就是不同设施
 STREET_WORDS = {"street", "st", "road", "rd", "avenue", "ave", "av", "drive", "dr", "lane", "ln", "way", "boulevard", "blvd",
                 "place", "pl", "court", "ct", "parkway", "pkwy", "highway", "hwy", "close", "strasse", "straße", "str",
                 "weg", "allee", "platz", "ring", "rue", "via", "calle", "avenida", "rua", "chemin", "boulevard", "unit",
@@ -933,6 +999,93 @@ for i, j in pairs:
         continue
     sc, ev = pair_score(i, j)
     if sc >= ER_REVIEW:
+        scored.append((sc, i, j, ev))
+
+# ---- 8b-CN. 中国：SciData POI（只有坐标+运营主体类型，无名称/运营商）与其他来源记录的候选对，只进人工复核（不自动合并）
+# (a) SciData 点与其他来源有坐标记录相距 0.15–1 km（<0.3 km 的大多已在 8d 直接并入）；
+# (b) 其他来源无坐标记录（多为 ATLAS，只有地址）：从地址识别城市，若该市“类型相容”的 SciData 点 ≤ CN_MAX 个，逐一列为候选。
+# 类型相容：电信运营商 ↔ 中国电信/联通/移动；互联网企业 ↔ 阿里/腾讯/百度等；第三方 IDC ↔ 万国/世纪互联等（含外资云）；
+# “其他/园区配套/技术属性专用”与任何运营商相容；运营商未知时也视为相容。
+SCI = "SciData_CN2024"
+CN_MAX = 3
+CN_OPCLASS = [("tel", r"china telecom|china unicom|china mobile|tietong|chinanet|ctg\b|电信|联通|移动"),
+              ("net", r"alibaba|aliyun|tencent|baidu|bytedance|douyin|jd\.?com|jingdong|huawei|kuaishou|meituan|netease|kingsoft|"
+                      r"apple|microsoft|azure|amazon|aws|google|sina|sohu|qihoo|360|xiaomi|ctrip|pinduoduo|阿里|腾讯|百度|华为|字节"),
+              ("idc", r"gds|万国|21vianet|vnet|世纪互联|chindata|秦淮|sinnet|光环新网|equinix|zenlayer|range|princeton|pdg|dr\.? ?peng|鹏博士|"
+                      r"bluesea|ucloud|digital realty|nttc?|kddi|stt|keppel|global switch|cyrusone|aofei|奥飞|数据港|athub|sunevision|"
+                      r"pccw|chief|newtt|iadvantage|daily|bdx|tus|colocation|idc")]
+CN_ANY = {"其他", "区域/园区配套", "技术属性专用（算力/超算等）"}
+
+
+def cn_opclass(op):
+    o = (op or "").lower()
+    for k, rx in CN_OPCLASS:
+        if re.search(rx, o):
+            return k
+    return ""
+
+
+def cn_compat(cat, op):
+    k = cn_opclass(op)
+    if not k or cat in CN_ANY or not cat:
+        return True
+    return (k == "tel" and cat == "电信运营商") or (k == "net" and cat in ("互联网企业", "第三方 IDC 服务商")) or \
+        (k == "idc" and cat == "第三方 IDC 服务商")
+
+
+have = {(min(i, j), max(i, j)) for _, i, j, _ in scored}
+cn_ids = [i for i, r in enumerate(recs) if r["country_iso3"] == "CHN"]
+sci_only = [i for i in cn_ids if {s.split("（")[0] for s in recs[i]["sources"]} == {SCI}]
+cn_oth = [i for i in cn_ids if not any(s.startswith(SCI) for s in recs[i]["sources"])]
+cn_pairs = []
+# (a) 距离
+cn_grid = defaultdict(list)
+for i in sci_only:
+    cn_grid[(int(F[i]["lat"] * 50), int(F[i]["lon"] * 50))].append(i)
+for j in cn_oth:
+    r = recs[j]
+    if F[j]["lat"] is None or r["coord_precision"] == "城市中心点":
+        continue
+    gi, gj = int(F[j]["lat"] * 50), int(F[j]["lon"] * 50)
+    near = []
+    for di in (-1, 0, 1):
+        for dj in (-1, 0, 1):
+            for i in cn_grid.get((gi + di, gj + dj), []):
+                d = hav(F[i]["lat"], F[i]["lon"], F[j]["lat"], F[j]["lon"])
+                if 0.15 <= d <= 1.0 and cn_compat(recs[i]["operator_category"], r["operator"]):
+                    near.append((d, i))
+    for d, i in sorted(near)[:CN_MAX]:
+        sc = 4.0 if d < 0.5 else 3.0
+        cn_pairs.append((sc, i, j, [f"距离{d * 1000:.0f}m", f"SciData类型={recs[i]['operator_category']}",
+                                    "SciData无名称/运营商，请看地图与对方名称判断"]))
+        stats["中国候选：距离 0.15–1km"] += 1
+# (b) 无坐标记录按城市
+sci_city = defaultdict(list)
+for i in sci_only:
+    sci_city[city_key(recs[i]["city"])].append(i)
+city_pat = sorted((c for c in sci_city if len(c) >= 4), key=len, reverse=True)
+for j in cn_oth:
+    r = recs[j]
+    if F[j]["lat"] is not None:
+        continue
+    text = re.sub(r"['’`]", "", strip_acc(" ".join([r["city"], r["address"], r["name"]]).lower()))
+    city = next((c for c in city_pat if re.search(r"(?<![a-z])" + c + r"(?![a-z])", text)), "")
+    if not city:
+        stats["中国无坐标记录：地址中识别不出城市"] += 1
+        continue
+    cand = [i for i in sci_city[city] if cn_compat(recs[i]["operator_category"], r["operator"])]
+    if not cand:
+        stats["中国无坐标记录：该市无类型相容的 SciData 点"] += 1
+        continue
+    if len(cand) > CN_MAX:
+        stats["中国无坐标记录：该市候选过多（未列出，需地理编码后再比对）"] += 1
+        continue
+    for i in cand:
+        cn_pairs.append((3.0, i, j, [f"同城市（{recs[i]['city']}）", f"该市类型相容的 SciData 点{len(cand)}个",
+                                     f"SciData类型={recs[i]['operator_category']}", "对方无坐标，请按地址在地图上核对"]))
+        stats["中国候选：无坐标记录按城市"] += 1
+for sc, i, j, ev in cn_pairs:
+    if (min(i, j), max(i, j)) not in have:
         scored.append((sc, i, j, ev))
 scored.sort(key=lambda t: -t[0])
 
