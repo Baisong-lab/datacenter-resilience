@@ -155,3 +155,13 @@ v0.1 覆盖率（23,174 个设施）：有任意企业依赖 6,013（25.9%）；
 
 覆盖范围 M1–M3 已推广到全球：`coverage.py` 优先读取 `raw/peeringdb_global_2026-12-07/`（由 service_relations.py 从 PeeringDB 全量快照生成，格式同英德试点），4,092 个设施有在场网络（M1、M2），1,925 个有 IXP（M3）；英、德结果与试点逐条一致。
 图：`viz/service_relations_overview.png`（`viz/make_service_overview.py` 生成）。
+
+## 建筑轮廓估算面积（Overture，2026-12-08）`output/facility_building_footprint.csv`
+- 目的：给有点坐标、但没有面积的设施补“建筑占地面积”。脚本 `scripts/building_footprints.py`，在 build.py 之后运行：`fetch`（从 S3 取设施周围 65 米内的建筑轮廓，缓存到 `raw/overture_buildings_2026-11-18/`）→ `match`（写本表）→ `apply`（把估算列并入 `global_dc_facilities*.csv`）。build.py 重跑后只需再跑一次 `apply`；坐标变了的设施不会套用旧匹配。
+- 来源：Overture Maps buildings 2026-11-18.0（ODbL；融合 OSM、Microsoft/Google 机器识别轮廓等），云容器可匿名读 S3。
+- 匹配规则：候选为设施点 30 米内的轮廓；排除住宅、温室、车库、学校、宗教等类别和面积 < 300 m² 的楼；点在合理轮廓内取该楼，否则取最近的合理轮廓。
+- 置信度：高 = 点在轮廓内且坐标为建筑级；中 = 点在轮廓内但坐标精度较低，或 10 米内最近楼；低 = 其余。轮廓 > 15 万 m²（多为园区/仓库合并轮廓）或 ≥3 个设施共用同一栋楼时降一级。
+- 新增列（不覆盖已有 `building_area_m2`）：`building_area_est_m2`、`building_area_est_type`（建筑占地（轮廓估算））、`building_area_est_source`（Overture 版本 + 轮廓来源）、`building_area_est_method`（点在轮廓内 / 最近轮廓（N 米））、`building_area_est_confidence`（高/中/低）。
+- 结果：可补对象 9,808 条（坐标非城市中心点、无面积），补上 6,095 条（高 2,792、中 1,372、低 1,931）；1,343 条 30 米内只有不合理的楼，2,370 条 30 米内没有轮廓。面积覆盖率 18.3% → 44.6%（只算高/中为 36.2%）。
+- 校验：已有 DCWMap 白空间面积的 810 个设施，轮廓占地/白空间比值在 0.5–5 倍之间的比例：高 66%、中 68%、低 51%（中位数 1.8、1.5、0.9）。比值偏离不一定是匹配错，也可能是多层楼或园区。另有 2,924 个设施本来就是 OSM 轮廓坐标，估算面积与原面积 99% 一致，这只说明程序没错，不能当作准确率。
+- 注意：面积是占地面积，不是总建筑面积，也不是白空间；多层楼的机房面积可能大于占地。共用一栋楼的多个设施（如电信楼里的多个机房）面积是整栋楼，`note` 列已标出。低置信度的记录建议只作参考。

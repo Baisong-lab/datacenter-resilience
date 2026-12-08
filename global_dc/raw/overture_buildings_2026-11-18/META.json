@@ -1,0 +1,9 @@
+{
+ "release": "2026-11-18.0",
+ "bucket": "s3://overturemaps-us-west-2/release/2026-11-18.0/theme=buildings/type=building/",
+ "fetched": "2026-12-08",
+ "facilities": 14020,
+ "rowgroups_read": 6615,
+ "buildings": 152813,
+ "license": "ODbL 1.0 (Overture Maps Foundation; © OpenStreetMap contributors 等)"
+}
