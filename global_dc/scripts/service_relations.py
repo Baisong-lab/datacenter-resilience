@@ -218,14 +218,14 @@ DEP_COLS = ["company_id", "company_name", "dc_id", "facility_name", "country_iso
             "via_node", "weight", "criticality", "evidence", "evidence_source", "observed_date", "confidence",
             "isic_rev4", "icio_sector", "sector_confidence"]
 deps, seen = [], set()
-def dep(cid, dc, rtype, service, via="", node="", weight=1.0, crit="", ev="", src="", conf=""):
+def dep(cid, dc, rtype, service, via="", node="", weight=1.0, crit="", ev="", src="", conf="", obs=None):
     key = (cid, dc, rtype, via, node)
     if key in seen: return
     seen.add(key)
     c = companies[cid]; f = F.get(dc, {})
     deps.append(dict(company_id=cid, company_name=c.get("name", ""), dc_id=dc, facility_name=f.get("name", ""),
                      country_iso3=f.get("country_iso3", ""), relation_type=rtype, service=service, via_company=via, via_node=node,
-                     weight=round(weight, 4), criticality=crit, evidence=ev, evidence_source=src, observed_date=ASOF, confidence=conf,
+                     weight=round(weight, 4), criticality=crit, evidence=ev, evidence_source=src, observed_date=obs or ASOF, confidence=conf,
                      isic_rev4=c.get("isic_rev4", ""), icio_sector=c.get("icio_sector", ""), sector_confidence=c.get("sector_confidence", "")))
 
 SERVICE = {"NSP": ("传输/转接（向下游网络和企业提供连接）", "core_network"), "Cable/DSL/ISP": ("接入网（向家庭和企业用户提供上网）", "core_network"),
@@ -287,6 +287,52 @@ for r in rel:
     rt, sv, crit = ROLE.get(lv, ROLE[2])
     dep(cid, r["dc_id"], rt, sv + f"；角色={r['role']}", via=r.get("parent_entity", ""), crit=crit,
         ev=f"关系路径 {r['relation_path']}；{r['basis']}", src="output/facility_operator_relations.csv", conf=r["confidence"])
+
+# D5 云厂商官方专线接入点（AWS Direct Connect / Azure ExpressRoute / Google Cloud Interconnect）→ 云厂商在该设施（直接）
+# D6 Epoch AI 前沿 AI 园区的 Users / Owner → 设施（直接）
+import cloud_onramps as CO
+asn_org = {n["asn"]: n["org_id"] for n in P_net}
+CLOUD_CID = {pv: pdb_org_cid.get(asn_org.get(a)) for pv, a in (("Amazon", 16509), ("Microsoft", 8075), ("Google", 15169), ("Oracle", 31898))}
+onr = CO.match_onramps(ROOT, fac, pdb2dc, pfac)
+CO.write(os.path.join(OUT, "cloud_onramp_facility.csv"), onr, CO.ONRAMP_COLS)
+for r in onr:
+    cid = CLOUD_CID.get(r["provider"])
+    if not cid or not r["dc_id"]: continue
+    camp = r["relation"] == "onramp_campus"
+    dep(cid, r["dc_id"], "cloud_onramp_campus" if camp else "cloud_onramp_official",
+        f"{r['service']} 专线接入点" + ("（同园区可接入的楼）" if camp else ""), node=f"ONRAMP:{r['provider']}:{r['location_name']}",
+        weight=float(r["weight"] or 1), crit="core_service",
+        ev=f"{r['service']} 官方清单列出 “{r['location_name']}”（{r['metro']}，关联区域 {r['cloud_region'] or '未注明'}）；匹配方式：{r['match_method']}",
+        src=f"{r['source_url']}（{r['observed_date']}）", conf=r["confidence"], obs=CO.ASOF)
+ai = CO.match_epoch(ROOT, fac)
+CO.write(os.path.join(OUT, "ai_campus_facility.csv"), ai, CO.EPOCH_COLS)
+AI_ALIAS = {"amazon": 16509, "microsoft": 8075, "google": 15169, "google deepmind": 15169, "meta": 32934, "oracle": 31898}
+def ai_company(name, role):
+    a = AI_ALIAS.get(name.lower())
+    if a and pdb_org_cid.get(asn_org.get(a)): return pdb_org_cid[asn_org[a]]
+    cid = find_company(name)
+    if cid: return cid
+    cid = f"NAME:{norm(name)}"
+    c = add_company(cid, name=name, source="Epoch AI Frontier Data Centers（名称未匹配到 PeeringDB/Wikidata）")
+    if role == "user": set_sector(c, "J62", "Epoch AI 列为前沿 AI 园区的使用者（AI 模型开发）", "中")
+    else:
+        isic, note = classify_text(name)
+        set_sector(c, isic or "J63", ("名称关键词：" + note) if isic else "Epoch AI 列为 AI 园区所有者（数据处理/托管）", "低")
+    name_index[norm(name)].add(cid)
+    return cid
+for r in ai:
+    if not r["dc_id"]: continue
+    for role, col in (("user", "users"), ("owner", "owner")):
+        for nm, tag in CO.parse_tags(r[col]):
+            if nm.lower() == "google deepmind": nm = "Google DeepMind"
+            cid = ai_company(nm, role)
+            ec = CO.EPOCH_CONF.get(tag, "中"); mc = r["match_confidence"]
+            conf = "低" if "低" in (ec, mc) else ("中" if "中" in (ec, mc) else "高")
+            dep(cid, r["dc_id"], "ai_campus_user" if role == "user" else "ai_campus_owner",
+                "使用该 AI 园区的算力（训练/推理）" if role == "user" else "AI 园区所有者/承建方", node=f"AICAMPUS:{r['campus']}",
+                weight=float(r["weight"] or 1), crit="core_service" if role == "user" else "provider",
+                ev=f"Epoch AI 园区 “{r['campus']}” 的 {col} 含 “{nm}”（Epoch 标注 #{tag or '无'}）；与设施表匹配：{r['match_basis']}",
+                src=f"Epoch AI Frontier Data Centers, CC BY 4.0（{r['observed_date']}）", conf=conf, obs=CO.ASOF)
 
 # ------------------------------------------------------------------ 云区域 → 设施
 CLOUD_ALIASES = {"Amazon": {"amazon", "aws", "amazon web services"}, "Microsoft": {"microsoft", "azure", "microsoft azure"},
@@ -473,7 +519,9 @@ deps.sort(key=lambda d: (d["dc_id"] or "~", d["relation_type"], d["company_id"])
 wr("dc_dependency.csv", deps, DEP_COLS)
 
 # 每设施汇总 & 行业暴露
-DIRECT = {"network_presence", "network_presence_dcwmap", "cloud_onramp_dcwmap", "cdn_node_dcwmap", "tenant", "operator", "owner"}
+DIRECT = {"network_presence", "network_presence_dcwmap", "cloud_onramp_dcwmap", "cdn_node_dcwmap", "tenant", "operator", "owner",
+          "cloud_onramp_official", "cloud_onramp_campus", "ai_campus_user", "ai_campus_owner"}
+PROVIDER = ("operator", "owner", "ai_campus_owner")
 INDIRECT = {"cloud_customer", "hosting_customer", "cdn_customer", "saas_customer"}
 by_dc = defaultdict(list)
 for d in deps:
@@ -481,11 +529,11 @@ for d in deps:
 summ, expo = [], []
 for r in fac:
     L = by_dc.get(r["dc_id"], [])
-    dc_comp = {d["company_id"] for d in L if d["relation_type"] in DIRECT and d["relation_type"] not in ("operator", "owner")}
+    dc_comp = {d["company_id"] for d in L if d["relation_type"] in DIRECT and d["relation_type"] not in PROVIDER}
     ic_comp = {d["company_id"] for d in L if d["relation_type"] in INDIRECT}
     sec = Counter(); secw = Counter()
     for d in L:
-        if d["relation_type"] in ("operator", "owner"): continue
+        if d["relation_type"] in PROVIDER: continue
         sec[(d["icio_sector"] or "未识别", d["relation_type"] in INDIRECT)] += 1
         secw[d["icio_sector"] or "未识别"] += float(d["weight"] or 0)
     known = {companies[c]["icio_sector"] for c in dc_comp | ic_comp if companies[c]["icio_sector"]}
@@ -498,7 +546,7 @@ for r in fac:
     for (s, ind), v in sorted(sec.items()):
         expo.append(dict(dc_id=r["dc_id"], icio_sector=s, sector_label=ICIO_LABEL.get(s, "未识别"), dependency="间接" if ind else "直接",
                          n_edges=v, weighted=round(sum(float(d["weight"] or 0) for d in L if (d["icio_sector"] or "未识别") == s and
-                                                       (d["relation_type"] in INDIRECT) == ind and d["relation_type"] not in ("operator", "owner")), 3)))
+                                                       (d["relation_type"] in INDIRECT) == ind and d["relation_type"] not in PROVIDER), 3)))
 wr("facility_service_summary.csv", summ, list(summ[0].keys()))
 wr("facility_sector_exposure.csv", expo, ["dc_id", "icio_sector", "sector_label", "dependency", "n_edges", "weighted"])
 
@@ -522,6 +570,17 @@ rep = {
  "PeeringDB netfac 未对应到设施表的设施数": len(miss_fac),
  "Wikidata 企业数": len(WD), "DNS 统计": dict(dns_stats),
  "DCWMap 未匹配名称数": len(dcw_unmatched),
+ "云官方专线接入点（2026-12-08）": {
+   "清单站点数": dict(Counter(r["provider"] for r in {(r["provider"], r["location_name"], r["location_code"], r["metro"]): r for r in onr}.values())),
+   "已匹配站点数": dict(Counter(k[0] for k in {(r["provider"], r["location_name"], r["location_code"], r["metro"]) for r in onr if r["dc_id"] and r["relation"] == "onramp"})),
+   "涉及设施数": len({r["dc_id"] for r in onr if r["dc_id"]}),
+   "按匹配置信度的设施数": {k: len({r["dc_id"] for r in onr if r["dc_id"] and r["confidence"] == k}) for k in ("高", "中", "低")},
+   "新增有云接入关系的设施（此前没有 cloud_onramp_dcwmap）": len({r["dc_id"] for r in onr if r["dc_id"]} - {d["dc_id"] for d in deps if d["relation_type"] == "cloud_onramp_dcwmap"}),
+   "Oracle FastConnect": "官网只公开“合作伙伴→区域”，不公开楼级清单，未纳入"},
+ "Epoch AI 园区（2026-12-08）": {
+   "园区数": len({r["campus"] for r in ai}), "匹配到设施表": len({r["campus"] for r in ai if r["dc_id"]}),
+   "涉及设施数": len({r["dc_id"] for r in ai if r["dc_id"]}),
+   "未匹配园区": sorted({r["campus"] for r in ai if not r["dc_id"]})},
  "按国家（有企业依赖的设施数前 20）": dict(Counter(s["country_iso3"] for s in summ if s["has_direct"] or s["has_indirect"]).most_common(20)),
 }
 json.dump(rep, open(os.path.join(OUT, "service_coverage_report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

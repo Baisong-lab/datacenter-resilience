@@ -1,0 +1,157 @@
+location_name,city,country_iso2,aws_region,also_accessible
+"Equinix HK1, Tsuen Wan",Hong Kong,HK,ap-east-1,
+DCI JK3,Jakarta,ID,ap-southeast-3,"DCI JK1, JK2, JK5, JK6"
+NTT 2 Data Center,Jakarta,ID,ap-southeast-3,
+CMC Tower,Hanoi,VN,ap-southeast-5,
+CSF TelcoHub 1,Kuala Lumpur,MY,ap-southeast-5,
+Menara AIMS,Kuala Lumpur,MY,ap-southeast-5,
+Equinix MB1,Mumbai,IN,ap-south-1,
+Equinix MB2,Mumbai,IN,ap-south-1,
+NetMagic DC2,Bangalore,IN,ap-south-1,
+Sify Rabale,Mumbai,IN,ap-south-1,
+STT Delhi DC2,Delhi,IN,ap-south-1,
+STT GDC India VSB,Chennai,IN,ap-south-1,
+STT Hyderabad DC1,Hyderabad,IN,ap-south-1,
+STT Kolkata DC1,Kolkata,IN,ap-south-1,
+Spark MDR,Auckland,NZ,ap-southeast-6,
+Telehouse Osaka 2,Osaka,JP,ap-northeast-3,
+Digital Realty ICN10,Seoul,KR,ap-northeast-2,
+KINX,Seoul,KR,ap-northeast-2,
+LG U+ Pyeong-Chon Mega Center,Seoul,KR,ap-northeast-2,
+ePLDT VM2,Makati,PH,ap-southeast-1,
+Equinix SG2,Singapore,SG,ap-southeast-1,
+Global Switch,Singapore,SG,ap-southeast-1,
+Equinix MB1,Mumbai,IN,ap-southeast-1,
+iAdvantage Mega-i,Hong Kong,HK,ap-southeast-1,
+Menara AIMS,Kuala Lumpur,MY,ap-southeast-1,
+TCC Data Center,Bangkok,TH,ap-southeast-1,
+Equinix ME2,Melbourne,AU,ap-southeast-4,Equinix ME1
+CDC Data Centers,Canberra,AU,ap-southeast-2,
+Datacom Orbit DH6,Auckland,NZ,ap-southeast-2,
+Equinix SY3,Sydney,AU,ap-southeast-2,Equinix SY1 - SY5
+Global Switch SY6,Sydney,AU,ap-southeast-2,
+NEXTDC B2,Brisbane,AU,ap-southeast-2,
+NEXTDC C1,Canberra,AU,ap-southeast-2,
+NEXTDC M1,Melbourne,AU,ap-southeast-2,
+NEXTDC P1,Perth,AU,ap-southeast-2,
+NEXTDC S2,Sydney,AU,ap-southeast-2,
+Chief Telecom HD,Taipei,TW,ap-east-2,
+Telehouse,Bangkok,TH,ap-southeast-7,
+AT Tokyo CC1 Chuo Data Center,Tokyo,JP,ap-northeast-1,
+Chief Telecom LY,Taipei,TW,ap-northeast-1,
+Chunghwa Telecom,Taipei,TW,ap-east-2,
+Equinix OS1,Osaka,JP,ap-northeast-1,
+Equinix TY2,Tokyo,JP,ap-northeast-1,"Equinix TY2, TY6 - TY8"
+NEC Inzai,Inzai,JP,ap-northeast-1,SCSK SI3
+Telehouse,Toronto,CA,ca-central-1,
+Cologix MTL3,Montreal,CA,ca-central-1,
+Cologix VAN2,Vancouver,CA,ca-central-1,
+Cologix VAN3,Vancouver,CA,ca-central-1,
+Equinix TR2,Toronto,CA,ca-central-1,"Equinix TR1, TR4 - TR7"
+Equinix CL1,Calgary,CA,ca-west-1,
+Equinix CL3,Calgary,CA,ca-west-1,
+eStruxture,Montreal,CA,ca-central-1,
+CIDS Jiachuang IDC,Beijing,CN,cn-north-1,
+Sinnet Jiuxianqiao IDC,Beijing,CN,cn-north-1,
+Industrial Park IDC,Ningxia,CN,cn-northwest-1,
+Shapotou IDC,Ningxia,CN,cn-northwest-1,
+GDS No. 3 Data Center (operated by NWCD),Shanghai,CN,cn-north-1,
+GDS No. 3 Data Center (operated by NWCD),Shenzhen,CN,cn-north-1,
+Atlas Edge BER001,Berlin,DE,eusc-de-east-1,
+IPB GmbH,Berlin,DE,eusc-de-east-1,
+East Africa Data Centres NBO1,Nairobi,KE,af-south-1,
+CE Colo,Prague,CZ,eu-central-1,
+"CDLAN Srl, Via Caldera 21",Milan,IT,eu-central-1,
+DigiPlex Ulven,Oslo,NO,eu-central-1,
+Equinix AM3,Amsterdam,NL,eu-central-1,
+Equinix FR5,Frankfurt,DE,eu-central-1,Equinix FR4 & FR5
+Equinix HE6,Helsinki,FI,eu-central-1,
+Equinix MU1,Munich,DE,eu-central-1,Equinix MU1 & MU3
+Equinix WA1,Warsaw,PL,eu-central-1,
+Equinix ITConic MD2,Madrid,ES,eu-central-1,
+Digital Realty AMS7,Amsterdam,NL,eu-central-1,
+Digital Realty ATH3,Athens,GR,eu-central-1,
+Digital Realty CPH2,Copenhagen,DK,eu-central-1,
+Digital Realty FRA6,Frankfurt,DE,eu-central-1,
+Digital Realty MAD2,Madrid,ES,eu-central-1,
+Digital Realty MAD3,Madrid,ES,eu-central-1,
+Digital Realty VIE2,Vienna,AT,eu-central-1,
+Digital Realty ZUR1,Zurich,CH,eu-central-1,
+IPB,Berlin,DE,eu-central-1,
+IPHH H3,Hamburg,DE,eu-central-1,
+MedOne,Haifa,IL,eu-central-1,
+Equinix ZH5,Zurich,CH,eu-central-2,
+Equinix ML2,Milan,IT,eu-south-1,
+Eircom Clonshaugh,Dublin,IE,eu-west-1,
+Equinix LS1,Lisbon,PT,eu-west-1,
+Digital Realty DUB2,Dublin,IE,eu-west-1,
+Digital Realty MRS1,Marseille,FR,eu-west-1,
+Servecentric Blanchardstown,Dublin,IE,eu-west-1,
+Teraco CT1,Cape Town,ZA,eu-west-1,
+Teraco JB1,Johannesburg,ZA,eu-west-1,
+Rack Centre,Lagos,NG,eu-west-2,
+Digital Realty LHR20,London,GB,eu-west-2,
+Equinix LD5,Slough,GB,eu-west-2,Equinix LD4 - LD6
+Equinix MA3,Manchester,GB,eu-west-2,
+Telehouse West,London,GB,eu-west-2,Telehouse London Docklands
+Equinix PA3,Paris,FR,eu-west-3,"Equinix PA2, PA9x, PA10"
+Digital Realty PAR7,Paris,FR,eu-west-3,
+Telehouse Voltaire,Paris,FR,eu-west-3,
+Digital Realty STO1,Stockholm,SE,eu-north-1,
+Equinix BA1,Barcelona,ES,eu-south-2,
+Equinix SK1,Stockholm,SE,eu-north-1,
+EdgeConnex,Herzliya,IL,il-central-1,
+MedOne,Haifa,IL,il-central-1,
+AWS Bahrain DC52,Manama,BH,me-south-1,
+AWS Bahrain DC53,Manama,BH,me-south-1,
+Equinix MC1 Barka,Muscat,OM,me-south-1,
+Equinix IL4,Istanbul,TR,eu-central-1,
+Equinix DX1,Dubai,AE,eu-west-1,
+Etisalat Smart Hub Data Center,Fujairah,AE,eu-west-1,
+KIO Networks QRO 1,Queretaro,MX,us-east-1,
+Equinix MX1,Queretaro,MX,mx-central-1,Equinix MX2
+Cirion BNARAGMS,Buenos Aires,AR,sa-east-1,
+Cirion LIMAPUCD,Lima,PE,sa-east-1,
+Equinix BG1,Bogota,CO,sa-east-1,
+Equinix RJ2,Rio de Janeiro,BR,sa-east-1,
+Equinix SP4,Sao Paulo,BR,sa-east-1,
+Sonda Quilicura Q1/Q2,Santiago,CL,sa-east-1,
+Tivit,Sao Paulo,BR,sa-east-1,
+Cologix COL2,Columbus,US,us-east-2,
+Cologix MIN3,Minneapolis,US,us-east-2,
+CoreSite CH1,Chicago,US,us-east-2,CoreSite CH2
+CyrusOne,Aurora,US,us-east-2,
+DataBank HOU3,Houston,US,us-east-2,CyrusOne West I - III
+Equinix CH2,Chicago,US,us-east-2,"Equinix CH1 - CH2, CH4"
+Netrality Data Center KC1,Kansas City,US,us-east-2,
+QTS,Chicago,US,us-east-2,
+165 Halsey Street,Newark,US,us-east-1,
+CoreSite NY1,New York,US,us-east-1,CoreSite NY2
+CoreSite VA1,Reston,US,us-east-1,"CoreSite VA1 - VA3, CoreSite DC1, DC2"
+Crown Castle,Philadelphia,US,us-east-1,
+Digital Realty ATL13,Atlanta,US,us-east-1,Digital Realty ATL14
+Digital Realty IAD38,Ashburn,US,us-east-1,"Digital Realty Bldgs A-I, K"
+Equinix DA2,Dallas,US,us-east-1,"Equinix DA1 - DA3, DA6, DA11"
+Equinix DC2/DC11,Ashburn,US,us-east-1,"Equinix DC1 - DC6, DC10 - DC12"
+Equinix MI1,Miami,US,us-east-1,
+Equinix NY5,Secaucus,US,us-east-1,"Equinix NY2, NY4, NY7"
+"Markley, One Summer Street",Boston,US,us-east-1,
+QTS ATL1,Atlanta,US,us-east-1,QTS Atlanta DC2
+CoreSite LA1,Los Angeles,US,us-west-1,"CoreSite LA1 (One Wilshire), LA2, LA3"
+CoreSite SV2,Milpitas,US,us-west-1,CoreSite SV1 - SV9
+CoreSite SV4,Santa Clara,US,us-west-1,CoreSite SV1 - SV9
+EdgeConneX PHX01,Phoenix,US,us-west-1,
+Equinix LA3,El Segundo,US,us-west-1,Equinix LA1 - LA4
+Equinix SV5,San Jose,US,us-west-1,"Equinix SV1, SV5, SV10, SV11"
+PhoenixNAP,Phoenix,US,us-west-1,
+AlohaNap,Kapolei,US,us-west-2,
+CoreSite DE1,Denver,US,us-west-2,CoreSite DE2
+Databank LAS1,Las Vegas,US,us-west-2,
+"Digital Realty SEA10, Westin Building",Seattle,US,us-west-2,"Equinix SE2/SE3, Westin Building"
+"Equinix SE2/SE3, Westin Building",Seattle,US,us-west-2,"Digital Realty SEA10, Westin Building"
+EdgeConneX,Portland,US,us-west-2,
+Pittock Block,Portland,US,us-west-2,
+Switch SUPERNAP 8,Las Vegas,US,us-west-2,
+Serverfarm LAX1,El Segundo,US,us-west-2,
+TierPoint,Seattle,US,us-west-2,
+Equinix SV5,San Jose,US,us-gov-west-1,"Equinix SV1, SV5, SV10, SV11"

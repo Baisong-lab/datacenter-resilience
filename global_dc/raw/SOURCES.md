@@ -18,3 +18,7 @@
 | service_2026-12-07/cloud/ | AWS ip-ranges.json、Google Cloud cloud.json、Azure Service Tags、Oracle public_ip_ranges.json、Cloudflare ips-v4（官方公布） | 2026-12-07 | 官方公开 |
 | service_2026-12-07/wikidata/ | Wikidata SPARQL：有交易所上市(P414)或员工≥1000(P1128)、有官网(P856)的企业及行业(P452)、国家 | 2026-12-07（查询服务限流中，重试后成功） | CC0 |
 | service_2026-12-07/dns/ | 对 18,036 个 Wikidata 企业官网域名的 www A/CNAME、根域 A、MX 查询结果 | 2026-12-07，用户电脑本地 DNS | 自行观测 |
+| cloud_onramps_2026-12-08/google_interconnect_colo.csv | Google Cloud 文档 “All colocation facilities”（docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/choosing-colocation-facilities）表格：都市区、位置代码、设施名、PeeringDB 设施编号、低延迟区域；每栋楼保留一行（zone1/zone2 合并） | 2026-12-08，经用户内置浏览器读取页面表格后转录，161 个设施 | 官方公开文档 |
+| cloud_onramps_2026-12-08/aws_directconnect_locations.csv | AWS Direct Connect 站点页（aws.amazon.com/directconnect/locations/，按浏览器语言显示中文版）：站点名、城市、国家、关联区域、“也可以从以下位置访问” | 2026-12-08，经用户内置浏览器读取后转录为英文城市名，区域名对应为区域代码，152 行 | 官方公开文档 |
+| cloud_onramps_2026-12-08/azure_expressroute_locations_providers.md | Azure ExpressRoute “Locations and connectivity providers” 文档原文（github.com/MicrosoftDocs/azure-docs articles/expressroute/expressroute-locations-providers.md，ms.date 09/16/2026），含商业云、美国政府云、中国区 | 2026-12-08 云端直接下载 | CC BY 4.0（MicrosoftDocs 文档内容） |
+| cloud_onramps_2026-12-08/epoch_ai_data_centers_subset.psv | Epoch AI Frontier Data Centers（epoch.ai/data/data_centers/data_centers.csv）中 Name、Current power (MW)、Owner、Users、Project、Country、Address 七列，竖线分隔 | 2026-12-08，经用户内置浏览器读取 CSV 后转录，101 个园区 | CC BY 4.0，使用须注明 Epoch AI |
