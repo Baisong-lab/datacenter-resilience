@@ -6,6 +6,7 @@
 | compute_atlas.json | Compute Atlas（美国），经 global-dc-master | 同上 | CC BY 4.0 |
 | japan_dc_watch.json | Japan Data Center Watch，经 global-dc-master | 同上 | 署名/研究用途 |
 | osm_*.json | OpenStreetMap telecom=data_center 等要素（Overpass），经 global-dc-master | 同上 | ODbL |
+| overture_buildings_2026-11-18/ | Overture Maps buildings 主题，s3://overturemaps-us-west-2/release/2026-11-18.0/theme=buildings/type=building/（匿名读取）；只保留设施点 65 米内的 15.3 万栋轮廓（id、class、高度、层数、轮廓来源、WKB 几何），见 META.json | 2026-11-18.0，2026-12-08 获取 | ODbL 1.0（© Overture Maps Foundation、OpenStreetMap contributors 等） |
 | tedngai_ai_campuses.csv | github.com/tedngai/datacenter-efficiency-study | aa7f5f0 2026-11-08 | 见仓库 |
 | philippemiron.json | github.com/philippemiron/datacenters | fd205a0 2026-10-13 | 见仓库 LICENSE |
 | zer0_datacenters.json, countries.geojson | github.com/Zer0codestuff/datacenter-map | 04a6275 2026-10-01 | 见仓库 |
