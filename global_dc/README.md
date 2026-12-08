@@ -153,6 +153,30 @@ v0.1 覆盖率（23,174 个设施）：有任意企业依赖 6,013（25.9%）；
 - Oracle 等云厂商在设施表中缺少自有设施，部分区域（34/177）无法落到设施。
 - 名称关键词分类有误判（如 “Ministry …”、“… Networks” 等），低置信度行业应抽查后再用于投入产出分析。
 
+### 云官方专线接入点与 AI 园区使用者（2026-12-08）
+由 `scripts/cloud_onramps.py` 匹配（service_relations.py 运行时自动调用，D5、D6 两步；也可单独 `python -I scripts/cloud_onramps.py .` 只出两张匹配表）。每次按当前设施表重新匹配，build.py 重跑、dc_id 变化后再跑一次 service_relations.py 即可。原始清单在 `raw/cloud_onramps_2026-12-08/`，来源见 raw/SOURCES.md。
+
+| 文件 | 内容 |
+| --- | --- |
+| cloud_onramp_facility.csv | 官方清单的每个接入站点 → 设施表 dc_id（`relation`=onramp 清单所列楼；onramp_campus = AWS 写明“也可以从以下位置访问”的同园区楼），含匹配方式、置信度、权重 |
+| ai_campus_facility.csv | Epoch AI 前沿 AI 园区 → 设施表 dc_id，含 Owner、Users（保留 Epoch 的 #confident/#likely/#speculative 标注）、匹配依据 |
+
+新增 `relation_type`（都算直接依赖）：
+- `cloud_onramp_official`：云厂商（AWS、Microsoft、Google，企业 ID 用其 PeeringDB 组织）在该楼有专线接入点，`via_node`=`ONRAMP:厂商:站点名`。置信度：PeeringDB 设施编号一致或“运营商+楼号”一致为高；“运营商+楼名关键词”或“运营商+城市且候选≤3 栋”为中；同城候选 4–12 栋时全部列出、权重均分，置信度低。通用楼号（DC1、Q1 等）必须城市也对上。
+- `cloud_onramp_campus`：AWS 同园区可接入的其他楼（只取楼号对上的），中。
+- `ai_campus_user`：Epoch Users 字段中的企业使用该园区算力。置信度取 Epoch 标注（confident 高 / likely 中 / speculative 低）与设施匹配置信度中较低者。
+- `ai_campus_owner`：Epoch Owner 字段；与 operator 一样属于服务提供方，统计“服务对象”时不计入。
+AI 园区匹配：同国家内按门牌号、邮编、城市、园区名关键词、所有者名、名称完全一致/包含打分，只保留最高分（并列时全部保留、权重均分）。
+
+结果：Google 161 个站点匹配 157 个，AWS 152 个匹配 145 个，Azure 133 个匹配 119 个，共落到 616 个设施（高 275、中 171、低 227，按设施计可重复）。Epoch 101 个园区匹配 89 个（120 个设施），未匹配的 12 个多为新建或无地址的园区。
+覆盖率变化：有任意企业依赖的设施 6,013 → 6,357（25.9% → 27.4%），有直接依赖 4,691 → 5,092；新增 358 个此前只有运营商关系的设施。
+
+局限：
+- Oracle FastConnect 官网只公开“合作伙伴 → 区域”，没有楼级清单，未纳入。
+- 设施表仍有未合并的重复楼（如同一栋 Equinix SV5 有两条），这时一个站点会落到两条记录上，权重均分。
+- AWS 页面按浏览器语言显示为中文版，区域代码按页面上的区域名对应（如“亚太地区（台北）”→ ap-east-2）。
+- 间接依赖设施数比 2026-12-07 版少 15 个（2,531 → 2,516）。去掉本次新增步骤后重跑结果相同，说明与本次改动无关，来自此前设施运营主体关系表的更新。
+
 覆盖范围 M1–M3 已推广到全球：`coverage.py` 优先读取 `raw/peeringdb_global_2026-12-07/`（由 service_relations.py 从 PeeringDB 全量快照生成，格式同英德试点），4,092 个设施有在场网络（M1、M2），1,925 个有 IXP（M3）；英、德结果与试点逐条一致。
 图：`viz/service_relations_overview.png`（`viz/make_service_overview.py` 生成）。
 

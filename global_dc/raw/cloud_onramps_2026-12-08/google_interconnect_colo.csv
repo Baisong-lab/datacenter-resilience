@@ -1,0 +1,162 @@
+metro,location_code,facility_name,peeringdb_fac_id,low_latency_region
+Cape Town,cpt-99025,"Teraco Cape Town, South Africa",1225,
+Johannesburg,jnb-850,"Teraco Johannesburg Campus, South Africa",850,africa-south1
+Johannesburg,jnb-9338,"Africa Data Centres, Johannesburg JHB2",9338,africa-south1
+Nairobi,nbo-99029,"Africa Data Centres, Nairobi NBO1",1964,
+Bangkok,bkk-4001,CS LoxInfo Data Center - The Cloud,4001,asia-southeast3
+Bangkok,bkk-6323,"True IDC - North Muang Thong, Thailand",6323,asia-southeast3
+Hong Kong,hkg-1118,Equinix Hong Kong (HK2),1118,asia-east2
+Hong Kong,hkg-225,MEGA-i (iAdvantage Hong Kong),225,asia-east2
+Hong Kong,hkg-7911,China Mobile International - GNC Hong Kong,7911,asia-east2
+Hsinchu,hsz-10843,CHT Zhubei IDC,10843,
+Jakarta,cgk-5865,NTT Com Jakarta,5865,asia-southeast2
+Jakarta,cgk-8168,DCI Indonesia,8168,asia-southeast2
+Kuala Lumpur,kul-1514,CSF CX2 Cyberjaya,1514,asia-southeast4
+Kuala Lumpur,kul-460,AIMS Kuala Lumpur,460,asia-southeast4
+Manila,mnl-99027,ePLDT Vitro Makati,,
+Manila,mnl-99028,Globe Roosevelt (QC2),,
+Osaka,kix-2072,NTT Telepark Dojima Building 2,1002,asia-northeast2
+Osaka,kix-1791,Equinix Osaka (OS1),1791,asia-northeast2
+Seoul,icn-3829,Sejong IX Center,3829,asia-northeast3
+Seoul,icn-7573,LG Uplus Pyeongchon IDC,7573,asia-northeast3
+Seoul,icn-7574,LG Uplus SEOCHO1 IDC,7574,asia-northeast3
+Seoul,icn-7674,KINX Gasan,7674,asia-northeast3
+Singapore,sin-2260,Equinix Singapore (SG3),2260,asia-southeast1
+Singapore,sin-388,Global Switch Singapore,388,asia-southeast1
+Taipei,tsa-2886,CHT Taipei-Aikuo IDC,5904,asia-east1
+Taipei,tsa-456,Chief LY Building Taipei,456,asia-east1
+Taipei,tsa-99004,"Asia Pacific Telecom Co., Ltd.",9009,asia-east1
+Tokyo,nrt-1893,Equinix Tokyo (TY4),1893,asia-northeast1
+Tokyo,nrt-452,Equinix Tokyo (TY2),452,asia-northeast1
+Tokyo,nrt-599,ComSpace I,599,asia-northeast1
+Tokyo,nrt-738,AT Tokyo CC2,738,asia-northeast1
+Auckland,akl-1353,Vocus Auckland - Albany,1353,
+Brisbane,bne-4688,NEXTDC B2,4688,
+Canberra,cbr-9378,Equinix CA1 - Canberra,9378,
+Melbourne,mel-1988,Equinix ME1/ME2 - Melbourne,1988,australia-southeast2
+Melbourne,mel-4843,NEXTDC M2,4843,australia-southeast2
+Perth,per-5749,Equinix PE2 - Perth (formerly Metronode Perth 2),11851,
+Sydney,syd-1605,Equinix Sydney (SY3),1605,australia-southeast1
+Sydney,syd-1660,NEXTDC S1,1660,australia-southeast1
+Amsterdam,ams-1236,Equinix Amsterdam Schepenbergweg (AM5) (formerly Telecity AMS5),1236,europe-west4
+Amsterdam,ams-1320,Equinix Amsterdam (AM3),1320,europe-west4
+Athens,ath-1949,"Digital Realty Athens Campus (ATH1, ATH2, ATH3)",1949,
+Barcelona,bcn-122,Equinix BA1 - Barcelona,122,
+Berlin,ber-331,Level(3) Berlin,331,europe-west10
+Berlin,ber-478,NTT Berlin 1 Data Center (BER1),478,europe-west10
+Brussels,bru-68,Digital Realty Brussels (BRU1),68,europe-west1
+Bucharest,otp-99039,NXDATA-1 Bucharest Romania (BU1),439,
+Copenhagen,cph-148,Digital Realty Copenhagen CPH1-3,148,
+Dammam,dmm-99049,Quantum Switch DMM A,13364,me-central2
+Dammam,dmm-99055,Saudi Telecom Company (STC) DMM52,,me-central2
+Doha,dia-99011,Ooredoo QDC5 (Qatar Data Center Ooredoo),13248,me-central1
+Doha,dia-99036,Quantum Switch (QSDC) DOA A,13363,me-central1
+Dubai,dxb-1355,Equinix DX1 - Dubai,1355,
+Dublin,dub-4484,Keppel Data Centre Dublin 1,4484,
+Dusseldorf,dus-106,Digital Realty Duesseldorf DUS1-2,106,
+Frankfurt,fra-277,e-shelter Frankfurt (FRA1),277,europe-west3
+Frankfurt,fra-58,Digital Realty Frankfurt FRA1-16,58,europe-west3
+Frankfurt,fra-683,Equinix Frankfurt West (FR4),683,europe-west3
+Geneva,gva-826,"Equinix GV2 - Geneva, West",826,
+Hamburg,ham-1686,GlobalConnect Hamburg (HAM1) (was Telia),1686,
+Hamburg,ham-427,CenturyLink Hamburg (was Level 3),427,
+Helsinki,hem-7098,Equinix HE7 Helsinki Sinimäki,7098,europe-north1
+Helsinki,hem-8128,Telia Helsinki Datacenter,8128,europe-north1
+Lisbon,lis-126,Equinix LS1 - Lisbon,126,
+London,lhr-2262,Equinix London Slough (LD6),2262,europe-west2
+London,lhr-47,Global Switch (London 2),47,europe-west2
+London,lhr-832,Equinix London Slough (LD5-LD6),832,europe-west2
+Madrid,mad-127,Equinix MD2 - Madrid,127,europe-southwest1
+Madrid,mad-130,Digital Realty Madrid MAD1-2,130,europe-southwest1
+Madrid,mad-99037,Telefónica Nabiax Alcala datacentre,,europe-southwest1
+Madrid,mad-99038,Telefónica Julián Camarillo,,europe-southwest1
+Manchester,man-1403,"Equinix MA3 - Manchester, Joule House",1403,
+Marseille,mrs-226,Digital Realty Marseille MRS1-3,226,
+Milan,mil-1974,IRIDEOS Avalon Campus,1974,europe-west8
+Milan,mil-3348,DATA4 Milan-Cornaredo,3348,europe-west8
+Milan,mil-99013,Telecom Italia Sparkle Milano Data Center,6513,europe-west8
+Milan,mil-99034,Telecom Italia Rozzano Data Center,,europe-west8
+Munich,muc-480,Equinix Munich (MU1),480,
+Oslo,osl-5518,Bulk Oslo Internet Exchange - OS-IX,5518,europe-north3
+Paris,cdg-1536,Digital Realty Paris PAR7,1536,europe-west9
+Paris,cdg-181,Global Switch (Paris),181,europe-west9
+Paris,cdg-3342,DATA4 Paris Marcoussis,3342,europe-west9
+Paris,cdg-53,Telehouse - Paris 2 (Voltaire - Léon Frot),53,europe-west9
+Prague,prg-214,CE Colo Prague,214,
+Sofia,sof-663,TELEPOINT Sofia Centre,663,
+Sofia,sof-7097,Equinix SO2 - Sofia,7097,
+Stockholm,arn-156,Equinix Stockholm Bromma (SK1),156,europe-north2
+Stockholm,arn-208,Digital Realty Stockholm STO1-6,208,europe-north2
+Tel Aviv,tlv-99030,TIS Tel Aviv Burla Hub and Data Center,12921,me-west1
+Tel Aviv,tlv-99047,SDS1 Modiin,12993,me-west1
+Turin,trn-99032,Telecom Italia Cebrosa Campus,,europe-west12
+Turin,trn-99033,Telecom Italia Moncalieri Campus,,europe-west12
+Vienna,vie-67,Digital Realty Vienna VIE1-2,67,
+Warsaw,waw-2570,"Atman Data Center Warsaw-1 (waw-1, Grochowska)",2570,europe-central2
+Warsaw,waw-509,"Equinix WA1 - Warsaw, Centrum LIM",509,europe-central2
+Zurich,zrh-1086,greenDatacenter Lupfig,1086,europe-west6
+Zurich,zrh-81,Digital Realty Zurich ZUR1,81,europe-west6
+Zurich,zrh-83,Equinix ZH2,83,europe-west6
+Chennai,maa-4701,Netmagic Chennai,4701,
+Chennai,maa-552,TATA Communications Chennai,552,
+Delhi,del-1622,TATA Communications Delhi,1622,asia-south2
+Delhi,del-2411,Sify Greenfort - Noida,2411,asia-south2
+Hyderabad,hyd-6781,STT Hyderabad 1,6781,
+Mumbai,bom-2310,Equinix MB1 - Mumbai (GPX Mumbai 1),2310,asia-south1
+Mumbai,bom-554,Tata Mumbai IDC,554,asia-south1
+Ashburn,iad-1,"Equinix DC1-DC15, DC21 - Ashburn",1,us-east4
+Ashburn,iad-5467,CoreSite - Reston (VA3),5467,us-east4
+Atlanta,atl-3725,Digital Realty ATL,3725,
+Atlanta,atl-3853,zColo Atlanta - 1100 White SW,3853,
+Atlanta,atl-940,Equinix AT1 - Atlanta,940,
+Aurora,auz-3143,CyrusOne Aurora,3143,
+Austin,aus-1483,CyrusOne Austin (Met 2),1483,
+Boston,bos-219,Markley Group Boston - One Summer Street,219,
+Calgary,yyc-3251,Equinix CL3 - Calgary (formerly Q9 Calgary Three),3251,
+Chicago,ord-440,CoreSite - Chicago (CH1),440,
+Chicago,ord-7,Equinix Chicago (CH1/CH2/CH4),7,
+Columbus,cmh-2377,Cologix COL1-3,3313,us-east5
+Council Bluffs,cbf-575,Nebraska Data Centers (1623 Farnam),575,us-central1
+Dallas,dfw-4,Equinix Dallas (DA1),4,us-south1
+Denver,den-389,Coresite Denver,389,
+Houston,hou-1476,Databank Houston West,1476,
+Kansas City,mci-435,Netrality Kansas City - 1102 Grand,435,
+Las Vegas,las-770,Switch Las Vegas,770,us-west4
+Los Angeles,lax-19,CoreSite - LA1 - One Wilshire,19,us-west2
+Los Angeles,lax-333,"Equinix LA3/LA4 - Los Angeles, El Segundo",333,us-west2
+Los Angeles,lax-403,Digital Realty LAX (600 West 7th),403,us-west2
+Los Angeles,lax-8,Equinix Los Angeles (LA1),8,us-west2
+Miami,mia-15,Equinix Miami (MI1),15,
+Minneapolis,msp-3312,Cologix MIN3,3312,
+Montréal,yul-1944,Cologix MTL3,1944,northamerica-northeast1
+Montréal,yul-99002,Cologix MTL10-H,11631,northamerica-northeast1
+New York,lga-1422,DataBank New York (LGA1),1422,
+New York,lga-16,Digital Realty | Telx New York (111 8th Ave),16,
+New York,lga-9,165 Halsey - 9th Floor MMR,350,
+New York,lga-36,"Equinix NY5 - New York, Secaucus",36,
+Philadelphia,phl-146,Equinix PH1 - Philadelphia,146,
+Phoenix,phx-1488,CyrusOne Phoenix,1488,
+Phoenix,phx-917,PhoenixNAP,917,
+Portland,pdx-1922,EdgeConneX Portland (EDCPOR01),1922,us-west1
+Queretaro,qro-1778,KIO Networks QRO/1,1778,northamerica-south1
+Queretaro,qro-99009,TRIARA QUERÉTARO,,northamerica-south1
+Salt Lake City,slc-10938,DataBank Salt Lake City (SLC5),10938,us-west3
+Salt Lake City,slc-99001,Aligned Salt Lake (SLC-01),7865,us-west3
+San Antonio,sat-1484,CyrusOne San Antonio,1484,
+San Francisco Bay Area,sfo-1619,CoreSite - Santa Clara (SV4),1619,
+San Francisco Bay Area,sjc-6,"Equinix SV1/SV5/SV10 - Silicon Valley, San Jose",6,
+Seattle,sea-86,Equinix Seattle (SE2/3),86,
+Toronto,yyz-2206,Equinix Toronto (TR2),2206,northamerica-northeast2
+Toronto,yyz-392,151 Front Street West,392,northamerica-northeast2
+Vancouver,yvr-1881,Cologix VAN2,1881,
+Bogota,bog-10902,Odata DC BG01,10902,
+Bogota,bog-1354,Equinix Bogota (BG1),1354,
+Buenos Aires,eze-1550,Cirion Buenos Aires - BUE1,1550,
+Rio de Janeiro,rio-1374,Cirion Rio de Janeiro - RIO1,1374,
+Rio de Janeiro,rio-1899,Equinix RJ2 - Rio de Janeiro,1899,
+Santiago,scl-1779,Cirion Santiago de Chile - SAN1,2093,southamerica-west1
+Santiago,scl-7594,Ascenty - Chile 1,7594,southamerica-west1
+Santiago,scl-99014,GTD Panamericana,12865,southamerica-west1
+Sao Paulo,gru-1057,Cirion São Paulo - SAO1,1057,southamerica-east1
+Sao Paulo,gru-165,Equinix São Paulo (SP4),165,southamerica-east1
+Sao Paulo,gru-7580,Ascenty - Sao Paulo 2,7580,southamerica-east1
