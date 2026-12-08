@@ -23,7 +23,7 @@
 ## 运行步骤（Windows / macOS 都行，只需 Python 3.8+，无第三方依赖）
 
 ```bash
-cd "E:\NUS\NUS2026\科研记录\datacenter resilience\data\dcm"
+cd "E:\NUS\NUS2026\科研记录\datacenter resilience\data\global_dc\scripts"
 python dcm_scraper.py sitemap                                   # 1. 生成 urls.txt（约 17 次请求，2 分钟）
 python dcm_scraper.py crawl --country united-kingdom --limit 20 # 2. 先试跑 20 页
 python dcm_scraper.py parse                                     # 3. 生成 CSV，打开 dcm_data/dcm_facilities.csv 检查
