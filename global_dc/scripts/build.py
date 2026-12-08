@@ -988,9 +988,12 @@ def pair_score(i, j):
         elif d > 1:
             s -= 3; ev.append(f"距离{d:.1f}km")
     elif (fa["prec"] or fa["geo"]) and (fb["prec"] or fb["geo"]):
-        # 一方为地址编码坐标（误差常达几十米到上百米）：只给弱证据
+        # 一方为地址编码坐标（误差常达几十米到上百米）：只给弱证据；
+        # 两方都是编码坐标时，距离只是地址的重复证据，不加分
         d = hav(fa["lat"], fa["lon"], fb["lat"], fb["lon"])
-        if d < 0.1:
+        if fa["geo"] and fb["geo"]:
+            pass
+        elif d < 0.1:
             s += 1.5; ev.append(f"距离{d * 1000:.0f}m(编码)")
         elif d < 0.3:
             s += 0.5; ev.append(f"距离{d * 1000:.0f}m(编码)")
@@ -1588,6 +1591,7 @@ report = {
         "运营商": cov(lambda r: r["operator"]),
         "坐标（任意）": cov(lambda r: r["lat"] not in ("", None)),
         "坐标（建筑级/轮廓）": cov(lambda r: r["coord_precision"] in ("建筑轮廓", "建筑级")),
+        "坐标（门牌级地址编码）": cov(lambda r: r["coord_precision"] == GEO_BLD),
         "IT 容量 MW（任意口径）": cov(lambda r: r["it_capacity_mw"] not in ("", None)),
         "IT 容量 MW（明确为 IT 负载）": cov(lambda r: r["capacity_type"] == "IT 负载"),
         "建筑/设施面积": cov(lambda r: r["building_area_m2"] not in ("", None)),

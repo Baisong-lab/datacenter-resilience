@@ -1,6 +1,9 @@
 # 进展记录
 
-## 2026-12-08
+## 2026-12-08（12月8日进度）
+- **补全坐标（地址地理编码）**：对 10,495 个“有地址、无坐标或只有城市中心点”的地址做地理编码（美国用 US Census 批量接口，其他国家用 Nominatim，在用户电脑运行，新增脚本 `global_dc/scripts/geocode.py`，结果在 `raw/geocode_2026-12-08/`），`build.py` 新增 8g 步回填。坐标覆盖率 66.1% → 90.0%（19,888 条有坐标，其中门牌级地址编码 2,385 条）。编码后能比对的记录多了，去重多合并 1,076 条，设施总数 23,174 → 22,098；待人工审核的疑似重复对 2,583 → 4,330（审核网页已更新）。
+- 修正 ATLAS 新加坡记录纬度符号写反（21 条）。
+- 编码后重跑了面积估算（补上 8,010 条，含估算的面积覆盖率 55.4%）、服务关系（有企业依赖的设施 29.0%）和覆盖范围表。
 - **建筑面积估算**：新增 `global_dc/scripts/building_footprints.py`，用 Overture 建筑轮廓给有点坐标、无面积的设施估算占地面积，补上 6,095 条（高 2,792、中 1,372、低 1,931），面积覆盖率 18.3% → 44.6%。结果见 `output/facility_building_footprint.csv`，新增列 `building_area_est_*`，不覆盖已有面积。
 - **云和 AI 客户关系**：用 AWS Direct Connect、Azure ExpressRoute、Google Cloud Interconnect 的官方接入点清单（共 446 个站点，匹配 421 个），以及 Epoch AI 前沿 AI 园区的使用者字段（101 个园区，匹配 89 个），给依赖表新增“云厂商在该楼有专线接入点”和“AI 公司使用该园区”两类直接关系。有企业依赖的设施从 25.9% 升到 27.4%（+344 个），新增脚本 `global_dc/scripts/cloud_onramps.py`，匹配表见 `global_dc/output/service/cloud_onramp_facility.csv`、`ai_campus_facility.csv`。Oracle 不公开楼级清单，未纳入。
 - **Data Center Map 爬虫**：新增 `global_dc/scripts/dcm_scraper.py`（用户本机运行；遵守 robots.txt、单线程低频、断点续爬、遇访问控制即停）与运行说明 `DCM_SCRAPER.md`；`build.py` 新增 8f 步，读取 `raw/datacentermap_*/dcm_facilities.csv` 合并。
