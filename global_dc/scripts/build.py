@@ -281,9 +281,13 @@ def atlas_coords(x):
     c = x.get("city_coords") or []
     if len(c) == 2:
         try:
-            return float(c[0]), float(c[1])
+            lat, lon = float(c[0]), float(c[1])
         except Exception:
             return None
+        # ATLAS 新加坡城市中心点纬度符号写反（-1.3521 应为 1.3521）
+        if lat < 0 and norm_txt(x.get("country")).lower() == "singapore":
+            lat = -lat
+        return lat, lon
     if x.get("latitude") and x.get("longitude"):
         return float(x["latitude"]), float(x["longitude"])
     return None
@@ -785,6 +789,88 @@ if _dcm_files:
     merge_source(dcm_items, "DCM", dcm_fields)
     print("DCM 文件:", os.path.relpath(_dcm_files[-1], RAW))
 
+# ---------------------------------------------------------------- 8g. 地址地理编码（补无坐标记录）
+# 对“无坐标但有地址/城市”的记录，以及只有城市中心点坐标但地址含门牌号的记录生成查询串，
+# 写出 output/geocode_candidates.csv；scripts/geocode.py 在能联网的电脑上用 US Census（美国）
+# 和 Nominatim（其他国家，1 次/秒）编码，结果存 raw/geocode_<日期>/geocode_results.csv（可有多份，按日期先后叠加）。
+# 本步按查询串回填坐标：门牌级 → “建筑级（地址编码）”；街道级 → “近似（地址编码）”；区域/城市级只用于无坐标记录。
+# 编码点落在别的国家时丢弃。
+GEO_BLD, GEO_APPROX = "建筑级（地址编码）", "近似（地址编码）"
+GEO_LEVEL_PREC = {"building": GEO_BLD, "street": GEO_APPROX, "area": "近似（区域）", "city": "城市中心点"}
+
+
+def geo_query(r):
+    addr = norm_txt(r["address"])
+    parts = [addr] if addr else []
+    low = addr.lower()
+    for w in (r["city"], r["admin1"], r["postcode"]):
+        w = norm_txt(w)
+        if w and w.lower() not in low:
+            parts.append(w)
+            low += " " + w.lower()
+    try:
+        cname = pycountry.countries.get(alpha_3=r["country_iso3"]).name
+    except Exception:
+        cname = ""
+    if cname and cname.lower() not in low:
+        parts.append(cname)
+    q = ", ".join(parts)
+    return q, (r["country_iso3"] + "|" + re.sub(r"\s+", " ", q.lower())).strip()
+
+
+geo_cand = []
+for r in recs:
+    if not r["country_iso3"] or not (r["address"] or r["city"]):
+        continue
+    if r["lat"] in ("", None):
+        why = "无坐标"
+    elif r["coord_precision"] == "城市中心点" and re.search(r"\d", r["address"] or ""):
+        why = "城市中心点→门牌"
+    else:
+        continue
+    q, k = geo_query(r)
+    geo_cand.append((r, k, q, why))
+geo_res = {}
+for d in sorted(x for x in os.listdir(RAW) if x.startswith("geocode_")):
+    f = os.path.join(RAW, d, "geocode_results.csv")
+    if os.path.exists(f):
+        with open(f, encoding="utf-8-sig") as fh:
+            for row in csv.DictReader(fh):
+                if row.get("lat") not in ("", None) and row.get("level") in GEO_LEVEL_PREC:
+                    geo_res[row["key"]] = row
+with open(os.path.join(OUT, "geocode_candidates.csv"), "w", newline="", encoding="utf-8") as fh:
+    w = csv.writer(fh)
+    w.writerow(["key", "query", "country_iso3", "country_iso2", "address", "city", "admin1", "postcode", "reason", "dc_count"])
+    kc = Counter(k for _, k, _, _ in geo_cand)
+    seen_k = set()
+    for r, k, q, why in geo_cand:
+        if k in seen_k:
+            continue
+        seen_k.add(k)
+        try:
+            iso2 = pycountry.countries.get(alpha_3=r["country_iso3"]).alpha_2
+        except Exception:
+            iso2 = ""
+        w.writerow([k, q, r["country_iso3"], iso2, r["address"], r["city"], r["admin1"], r["postcode"], why, kc[k]])
+stats["地理编码候选（记录）"] = len(geo_cand)
+for r, k, q, why in geo_cand:
+    g = geo_res.get(k)
+    if not g:
+        stats["地理编码：无结果"] += 1
+        continue
+    lat, lon = float(g["lat"]), float(g["lon"])
+    if iso3_from_point(lat, lon) not in ("", None, r["country_iso3"]):
+        stats["地理编码：落在他国，丢弃"] += 1
+        continue
+    prec = GEO_LEVEL_PREC[g["level"]]
+    if why != "无坐标" and prec not in (GEO_BLD, GEO_APPROX):
+        stats["地理编码：未优于城市中心点"] += 1
+        continue
+    src = "Geocode:" + g["provider"]
+    r["lat"], r["lon"], r["coord_precision"], r["coord_source"] = round(lat, 6), round(lon, 6), prec, src
+    r["sources"].add(src)
+    stats[f"地理编码：{why}→{prec}"] += 1
+
 # ---------------------------------------------------------------- 8b. 全局去重：跨来源实体匹配（综合打分）
 # 对同一国家内的候选记录对计算综合得分：
 #   坐标距离（仅两条都是建筑级/轮廓坐标时）、地址（街道 + 门牌号）、邮编、城市、运营商、名称核心词、站点代码、
@@ -878,6 +964,7 @@ for r in recs:
                   op=op_key(r["operator"]) if r["operator"] else "",
                   codes={c.replace("-", "") for c in CODE_RE.findall(r["name"] or "")},
                   prec=r["coord_precision"] in PRECISE and r["lat"] not in ("", None),
+                  geo=r["coord_precision"] == GEO_BLD and r["lat"] not in ("", None),
                   lat=float(r["lat"]) if r["lat"] not in ("", None) else None,
                   lon=float(r["lon"]) if r["lon"] not in ("", None) else None,
                   src=frozenset(s.split("（")[0] for s in r["sources"])))
@@ -900,6 +987,17 @@ def pair_score(i, j):
             s -= 6; ev.append(f"距离{d:.1f}km")
         elif d > 1:
             s -= 3; ev.append(f"距离{d:.1f}km")
+    elif (fa["prec"] or fa["geo"]) and (fb["prec"] or fb["geo"]):
+        # 一方为地址编码坐标（误差常达几十米到上百米）：只给弱证据
+        d = hav(fa["lat"], fa["lon"], fb["lat"], fb["lon"])
+        if d < 0.1:
+            s += 1.5; ev.append(f"距离{d * 1000:.0f}m(编码)")
+        elif d < 0.3:
+            s += 0.5; ev.append(f"距离{d * 1000:.0f}m(编码)")
+        elif d > 5:
+            s -= 3; ev.append(f"距离{d:.1f}km(编码)")
+        if d >= 0.2:
+            d = None  # 城市不同的判断不因编码坐标豁免
     # 地址
     same_addr = False
     if fa["street"] and fb["street"]:
@@ -967,7 +1065,7 @@ for i, (r, f) in enumerate(zip(recs, F)):
         blocks[("c", iso, f["city"])].add(i)
     if f["pc"]:
         blocks[("p", iso, f["pc"])].add(i)
-    if f["prec"]:
+    if f["prec"] or f["geo"]:
         blocks[("g", iso, int(f["lat"] * 100), int(f["lon"] * 100))].add(i)
     if f["op"] and f["street"]:
         blocks[("s", iso, f["op"], f["street"][:12])].add(i)
@@ -992,7 +1090,7 @@ scored = []
 for i, j in pairs:
     fi, fj = F[i], F[j]
     # 快速门槛：至少有一项正面证据才打分
-    if not ((fi["prec"] and fj["prec"] and abs(fi["lat"] - fj["lat"]) < 0.006 and abs(fi["lon"] - fj["lon"]) < 0.009)
+    if not (((fi["prec"] or fi["geo"]) and (fj["prec"] or fj["geo"]) and abs(fi["lat"] - fj["lat"]) < 0.006 and abs(fi["lon"] - fj["lon"]) < 0.009)
             or (fi["pc"] and fi["pc"] == fj["pc"]) or (fi["codes"] & fj["codes"])
             or (fi["street"] and fj["street"] and fi["nums"] & fj["nums"])
             or (fi["core"] and fj["core"] and fi["core"][:4] == fj["core"][:4])):

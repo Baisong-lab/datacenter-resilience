@@ -230,7 +230,7 @@ for r in fac:
             add(r, "城域/区域", "metro", iso, metro, "光纤/电信接入商", len(fib), "", "M7_DCWMap",
                 "光纤接入：" + "、".join(fib[:40]), "中", src_d)
     # M5 延迟/距离服务半径
-    if r["lat"] not in ("", None) and r["coord_precision"] in ("建筑轮廓", "建筑级", "未知精度", "近似", "城市中心点"):
+    if r["lat"] not in ("", None) and r["coord_precision"] in ("建筑轮廓", "建筑级", "建筑级（地址编码）", "未知精度", "近似", "近似（地址编码）", "近似（区域）", "城市中心点"):
         lat, lon = float(r["lat"]), float(r["lon"])
         name = (r["name"] or "").lower()
         if r["facility_type"] in ("云计算相关", "AI相关") or cloud_ops:
