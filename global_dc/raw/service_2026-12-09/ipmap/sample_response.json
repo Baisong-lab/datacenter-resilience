@@ -1,0 +1,926 @@
+{
+ "data": {
+  "1.32.59.49": {
+   "id": "WAYCROSS-US-GA-DJT3TFQ2V5EJYGCHCH61",
+   "type": "city",
+   "cityName": "Waycross",
+   "iataCode": "AYS",
+   "latitude": 31.21368,
+   "geonameId": 4229763,
+   "longitude": -82.3557,
+   "stateName": "Georgia",
+   "countryName": "United States",
+   "stateIsoCode": "US-GA",
+   "cityNameAscii": "Waycross",
+   "pointGeometry": "0101000020E6100000FBCBEEC9C39654C02DCF83BBB3363F40",
+   "stateAnsiCode": "GA",
+   "cityPopulation": 14053,
+   "countryCodeAlpha2": "US",
+   "countryCodeAlpha3": "USA",
+   "contributions": {
+    "reverse-dns": {
+     "score": 1,
+     "matchType": "naive"
+    },
+    "worlds": {
+     "score": 0,
+     "populationScore": 0
+    }
+   },
+   "score": 1,
+   "geofeed": "1.32.59.49,US,US-GA,Waycross,",
+   "alternatives": []
+  }
+ },
+ "metadata": {
+  "distribution": {
+   "version": "1.1.0"
+  },
+  "service": {
+   "contributions": {
+    "1.180.6.21": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.180.6.21"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.189.209.67": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.189.209.67"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.202.32.81": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.202.32.81"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.234.29.101": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.234.29.101"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.234.29.61": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.234.29.61"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.32.58.27": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.32.58.27"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.32.59.49": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.32.59.49"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": false,
+      "metadata": {
+       "ptr": "zimbra.ays-group.com"
+      },
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.32.63.75": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.32.63.75"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.44.154.3": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.44.154.3"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.6.161.108": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.6.161.108"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.6.191.213": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.6.191.213"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.9.147.169": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.9.147.169"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.9.76.137": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.9.76.137"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.94.69.26": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.94.69.26"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": true,
+      "metadata": {
+       "ptr": "ecs-1-94-69-26.compute.hwclouds-dns.com"
+      },
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.94.74.241": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycast",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "anycast": null,
+       "locating": "1.94.74.241"
+      },
+      "scoreFactor": 4
+     },
+     "ixp": {
+      "engine": "ixp",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "latency": {
+      "engine": "latency",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 4
+     },
+     "single-radius": {
+      "engine": "single-radius",
+      "type": "active",
+      "empty": true,
+      "metadata": {
+       "status": "queued",
+       "locating": true,
+       "message": "Your measurement will be scheduled soon"
+      },
+      "scoreFactor": 4
+     },
+     "reverse-dns": {
+      "engine": "reverse-dns",
+      "type": "mixed",
+      "empty": true,
+      "metadata": {
+       "ptr": "ecs-1-94-74-241.compute.hwclouds-dns.com"
+      },
+      "scoreFactor": 1
+     },
+     "worlds": {
+      "engine": "worlds",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     }
+    },
+    "1.95.21.33": {
+     "crowdsourced": {
+      "engine": "crowdsourced",
+      "type": "passive",
+      "empty": true,
+      "metadata": {},
+      "scoreFactor": 2
+     },
+     "simple-anycast": {
+      "engine": "simple-anycas

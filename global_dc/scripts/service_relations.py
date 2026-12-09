@@ -216,9 +216,14 @@ def find_company(name):
 # ------------------------------------------------------------------ 依赖边
 DEP_COLS = ["company_id", "company_name", "dc_id", "facility_name", "country_iso3", "relation_type", "service", "via_company",
             "via_node", "weight", "criticality", "evidence", "evidence_source", "observed_date", "confidence",
-            "isic_rev4", "icio_sector", "sector_confidence"]
+            "isic_rev4", "icio_sector", "sector_confidence", "evidence_layer"]
+# 依赖证据分层：实测=设施级直接观测/官方清单/公开披露；半实测=测得服务器所在城市+推断具体楼；推算=规则推定位置
+LAYER = {"network_presence": "实测", "network_presence_dcwmap": "实测", "cloud_onramp_dcwmap": "实测", "cdn_node_dcwmap": "实测",
+         "operator": "实测", "owner": "实测", "tenant": "实测", "cloud_onramp_official": "实测", "cloud_onramp_campus": "实测",
+         "ai_campus_owner": "实测", "ai_campus_user": "实测", "cloud_customer": "推算", "hosting_customer": "推算",
+         "cdn_customer": "推算", "saas_customer": "推算"}
 deps, seen = [], set()
-def dep(cid, dc, rtype, service, via="", node="", weight=1.0, crit="", ev="", src="", conf="", obs=None):
+def dep(cid, dc, rtype, service, via="", node="", weight=1.0, crit="", ev="", src="", conf="", obs=None, layer=None):
     key = (cid, dc, rtype, via, node)
     if key in seen: return
     seen.add(key)
@@ -226,7 +231,8 @@ def dep(cid, dc, rtype, service, via="", node="", weight=1.0, crit="", ev="", sr
     deps.append(dict(company_id=cid, company_name=c.get("name", ""), dc_id=dc, facility_name=f.get("name", ""),
                      country_iso3=f.get("country_iso3", ""), relation_type=rtype, service=service, via_company=via, via_node=node,
                      weight=round(weight, 4), criticality=crit, evidence=ev, evidence_source=src, observed_date=obs or ASOF, confidence=conf,
-                     isic_rev4=c.get("isic_rev4", ""), icio_sector=c.get("icio_sector", ""), sector_confidence=c.get("sector_confidence", "")))
+                     isic_rev4=c.get("isic_rev4", ""), icio_sector=c.get("icio_sector", ""), sector_confidence=c.get("sector_confidence", ""),
+                     evidence_layer=layer or LAYER.get(rtype, "推算")))
 
 SERVICE = {"NSP": ("传输/转接（向下游网络和企业提供连接）", "core_network"), "Cable/DSL/ISP": ("接入网（向家庭和企业用户提供上网）", "core_network"),
            "Content": ("内容/云/托管服务的服务器或接入点", "core_service"), "Enterprise": ("企业自有网络接入/托管", "core_it"),
@@ -443,6 +449,42 @@ for x in P_nf:
     n = net.get(x["net_id"]); dc = pdb2dc.get(str(x["fac_id"]))
     if n and dc: net_fac_by_asn[n["asn"]].append(dc)
 
+# ------------------------------------------------------------------ 企业 → 地区 依赖（精确不到楼时记到城市/云区域/州/国家）
+REGION_COLS = ["company_id", "company_name", "icio_sector", "region_level", "region_id", "region_name", "country_iso3", "lat", "lon",
+               "provider", "n_facilities_in_region", "dc_ids_sample", "evidence_layer", "evidence", "evidence_source", "confidence"]
+region_rows, region_seen = [], {}
+LEVEL_RANK = {"楼": 0, "城市": 1, "云区域": 2, "州/省": 3, "国家": 4}
+def reg(cid, level, rid, name, iso, lat, lon, prov, dcs, layer, ev, src, conf):
+    key = (cid, rid, prov)
+    if key in region_seen: return
+    dcs = sorted(set(d for d in dcs if d))
+    row = dict(company_id=cid, region_level=level, region_id=rid, region_name=name, country_iso3=iso,
+               lat=round(lat, 4) if lat not in (None, "") else "", lon=round(lon, 4) if lon not in (None, "") else "", provider=prov,
+               n_facilities_in_region=len(dcs), dc_ids_sample=";".join(dcs[:10]), evidence_layer=layer, evidence=ev, evidence_source=src, confidence=conf)
+    region_seen[key] = row; region_rows.append(row)
+def reg_cloud(cid, pv, rg, ev, src, layer="实测", conf="中"):
+    if not rg or rg.lower() == "global": return    # 全球任播/无区域的段不算地区
+    node = REG_NODE.get((pv, rg.lower()), f"CLOUD:{pv}:{rg}")
+    info = next((v for (p_, c_), v in CLOUD_REGIONS.items() if p_ == pv and c_.lower() == rg.lower()), None)
+    city, cc, la, lo = info if info else ("", "", None, None)
+    reg(cid, "云区域", node, f"{pv} {rg}" + (f"（{city}）" if city else ""), a3(cc) if cc else "", la, lo, pv, region_dcs.get(node, []), layer,
+        ev + f"；IP 在 {pv} 官方公布的 {rg} 区域 IP 段内（区域级实测，具体机房不公开）", src, conf)
+def reg_country(cid, iso, prov, dcs, ev, src, conf="低"):
+    """托管商/SaaS 在本国的设施若都在同一都市圈（距质心 ≤50 km），记到该城市（推算，中）；否则记到国家（推算，低）。"""
+    if not iso: return
+    pts = [(float(F[d]["lat"]), float(F[d]["lon"]), F[d]["city"]) for d in set(dcs) if d in F and F[d]["lat"]]
+    if pts and len(pts) == len(set(dcs)):
+        la = sum(p[0] for p in pts) / len(pts); lo = sum(p[1] for p in pts) / len(pts)
+        if all(hav(la, lo, p[0], p[1]) <= 50 for p in pts):
+            near_reg = min(((hav(la, lo, v[2], v[3]), v[0]) for v in CLOUD_REGIONS.values()), default=(999, ""))
+            city = Counter(p[2] for p in pts if p[2]).most_common(1)
+            # 用最近云区域城市命名（主表 city 字段有截断，如 “Paulo”），100 km 内没有则用主表最常见城市名
+            city = re.sub(r"\s*\(.*\)", "", near_reg[1]) if near_reg[0] <= 100 else (city[0][0] if city else f"{la:.2f},{lo:.2f}")
+            reg(cid, "城市", f"METRO:{iso}:{city}", f"{city}（{iso}，都市圈）", iso, la, lo, prov, dcs, "推算",
+                ev + f"；该服务商在本国的 {len(pts)} 个设施都在 {city} 周边 50 km 内", src, "中")
+            return
+    reg(cid, "国家", f"COUNTRY:{iso}:{prov}", iso, iso, None, None, prov, dcs, "推算", ev, src, conf)
+
 # D4 企业域名 DNS → 云区域 / 托管商 / CDN / SaaS（间接）
 dns_p = os.path.join(RAW, "dns", "company_dns.jsonl.gz")
 dns_stats = Counter()
@@ -474,6 +516,7 @@ if os.path.exists(dns_p):
                 dns_stats["cloud_region"] += 1
                 spread(cid, region_dcs.get(node, []), "cloud_customer", "网站/应用托管在公有云区域", pv, node, "core_service",
                        ev0 + f"，IP 属于 {pv} 公布的 {rg} 区域 IP 段", f"DNS A（{ASOF}）+ {pv} 官方 IP 段", "低")
+                reg_cloud(cid, pv, rg, "官网 " + ev0, f"DNS A（{ASOF}）+ {pv} 官方 IP 段")
             elif cdn or (hit and hit[2] in ("Cloudflare", "Amazon CloudFront", "Azure Front Door")) or (asn in CDN_ASN and not hit):
                 prov = cdn or (hit[2] if hit else CDN_ASN[asn]); dns_stats["cdn"] += 1
                 local = [dc for dc in net_fac_by_asn.get(asn, []) if F[dc]["country_iso3"] == home] if asn else []
@@ -485,6 +528,8 @@ if os.path.exists(dns_p):
                 own = own_fac.get(n["org_id"], [])   # 该托管商自己运营的设施（机房），优先于其网络 PoP
                 all_dc = own or net_fac_by_asn.get(asn, [])
                 local = [dc for dc in all_dc if F[dc]["country_iso3"] == home]
+                reg_country(cid, home if local else "", org.get(n["org_id"], {}).get("name", n["name"]), local,
+                            "官网 " + ev0 + f"，IP 属于 AS{asn} {n['name']}，该网络在 {home} 有设施（城市未测）", f"DNS A（{ASOF}）+ iptoasn + PeeringDB netfac")
                 spread(cid, local or all_dc, "hosting_customer", "网站/应用由托管商或自有网络承载", org.get(n["org_id"], {}).get("name", n["name"]),
                        f"ASN:{asn}", "core_service", ev0 + f"，IP 属于 AS{asn} {n['name']}（iptoasn）；设施=" +
                        ("（自有机房）" if own else "（网络在场设施）") + ("，限本国" if local else "，全部"), f"DNS A（{ASOF}）+ iptoasn + PeeringDB netfac", "低", cap=15)
@@ -496,9 +541,17 @@ if os.path.exists(dns_p):
             if not hit: continue
             pv, sv = hit; dns_stats["mx_saas"] += 1
             dcs = pv_country_dcs.get((pv, home), []) if pv in CLOUD_ALIASES else []
+            if dcs: reg_country(cid, home, pv, dcs, f"MX {mx}（{sv}），{pv} 在 {home} 有设施，按数据驻留推定在本国", f"DNS MX（{ASOF}）")
             spread(cid, dcs, "saas_customer", sv, pv, f"SAAS:{pv}", "core_saas", f"MX {mx}" + (f"；取 {pv} 在 {home} 的设施（数据驻留推定）" if dcs else ""),
                    f"DNS MX（{ASOF}）", "低", cap=15)
 print("dns stats", dict(dns_stats))
+
+# D7–D9 第一层补充（子域名 DNS + RIPE IPmap、SEC 10-K、公开披露），见 layer1_measured.py
+def wd_dom_cid(d):
+    q = wd_by_dom.get(reg_domain(d or ""))
+    return WD[q[0]].get("cid") if q else None
+import layer1_measured
+layer1_stats = layer1_measured.apply(globals())
 
 # ------------------------------------------------------------------ 输出
 for c in companies.values():
@@ -518,11 +571,33 @@ wr("network_entity.csv", [dict(asn=n["asn"], net_id=n["id"], net_name=n["name"],
 deps.sort(key=lambda d: (d["dc_id"] or "~", d["relation_type"], d["company_id"]))
 wr("dc_dependency.csv", deps, DEP_COLS)
 
+# 企业 → 地区：楼级（实测/半实测且只指向 1–3 栋楼的边）汇总进来，再写出
+for d in deps:
+    if not d["dc_id"] or d["relation_type"] in ("operator", "owner", "ai_campus_owner"): continue
+    if d["evidence_layer"] == "实测" or (d["evidence_layer"] == "半实测" and float(d["weight"] or 0) >= 0.34):
+        f = F[d["dc_id"]]
+        reg(d["company_id"], "楼", d["dc_id"], f"{f['name']}（{f['city']}）", f["country_iso3"], float(f["lat"]) if f["lat"] else None,
+            float(f["lon"]) if f["lon"] else None, d["via_company"], [d["dc_id"]], d["evidence_layer"], d["evidence"], d["evidence_source"], d["confidence"])
+for r in region_rows:
+    c = companies.get(r["company_id"], {}); r["company_name"] = c.get("name", ""); r["icio_sector"] = c.get("icio_sector", "")
+region_rows.sort(key=lambda r: (r["company_id"], LEVEL_RANK.get(r["region_level"], 9), r["region_id"]))
+wr("company_region_dependency.csv", region_rows, REGION_COLS)
+best = {}
+for r in region_rows:
+    k = r["company_id"]; best[k] = min(best.get(k, 9), LEVEL_RANK[r["region_level"]])
+NONTEL = lambda cid: companies.get(cid, {}).get("icio_sector", "") not in ("J61", "J62_63", "")
+region_stats = {"企业-地区行数": len(region_rows), "按粒度行数": dict(Counter(r["region_level"] for r in region_rows)),
+                "按证据分层行数": dict(Counter(r["evidence_layer"] for r in region_rows)),
+                "企业数（按最细粒度）": {lv: sum(1 for v in best.values() if v == rk) for lv, rk in LEVEL_RANK.items()},
+                "非电信/IT 企业数（按最细粒度）": {lv: sum(1 for c, v in best.items() if v == rk and NONTEL(c)) for lv, rk in LEVEL_RANK.items()}}
+print("region", json.dumps(region_stats, ensure_ascii=False))
+
 # 每设施汇总 & 行业暴露
 DIRECT = {"network_presence", "network_presence_dcwmap", "cloud_onramp_dcwmap", "cdn_node_dcwmap", "tenant", "operator", "owner",
-          "cloud_onramp_official", "cloud_onramp_campus", "ai_campus_user", "ai_campus_owner"}
+          "cloud_onramp_official", "cloud_onramp_campus", "ai_campus_user", "ai_campus_owner", "disclosed_tenant"}
 PROVIDER = ("operator", "owner", "ai_campus_owner")
-INDIRECT = {"cloud_customer", "hosting_customer", "cdn_customer", "saas_customer"}
+INDIRECT = {"cloud_customer", "hosting_customer", "cdn_customer", "saas_customer", "cloud_customer_subdomain", "hosting_customer_located",
+            "hosting_customer_subdomain", "located_city_candidate", "cloud_customer_disclosed", "colo_customer_disclosed"}
 by_dc = defaultdict(list)
 for d in deps:
     if d["dc_id"]: by_dc[d["dc_id"]].append(d)
@@ -542,7 +617,10 @@ for r in fac:
                      n_non_telecom_it_companies=len({c for c in dc_comp | ic_comp if companies[c]["icio_sector"] not in ("J61", "J62_63", "")}),
                      top_sectors="; ".join(f"{k}:{v:.1f}" for k, v in secw.most_common(5)),
                      has_direct=int(bool(dc_comp)), has_indirect=int(bool(ic_comp)),
-                     relation_types=";".join(sorted({d["relation_type"] for d in L}))))
+                     relation_types=";".join(sorted({d["relation_type"] for d in L})),
+                     n_companies_measured=len({d["company_id"] for d in L if d["relation_type"] not in PROVIDER and d["evidence_layer"] == "实测"}),
+                     n_companies_semi_measured=len({d["company_id"] for d in L if d["relation_type"] not in PROVIDER and d["evidence_layer"] == "半实测"}),
+                     n_companies_inferred=len({d["company_id"] for d in L if d["relation_type"] not in PROVIDER and d["evidence_layer"] == "推算"})))
     for (s, ind), v in sorted(sec.items()):
         expo.append(dict(dc_id=r["dc_id"], icio_sector=s, sector_label=ICIO_LABEL.get(s, "未识别"), dependency="间接" if ind else "直接",
                          n_edges=v, weighted=round(sum(float(d["weight"] or 0) for d in L if (d["icio_sector"] or "未识别") == s and
@@ -562,6 +640,10 @@ rep = {
  "仅有运营商/房东关系": pct(sum(1 for s in summ if not (s["has_direct"] or s["has_indirect"]) and s["relation_types"])),
  "依赖边总数": len(deps), "按关系类型": dict(Counter(d["relation_type"] for d in deps)),
  "按置信度": dict(Counter(d["confidence"] for d in deps)),
+ "按证据分层（边数）": dict(Counter(d["evidence_layer"] for d in deps)),
+ "有实测或半实测企业依赖的设施": pct(sum(1 for s in summ if s["n_companies_measured"] or s["n_companies_semi_measured"])),
+ "第一层补充（2026-12-09）": layer1_stats,
+ "企业→地区依赖（2026-12-09）": region_stats,
  "涉及企业数": len(used),
  "企业行业已识别": f"{sum(1 for c in used if companies[c]['icio_sector'])}/{len(used)}",
  "企业行业置信度": dict(Counter(companies[c]["sector_confidence"] or "未识别" for c in used)),
