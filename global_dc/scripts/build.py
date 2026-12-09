@@ -1182,6 +1182,149 @@ for r, k, q, why in geo_cand:
     r["sources"].add(src)
     stats[f"地理编码：{why}→{prec}"] += 1
 
+# ---------------------------------------------------------------- 8f-2. Data Center Map 导出表（用户 2026-12-09 提供，美国 4,949 栋）
+# 用户提供 datacentermap.com 导出表 data_centers_full.csv（亚特兰大 30 行 + 美国 5,003 行，用户自担条款风险）。
+# 由 scripts/dcm_upload_convert.py 转为 raw/datacentermap_upload_<日期>/dcm_upload_facilities.csv（原始数据不进公开仓库）。
+# 放在 8g 地理编码之后，这样主表已有尽量多的坐标，可按位置判断“分拆”。
+# 合并规则（2026-12-09 用户：“特别近的视为主表的分拆，主表信息较全就以主表为准；分拆能让数据更有效就按分拆”）：
+#   1) 同一设施：距离 < 100 m，或门牌+街道相同且 < 1 km，或名称相似（≥85）且 < 500 m → 补主表空字段（主表优先）。
+#   2) 分拆楼：距离 < 300 m，或 < 1 km 且名称相似（≥60）/ 名称含主表运营商 → 视为主表园区的一栋，并入主表补空字段。
+#      例外（按分拆单独成行）：
+#      a. 两边运营商都已知且明显不同（不同公司，对服务对象分析是不同的主体）；
+#      b. 该楼自带 MW，而主表这条已经从同园区的另一栋 DCM 楼拿到 MW（再并入会丢掉这栋的容量）。
+#         主表自身已有 MW（来自其他来源）时不分拆，以主表为准。
+#   3) 其余 → 新增设施。
+#   坐标：主表为城市中心点/近似/未知精度时，用 DCM 楼坐标替换（“建筑级”）。
+#   园区汇总行（有子楼）跳过。容量口径见 capacity_type；简介文本抽出的 MW 置信度“低”。
+_dcmu_files = sorted(_glob.glob(os.path.join(RAW, "datacentermap_upload_*", "dcm_upload_facilities.csv")))
+if _dcmu_files:
+    COARSE = ("", None, "城市中心点", "近似", "近似（地址编码）", "近似（区域）", "未知精度")
+    ugrid = defaultdict(list)
+    uaddr = defaultdict(list)
+
+    def _ukey(a):
+        t = re.sub(r"[^a-z0-9 ]", " ", norm_txt(a).lower()).split()
+        ab = {"street": "st", "drive": "dr", "parkway": "pkwy", "avenue": "ave", "road": "rd", "boulevard": "blvd",
+              "lane": "ln", "north": "n", "south": "s", "east": "e", "west": "w", "highway": "hwy", "court": "ct", "place": "pl"}
+        t = [ab.get(w, w) for w in t]
+        return (t[0] + " " + t[1]) if len(t) > 1 and t[0].isdigit() else ""
+
+    def _uadd(r):
+        if r["lat"] not in ("", None):
+            ugrid[(int(float(r["lat"]) * 50), int(float(r["lon"]) * 50))].append(r)
+        k = _ukey(r["address"])
+        if k:
+            uaddr[(r["country_iso3"], k)].append(r)
+
+    for r in recs:
+        _uadd(r)
+
+    def _unear(lat, lon, km):
+        gi, gj = int(lat * 50), int(lon * 50)
+        res = []
+        for di in range(-1, 2):
+            for dj in range(-2, 3):
+                for r in ugrid.get((gi + di, gj + dj), []):
+                    d = hav(lat, lon, float(r["lat"]), float(r["lon"]))
+                    if d <= km:
+                        res.append((d, r))
+        return sorted(res, key=lambda t: t[0])
+
+    def _op_in_name(op, name):
+        k = op_key(op)
+        return len(k) >= 3 and re.search(r"\b" + re.escape(k) + r"\b", op_key(name)) is not None
+
+    def _ops_differ(dop, r):
+        if not dop or not r["operator"]:
+            return False
+        a, b = op_norm(dop).lower(), r["operator"].lower()
+        return a != b and fuzz.token_set_ratio(op_key(a), op_key(b)) < 80 and not _op_in_name(r["operator"], dop)
+
+    dcm_mw_from = {}   # dc_id -> DCM id 已给这条主表记录提供 MW
+    n_new = Counter()
+    for row in csv.DictReader(open(_dcmu_files[-1], encoding="utf-8")):
+        if row["listing_type"] == "Campus" and int(float(row["n_children"] or 0)) > 0:
+            stats["DCM导出：园区汇总行（跳过）"] += 1
+            continue
+        lat, lon = to_f(row["lat"]), to_f(row["lon"])
+        if lat is None or lon is None or (lat == 0 and lon == 0):
+            lat = lon = None
+        iso = iso3(row["country"]) or ""
+        name, dop = norm_txt(row["name"]), norm_txt(row["operator"])
+        near = _unear(lat, lon, 1.0) if lat is not None else []
+        ak = _ukey(row["address"])
+        hit, kind = None, ""
+        for d, r in near:
+            nm = fuzz.token_set_ratio(name.lower(), r["name"].lower()) if name and r["name"] else 0
+            if d < 0.1 or (ak and ak == _ukey(r["address"])) or (nm >= 85 and d < 0.5):
+                hit, kind = r, "同一设施"
+                break
+        if hit is None and ak:
+            for r in uaddr.get((iso, ak), []):
+                if r["lat"] in ("", None) or r["coord_precision"] in COARSE:
+                    if not r["city"] or not row["city"] or r["city"].lower() == row["city"].lower():
+                        hit, kind = r, "同一设施"
+                        break
+        if hit is None:
+            for d, r in near:
+                nm = fuzz.token_set_ratio(name.lower(), r["name"].lower()) if name and r["name"] else 0
+                if d < 0.3 or nm >= 60 or (r["operator"] and _op_in_name(r["operator"], name)) or \
+                        (dop and r["operator"] and op_norm(dop).lower() == r["operator"].lower()):
+                    hit, kind = r, "分拆楼"
+                    break
+        mw = fnum(row["it_capacity_mw"])
+        if hit is not None and _ops_differ(dop, hit):
+            hit, why_new = None, "运营商不同，按分拆单独成行"
+        elif hit is not None and mw and hit["dc_id"] in dcm_mw_from and dcm_mw_from[hit["dc_id"]] != row["dcm_id"]:
+            parent_id, hit, why_new = hit["dc_id"], None, "自带 MW，按分拆单独成行"
+        else:
+            why_new = "附近 1 km 无主表记录" if not near else "附近有主表记录但不像同一园区"
+        src = f"DCM:{row['dcm_id']}"
+        if hit is None:
+            r = new(name=name, operator=op_norm(dop) if dop else "", operator_raw=dop, address=norm_txt(row["address"]),
+                    city=row["city"], admin1=row["admin1"], country_iso3=iso, sources=["DCM"])
+            r["dedup_note"] = "DCM 导出：" + why_new + (f"（同园区主表记录 {parent_id}）" if why_new.startswith("自带") else "")
+            n_new[why_new] += 1
+            stats["DCM导出：新增（" + why_new + "）"] += 1
+            _uadd_later = True
+        else:
+            r = hit
+            stats["DCM导出：并入主表（" + kind + "）"] += 1
+            _uadd_later = False
+        r["source_ids"].add(src)
+        if lat is not None and r["coord_precision"] in COARSE:
+            if r["lat"] not in ("", None) and hit is not None:
+                stats["DCM导出：粗坐标替换为楼坐标"] += 1
+            r["lat"], r["lon"], r["coord_source"], r["coord_precision"] = round(lat, 6), round(lon, 6), "DCM", "建筑级"
+            r["sources"].add("DCM")
+        if row["postcode"] and not r["postcode"]:
+            r["postcode"] = norm_txt(row["postcode"])
+        if name and (not r["name"] or r["name"] == "Datacenter Megaproject (OpenGridWorks)"):
+            r["name"] = name
+        for f in ("city", "admin1"):
+            if row[f] and not r[f]:
+                r[f] = row[f]
+        if dop and not r["operator"]:
+            r["operator"], r["operator_raw"] = op_norm(dop), dop
+        if mw and r["it_capacity_mw"] in ("", None):
+            r.update(it_capacity_mw=round(mw, 3), capacity_type=row["capacity_type"], capacity_source=src,
+                     capacity_year="2026", capacity_confidence=row["capacity_confidence"] or "中",
+                     capacity_scope="来源未注明（可能为园区合计）" if row["capacity_confidence"] == "低" else "单栋/单站（来源未注明）")
+            r["sources"].add("DCM")
+            dcm_mw_from[r["dc_id"]] = row["dcm_id"]
+            stats["DCM导出：补 MW" + ("（文本抽取）" if row["capacity_confidence"] == "低" else "")] += 1
+        if fnum(row["building_area_m2"]):
+            setf(r, "building_area_m2", fnum(row["building_area_m2"]), src, {"building_area_type": row["building_area_type"]})
+        if row["status"]:
+            if setf(r, "status", row["status"], src + "（stage 推定）"):
+                stats["DCM导出：补状态"] += 1
+        if row["facility_type"] and row["facility_type"] != "普通" and not r["facility_type"]:
+            r["facility_type"], r["facility_type_basis"] = row["facility_type"], row["facility_type_basis"]
+            stats["DCM导出：补类型"] += 1
+        if _uadd_later:
+            _uadd(r)
+    print("DCM 导出文件:", os.path.relpath(_dcmu_files[-1], RAW))
+
 # ---------------------------------------------------------------- 8b. 全局去重：跨来源实体匹配（综合打分）
 # 对同一国家内的候选记录对计算综合得分：
 #   坐标距离（仅两条都是建筑级/轮廓坐标时）、地址（街道 + 门牌号）、邮编、城市、运营商、名称核心词、站点代码、
@@ -1734,6 +1877,8 @@ for r in recs:
 for r in recs:
     if not r["country_iso3"] and r["lat"] not in ("", None):
         r["country_iso3"] = iso3_from_point(float(r["lat"]), float(r["lon"]))
+    if not r["status"]:
+        r["status"] = "未知"
     if r["facility_type"]:
         continue
     if r["operator"] in AI_OPS or AI_NAME.search(r["name"] or ""):

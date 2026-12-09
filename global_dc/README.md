@@ -3,8 +3,8 @@
 ## 文件
 | 文件 | 内容 |
 | --- | --- |
-| output/global_dc_facilities.csv | 全部 22,098 条设施（ATLAS 为底表，合并多个公开来源；2026-12-08 地理编码后重跑） |
-| output/global_dc_facilities_with_coords.csv | 其中有坐标的 19,888 条（182 个国家/地区） |
+| output/global_dc_facilities.csv | 全部 23,340 条设施（ATLAS 为底表，合并多个公开来源；2026-12-09 并入 Data Center Map 导出表后重跑） |
+| output/global_dc_facilities_with_coords.csv | 其中有坐标的 21,135 条 |
 | output/geocode_candidates.csv | 需要地理编码的地址查询串（build.py 8g 步导出，scripts/geocode.py 的输入） |
 | output/coverage_report.json | 字段覆盖率、合并统计、分布 |
 | raw/ | 各来源原始快照，来源与许可见 raw/SOURCES.md |
@@ -318,3 +318,16 @@ AI 园区匹配：同国家内按门牌号、邮编、城市、园区名关键�
   - 有剩余量的市场里，缩放系数中位数 0.68：面积×密度估算总体偏高约 1.5 倍（纽约、南加州、约翰内斯堡尤其高，多为大楼里的小机房）；北京、上海、首尔、孟买、台北偏低（主表在这些城市漏设施或缺面积）。
   - 官方对照：爱尔兰全国 2025 平均用电功率 875 MW（总电力）vs C&W Dublin 运营 IT 1,264 MW，折合利用率约一半，量级一致；德国全国 IT 连接功率 2,980 MW vs 主表德国已知值 2,032 MW。
 - 局限：市场边界是人工近似圆；C&W 与 CBRE 口径不同（Virginia 11,275 含自建 vs Northern Virginia 4,497 仅托管）；未覆盖的市场（中国二线、非洲大部、拉美其他）没有分摊值。
+
+## Data Center Map 导出表（美国，2026-12-09）
+- 来源：用户提供的 datacentermap.com 设施导出表 `data_centers_full.csv` 两份（亚特兰大 30 行；美国 5,003 行，其中 56 行为 "Unmapped" 汇总行），按 dc_id 去重后 4,949 栋。只有约 330 行带详情（状态、运营商、MW、白空间等），其余只有名称、地址、坐标、类型（Colocation/Hyperscaler/Enterprise/Neocloud）和一句话简介。
+- **条款**：datacentermap.com 禁止抓取和再分发。用户 2026-12-09 决定并入并自担风险。原始文件只放在 `raw/datacentermap_upload_2026-12-09/`（项目共享文件夹与 E 盘），**不进公开仓库**（.gitignore）。
+- 转换：`python -I scripts/dcm_upload_convert.py raw/datacentermap_upload_2026-12-09 <导出表...>` → `dcm_upload_facilities.csv`。容量优先 cap_mw_builtout（建成满载，未注明是否 IT）> cap_mw_referenced > power_total_mw（总电力）；都没有时从简介抽 “36MW” 一类数字，口径记为“多为园区合计或规划容量”（归入“规划容量”，置信度低，市场分摊不算已知值）。有子楼的园区汇总行（296）跳过。
+- 合并：build.py 8f-2 步（8g 地理编码之后、8b 去重之前）。规则（用户：特别近的视为主表的分拆；主表信息较全就以主表为准；分拆能让数据更有效就按分拆）：
+  1. 同一设施（<100 m，或门牌+街道相同，或名称相似且 <500 m）→ 只补主表空字段；
+  2. 分拆楼（<300 m，或 <1 km 且名称相似/名称含主表运营商）→ 并入主表那条；例外按分拆单独成行：两边运营商都已知且不同；或这栋自带 MW 而主表那条已从同园区另一栋 DCM 楼拿到 MW（主表自身已有 MW 时不分拆）；
+  3. 其余新增。主表坐标为城市中心点/近似/未知精度时换成 DCM 楼坐标（建筑级）。OpenGridWorks Megaprojects 无名点补上名称。
+  单栋分拆行在 dedup_note 写明“DCM 导出：…”；随后 8b 去重仍会把同楼记录按既有规则合并。
+- 步骤统计：并入主表 4,180（同一设施 3,664、分拆楼 516），新增 473（附近 1 km 无主表记录 256、自带 MW 分拆 90、运营商不同 65、附近有记录但不像同园区 62），粗坐标替换 725，补 MW 375（其中文本抽取 302），补状态 157、补类型 492。
+- 结果（全表）：23,231 → 23,340 条（去重又多合并约 360 条同楼记录）；美国 8,344 → 8,453。美国建筑级坐标 2,835 → 3,870，粗坐标 3,624 → 2,817；美国有来源 MW 2,006 → 2,255。全球来源容量值 15.7% → 16.7%，含估算与市场分摊 55.6% → 56.3%；Atlanta 加入“已知值 ≥ 市场总量”名单。企业依赖覆盖基本不变（导出表只有网络/云数量，没有租户名称）。
+- 下游已全部重跑：building_footprints（重取轮廓）、capacity_estimate、market_capacity、service_relations、sector_allocation、coverage、grid_links、make_review_data（待审对 4,972）。
