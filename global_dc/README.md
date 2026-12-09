@@ -217,6 +217,32 @@ AI 园区匹配：同国家内按门牌号、邮编、城市、园区名关键�
 - **OpenGridWorks**（`raw/opengridworks_2026-12-09/`，用户持书面许可）：`build.py` 8h 步（在 DCWMap 之前，让 IT 负载 MW 优先）。ORNAQ 欧洲数据中心补 IT/总电力 MW（`capacity_type` 注明口径）、PUE、设施/白空间面积、用地、状态、类型；Epoch AI 园区补当前/规划 IT MW、状态，类型标为 AI 相关；Megaprojects 只有坐标，名称记为 “Datacenter Megaproject (OpenGridWorks)”。重新导出可用 `scripts/ogw_export_snippet.js`（在浏览器控制台运行）。
 - 用户给的 Book1.xlsx 是国家级汇总（无设施级数据），未并入；评估见 `source_scan_2026-12-09/`。
 
+## 依赖证据分层与补全（两层方案，2026-12-09）
+
+逐个设施查清租户不现实（大多数合同不公开），所以分两层：重点企业尽量“实测”落到设施，其余按国家×行业做统计分配。`dc_dependency.csv` 新增 `evidence_layer` 列：
+
+| evidence_layer | 含义 | 关系类型 |
+| --- | --- | --- |
+| 实测 | 设施级直接观测、官方清单或公开披露 | network_presence(_dcwmap)、cloud_onramp_*、cdn_node_dcwmap、tenant、operator、owner、ai_campus_*、disclosed_tenant |
+| 半实测 | 测得服务器所在城市（RIPE IPmap），再推断到该网络在同城（≤50 km）的设施 | hosting_customer_located |
+| 推算 | 只知道托管商/云区域/城市或只有文字提及，具体楼按规则平分 | cloud/hosting/cdn/saas_customer、cloud_customer_subdomain、hosting_customer_subdomain、located_city_candidate、cloud/colo_customer_disclosed |
+
+### 第一层：重点企业（`scripts/layer1_measured.py`，由 service_relations.py 的 D7–D9 调用）
+- 重点企业 = Wikidata 企业中关键行业（金融 K、电力燃气 D、供水 E、运输 H、电信 J61、卫生 Q、公共管理 O、教育 P、采矿 B05_06、炼油 C19、制药 C21）全部 + 其他上市公司，共 15,727 个域名（`raw/service_2026-12-09/key_domains.csv`）。
+- 原始数据由 `scripts/fetch_layer1_layer2.py` 在用户电脑下载（云端和设备 VM 都连不上这些站点）：
+  - D7 子域名 DNS：关键行业查 16 个标签（api/app/online/login/secure/my/portal/mobile/m/pay/payments/ebanking/netbanking/ib/auth/services），上市公司查 7 个；先探测通配符。6,621 个域名有子域名解析。
+  - RIPE IPmap（基于 RIPE Atlas 探针时延、众包和反向 DNS 的基础设施 IP 定位）：9,121 个非 CDN 公网 IP，仅 1,043 个得到城市级位置（11%），其中多数只靠反向 DNS 命名；有时延/众包依据且候选楼 ≤3 栋时置信度“中”，否则“低”。没有自己发起 Atlas traceroute（需要账号和积分）。
+  - D8 SEC EDGAR 全文检索：2025-12 至 2026-12 的 10-K 中提到 AWS/Azure/Google Cloud/OCI/Equinix/Digital Realty/CyrusOne 等的申报公司。剔除 IT/电信公司本身和商业抵押贷款证券化信托（数据中心是贷款抵押物，不是用户）。“提及”可能是使用、合作或竞争，置信度一律“低”。云厂商→该厂商在美设施平分；托管商→该运营商在公司总部所在州的设施平分。
+  - D9 公开披露（`raw/disclosures_2026-12-09/public_disclosures.csv`，人工核对）：11 家交易所的撮合引擎/核心机房（德交所 Equinix FR2、Euronext Aruba IT3、纳斯达克 Equinix NY11、CME CyrusOne Aurora、Cboe Equinix NY5、NYSE Mahwah、ICE Basildon、LSEG Docklands、HKEX 将军澳、ASX ALC、CSE Equinix TR2），每条带原文和出处。可按同格式继续追加银行、支付、政府云合同。
+- 结果（主表 23,231 设施）：有企业依赖的设施 27.8% → 30.2%（新增覆盖 553 个），含非电信/IT 企业的设施 13.6% → 16.2%；新边涉及关键行业企业 893 家。半实测边只有 364 条（73 个设施），说明公开测量能精确到楼的很少，其余仍是推算。
+
+### 第二层：国家×行业统计分配（`scripts/sector_allocation.py`，输出 `output/service/sector_allocation/`）
+- 份额 = 就业人数（ILOSTAT EMP_TEMP_SEX_ECO_NB_A，ISIC 门类，最近年份）× 企业购买云服务比例（OECD ICT Access and Usage by Businesses 指标 G3_B，≥10 人企业，37 国含欧盟各国；欧盟数据即 Eurostat 企业 ICT 调查），按国家归一化。未调查的国家/门类依次用：本国全行业值×OECD 行业倍数 → 本国全行业 → OECD 汇总，`country_sector_weights.csv` 逐格注明。
+- 有第一层非电信/IT 企业的设施做融合：α = min(0.5, n/(n+20))，n 为非电信/IT 企业数。
+- 设施容量（`facility_capacity_est.csv`）：主表 MW → 主表 `it_capacity_est_mw`（若有）→ 建筑面积×同类型中位功率密度（普通 1.42、云 3.35、AI 6.15 kW/m²）→ 同类型按面积估算值的中位数；只分配运营中/状态未知的设施（21,111 个）。总量约 229 GW，混有总电力和规划口径，偏大，只宜看相对份额。
+- 局限：就业权重会高估农业等劳动密集行业（如印度、中国）；做投入产出分析时建议把就业换成 ICIO 的分国家分行业产出或增加值（脚本里替换 E 即可）。家庭和政府的直接使用（消费互联网）没有单列。
+- 全部标为“推算”，不是实际合同。
+
 ## 电网关联：推定接入变电站与共用变电站/线路的设施群（2026-12-09）`output/grid/`
 
 > **这是空间推断，不是电网公司公布的真实供电关系。** 全球没有公开的“哪个数据中心由哪个变电站供电”的数据，这里用 OSM 电力要素的位置、电压、名称做推断，并逐条标出依据、距离和置信度。用于断电情景和替代能力分析时，应把“高”当作较可靠的假设，“中/低”只作敏感性分析。

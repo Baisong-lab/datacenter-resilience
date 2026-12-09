@@ -8,7 +8,7 @@
 23148,8,Verizon Managed Router Service,,Global,1152,"Verizon Communications, Inc.",,,PDBORG:1152,J61,0
 7843,9,Charter Communications (7843),Cable/DSL/ISP,North America,1971,"Charter Communications, Inc.",,,PDBORG:1971,J61,14
 1299,10,Arelion (Twelve99),NSP,Global,28858,Arelion,,,PDBORG:28858,J61,249
-7132,12,AT&T US - AS7132,Cable/DSL/ISP,Global,912,AT&T US,,,PDBORG:912,H53,0
+7132,12,AT&T US - AS7132,Cable/DSL/ISP,Global,912,AT&T US,,,PDBORG:912,J61,0
 2828,13,XO Communications,NSP,North America,1152,"Verizon Communications, Inc.",,,PDBORG:1152,J61,0
 3257,14,GTT Communications (AS3257),NSP,Global,8897,"GTT Communications, Inc.",US,,PDBORG:8897,J61,242
 2818,17,BBC,Content,Global,50,BBC,,,PDBORG:50,J58T60,4
@@ -217,7 +217,7 @@
 4565,516,GTT Communications (AS4565),NSP,North America,8897,"GTT Communications, Inc.",US,,PDBORG:8897,J61,0
 286,521,GTT Communications (AS286),NSP,Global,414,GTT (former KPN International / KPN Eurorings),,,PDBORG:414,J61,0
 19151,522,365 Data Centers (BroadbandONE),NSP,Global,9314,365 Data Centers,US,,PDBORG:9314,H52,35
-558,525,VEGANEXT,NSP,,41759,NV Next LLC,,,PDBORG:41759,C13T15,0
+558,525,VEGANEXT,NSP,,41759,NV Next LLC,,,PDBORG:41759,G,0
 7332,529,LightBound,Cable/DSL/ISP,North America,799,LightBound,US,,PDBORG:799,J61,3
 5462,530,Telewest Broadband,Cable/DSL/ISP,Europe,719,Telewest Broadband,,,PDBORG:719,J61,2
 30092,531,Assertive Networks,NSP,North America,722,Assertive Networks,,,PDBORG:722,J61,0
@@ -282,11 +282,11 @@
 2852,660,CESNET,Educational/Research,Europe,892,CESNET,CZ,,PDBORG:892,P,0
 11666,663,Nexicom Inc.,NSP,Regional,898,Nexicom Inc.,CA,,PDBORG:898,J61,4
 8844,665,CI-Net Limited,Cable/DSL/ISP,Europe,899,CI-Net Limited,,,PDBORG:899,J61,0
-2686,670,AT&T EMEA,NSP,Europe,33822,AT&T Corp.,US,,PDBORG:33822,H53,0
-2687,671,AT&T AP,NSP,Asia Pacific,33822,AT&T Corp.,US,,PDBORG:33822,H53,0
-2685,672,AT&T Canada,NSP,Regional,33822,AT&T Corp.,US,,PDBORG:33822,H53,3
-2688,673,AT&T LA,,Regional,33822,AT&T Corp.,US,,PDBORG:33822,H53,0
-7018,674,AT&T US - 7018,NSP,North America,912,AT&T US,,,PDBORG:912,H53,0
+2686,670,AT&T EMEA,NSP,Europe,33822,AT&T Corp.,US,,PDBORG:33822,J61,0
+2687,671,AT&T AP,NSP,Asia Pacific,33822,AT&T Corp.,US,,PDBORG:33822,J61,0
+2685,672,AT&T Canada,NSP,Regional,33822,AT&T Corp.,US,,PDBORG:33822,J61,3
+2688,673,AT&T LA,,Regional,33822,AT&T Corp.,US,,PDBORG:33822,J61,0
+7018,674,AT&T US - 7018,NSP,North America,912,AT&T US,,,PDBORG:912,J61,0
 15915,676,Ibercom,Cable/DSL/ISP,Europe,914,Ibercom,,,PDBORG:914,J61,3
 29636,680,Catalyst2 Services Ltd,Content,Europe,917,Catalyst2 Services Ltd,,,PDBORG:917,J62_63,3
 8758,681,iWay AG,Cable/DSL/ISP,Europe,919,iWay AG,CH,,PDBORG:919,J61,5
@@ -3421,7 +3421,7 @@
 63922,7606,Vertiro,NSP,Australia,10434,Vertiro Pty. Ltd.,,,PDBORG:10434,J61,0
 2907,7609,National Institute of Informatics,Educational/Research,Asia Pacific,10435,National Institute of Informatics,,,PDBORG:10435,P,0
 14627,7613,Vitalwerks Inc ( NO-IP ),Cable/DSL/ISP,Global,10436,Vitalwerks Inc ( NO-IP ),,,PDBORG:10436,J61,0
-63086,7614,Uber Technologies Inc.,Enterprise,Global,10448,Uber Technologies Inc.,US,,PDBORG:10448,J62_63,8
+63086,7614,Uber Technologies Inc.,Enterprise,Global,10448,Uber Technologies Inc.,US,,PDBORG:10448,R,8
 37276,7615,VOConnect,Cable/DSL/ISP,Africa,10483,VOConnect,ZA,,PDBORG:10483,J61,2
 393626,7616,Sherwood Broadband,Cable/DSL/ISP,Regional,10437,Sherwood Broadband,US,,PDBORG:10437,J61,3
 28548,7617,izzi telecom (AS28548),Cable/DSL/ISP,North America,10438,izzi telecom,MX,,PDBORG:10438,J61,2
@@ -3486,7 +3486,7 @@
 63028,7764,NWAX Route Servers,Route Server,Regional,352,"Northwest Access Exchange, Inc.",,,PDBORG:352,J61,0
 12220,7767,i-Evolve Technology Services,Enterprise,North America,10682,I-Evolve Technology Services,US,,PDBORG:10682,,2
 3669,7769,Orange Uganda Ltd,Cable/DSL/ISP,Africa,10700,Orange Uganda Ltd,,,PDBORG:10700,J61,0
-302,7770,Baylor College of Medicine CHAT,Educational/Research,Regional,10701,Baylor College of Medicine CHAT,,,PDBORG:10701,P,2
+302,7770,Baylor College of Medicine CHAT,Educational/Research,Regional,10701,Baylor College of Medicine CHAT,,,PDBORG:10701,Q,2
 44981,7771,Oosha Ltd,NSP,Europe,10922,Oosha Ltd,,,PDBORG:10922,J61,4
 196670,7772,ADP (Automatic Data Processing),Enterprise,Europe,10684,ADP (Automatic Data Processing),,,PDBORG:10684,J62_63,0
 28124,7774,Ufinet Brasil S.A.,Cable/DSL/ISP,South America,10689,Ufinet Brasil SA,BR,,PDBORG:10689,J61,17
@@ -6512,7 +6512,7 @@
 264568,13130,C&A NET TELECOM,Cable/DSL/ISP,Regional,16693,C&A NET TELECOM,BR,,PDBORG:16693,J61,0
 262811,13131,Mendex Networks,Cable/DSL/ISP,Regional,16694,Mendex Networks,BR,,PDBORG:16694,J61,0
 45544,13133,SUPERDATA,,Asia Pacific,16696,SUPERDATA,,,PDBORG:16696,,0
-201026,13134,Zalando,Enterprise,Europe,16697,Zalando SE,DE,,PDBORG:16697,C13T15,0
+201026,13134,Zalando,Enterprise,Europe,16697,Zalando SE,DE,,PDBORG:16697,G,0
 12722,13135,RECONN,Content,Europe,16698,"RECONN. Operator Svyazi, LLC",,,PDBORG:16698,J62_63,0
 6922,13138,Texas Department of Information Resources,Educational/Research,North America,16701,UT System - Office of Telecommunication Services,US,,PDBORG:16701,P,2
 262691,13139,CONECTA LTDA.,Cable/DSL/ISP,Regional,16702,CONECTA LTDA.,,,PDBORG:16702,J61,0
@@ -6827,8 +6827,8 @@
 59890,13592,Kabel-TV Lampert,Cable/DSL/ISP,Regional,17132,Kabel-TV Lampert GmbH & Co KG,AT,,PDBORG:17132,J61,2
 265308,13594,IDEAL LINS SERVICOS E COMERCIO,Cable/DSL/ISP,South America,17134,IDEAL LINS SERVICOS E COMERCIO LTDA - ME,BR,,PDBORG:17134,J61,0
 196749,13598,BBANDA,Cable/DSL/ISP,Regional,17138,BBANDA S.R.L.,IT,,PDBORG:17138,J61,2
-200608,13600,MIXP.me Route Servers,Route Server,,17140,University of Montenegro,ME,,PDBORG:17140,R,0
-40981,13601,University of Montenegro me.mren,Educational/Research,Not Disclosed,17140,University of Montenegro,ME,,PDBORG:17140,R,0
+200608,13600,MIXP.me Route Servers,Route Server,,17140,University of Montenegro,ME,,PDBORG:17140,P,0
+40981,13601,University of Montenegro me.mren,Educational/Research,Not Disclosed,17140,University of Montenegro,ME,,PDBORG:17140,P,0
 207044,13602,Enet Telecommunications Networks Limited,Cable/DSL/ISP,Europe,17141,Enet Telecommunications Networks Limited,IE,,PDBORG:17141,J61,4
 200970,13603,Riepert Informationstechnologie GmbH,Cable/DSL/ISP,Regional,17142,Riepert Informationstechnologie GmbH,AT,,PDBORG:17142,J61,2
 202096,13604,Musee des Confluences,Enterprise,Europe,17143,Musee des Confluences,FR,,PDBORG:17143,,0
@@ -7724,7 +7724,7 @@
 50873,14889,David Doepelheuer,Content,Europe,18206,David Doepelheuer,,,PDBORG:18206,J62_63,1
 19242,14891,STRATA8,,Not Disclosed,18208,"Strata8 Networks, Inc.",,,PDBORG:18208,J61,0
 132449,14892,Wireless Nation,Cable/DSL/ISP,Asia Pacific,18209,Wireless Nation,NZ,,PDBORG:18209,J61,1
-3308,14894,Norlys,NSP,Regional,34593,Norlys Digital,DK,,PDBORG:34593,J61,6
+3308,14894,Norlys,NSP,Regional,34593,Norlys Digital,DK,,PDBORG:34593,D,6
 267582,14895,Simple Services Tecnologia Ltda - ME,Cable/DSL/ISP,Regional,18212,Simple Services Tecnologia Ltda - ME,,,PDBORG:18212,J61,1
 263998,14896,SIM FIBRA,Cable/DSL/ISP,Not Disclosed,23403,SIM FIBRA,BR,,PDBORG:23403,J61,6
 56172,14897,Agora Communications,Cable/DSL/ISP,Asia Pacific,18213,Agora Communications Pte Ltd,SG,,PDBORG:18213,J61,2
@@ -10168,7 +10168,7 @@
 44567,18891,Technology Transfer Intercontinental,Enterprise,Europe,21982,Technology Transfer Intercontinental S.R.L.,IT,,PDBORG:21982,,1
 265465,18893,JJVA Provedor de Internet,Cable/DSL/ISP,South America,21984,JJVA Provedor de Internet ME LTDA,,,PDBORG:21984,J61,0
 263375,18895,INFO CENTER INFORMÁTICA,,Not Disclosed,21986,INFO CENTER INFORMÁTICA LTDA,,,PDBORG:21986,,0
-18561,18896,EPAM Systems,,Not Disclosed,21987,"EPAM Systems, Inc",,,PDBORG:21987,M,0
+18561,18896,EPAM Systems,,Not Disclosed,21987,"EPAM Systems, Inc",,,PDBORG:21987,N,0
 267383,18897,DMF - SOLUCOES EM INFORMATICA E INTERNET,,Not Disclosed,21988,DMF - SOLUCOES EM INFORMATICA E INTERNET LTDA ME -,,,PDBORG:21988,J62_63,0
 30286,18899,ThreatMetrix,Enterprise,Global,21990,LexisNexisRisk / ThreatMetrix,US,,PDBORG:21990,J58T60,6
 54485,18900,Philadelphia College of Osteopathic Medicine,,Not Disclosed,21991,Philadelphia College of Osteopathic Medicine,,,PDBORG:21991,P,0
@@ -10850,7 +10850,7 @@
 209475,19992,Savoye,Enterprise,Not Disclosed,23032,Savoye SASU,FR,,PDBORG:23032,,2
 16223,19994,Columbus AS16223,Cable/DSL/ISP,Not Disclosed,8470,Lanet Network Ltd,UA,,PDBORG:8470,J61,1
 263506,19995,Gb Online Telecomunicações ltda.,Cable/DSL/ISP,South America,23035,Gb Online Telecomunicações Ltda.,,,PDBORG:23035,J61,0
-133142,19996,trivago HK,Enterprise,Asia Pacific,14458,trivago N.V.,DE,,PDBORG:14458,G,0
+133142,19996,trivago HK,Enterprise,Asia Pacific,14458,trivago N.V.,DE,,PDBORG:14458,I,0
 33680,19998,TELEPERFORMANCE-USA,,Not Disclosed,23037,TELEPERFORMANCE USA,,,PDBORG:23037,J61,0
 30470,19999,TELEPERFORMANCE-TX,,Not Disclosed,23037,TELEPERFORMANCE USA,,,PDBORG:23037,J61,0
 30480,20001,Internet Exchange Oklahoma City - MLPE,Route Server,Not Disclosed,8530,Oklahoma State Regents for Higher Education,US,,PDBORG:8530,P,1
@@ -13616,7 +13616,7 @@
 3801,24398,Mikrotec Internet Services,NSP,Regional,27133,Gearheart Communications Company,US,,PDBORG:27133,J61,2
 271068,24399,Rede Free - Internet Wi-fi,,Regional,27134,Rede Free - Internet Wi-fi,BR,,PDBORG:27134,J62_63,0
 25608,24400,Aaron's Net,Enterprise,Regional,27135,Aaron's Net,US,,PDBORG:27135,J61,2
-31913,24401,Chevron Phillips Chemical Company,,Not Disclosed,27136,Chevron Phillips Chemical Company LP,,,PDBORG:27136,C19,0
+31913,24401,Chevron Phillips Chemical Company,,Not Disclosed,27136,Chevron Phillips Chemical Company LP,,,PDBORG:27136,B05_06,0
 140051,24403,Gippsland Wifi,Cable/DSL/ISP,Australia,27138,Gippsland Wifi Pty Ltd,AU,,PDBORG:27138,J61,1
 269421,24404,BRASILVOX TELECOMUNICACOES,,Not Disclosed,27139,BRASILVOX TELECOMUNICACOES LTDA,,,PDBORG:27139,J61,0
 11605,24406,Fluidsoft,Content,Not Disclosed,27141,Fluidsoft Incorporated,,,PDBORG:27141,J62_63,1
@@ -14320,7 +14320,7 @@
 141593,25586,Herza Intermedia Nusantara,,Not Disclosed,28255,PT Herza Intermedia Nusantara,,,PDBORG:28255,,0
 135804,25589,Johnson Telemarketers,,Not Disclosed,28258,Johnson Telemarketers (P) LTD,IN,,PDBORG:28258,J61,0
 267790,25590,NET ISP,Network Services,Regional,28259,NET ISP S.A.S,CO,,PDBORG:28259,J61,0
-213320,25592,Norlys Digital,Cable/DSL/ISP,Regional,34593,Norlys Digital,DK,,PDBORG:34593,J61,4
+213320,25592,Norlys Digital,Cable/DSL/ISP,Regional,34593,Norlys Digital,DK,,PDBORG:34593,D,4
 42066,25599,"PE ""NIKA KTB""",Content,Regional,28268,"PE ""NIKA KTB""",UA,,PDBORG:28268,J61,0
 57049,25600,Kvant-II,Cable/DSL/ISP,Not Disclosed,28269,Small Private Enterprise Kvant-II,UA,,PDBORG:28269,J61,4
 7885,25601,Yukon University,,Regional,28270,Yukon University,CA,,PDBORG:28270,P,0
@@ -14537,10 +14537,10 @@
 140900,25952,Getlinks,Cable/DSL/ISP,Asia Pacific,28593,Getlinks (SMC-Private) Limited,,,PDBORG:28593,J61,0
 134676,25953,Xenial Broadband,Cable/DSL/ISP,Not Disclosed,28594,Santonu Talukder t/a Xenial Broadband,BD,,PDBORG:28594,J61,0
 208578,25954,Macrotel Italia,,Not Disclosed,28595,Macrotel Italia Srl,IT,,PDBORG:28595,,0
-48702,25957,ENGIE,Enterprise,Europe,19759,Groupe ENGIE SA,,,PDBORG:19759,N,0
+48702,25957,ENGIE,Enterprise,Europe,19759,Groupe ENGIE SA,,,PDBORG:19759,D,0
 196741,25959,IT HOME,Content,Not Disclosed,28603,"LLC ""IT HOME""",,,PDBORG:28603,J62_63,0
 207896,25960,Tourist Club,Content,Not Disclosed,28604,Tourist Club Ltd.,,,PDBORG:28604,J62_63,0
-201205,25961,Fluvius System,Cable/DSL/ISP,Regional,28598,Fluvius System Operator CVBA,BE,,PDBORG:28598,B05_06,2
+201205,25961,Fluvius System,Cable/DSL/ISP,Regional,28598,Fluvius System Operator CVBA,BE,,PDBORG:28598,D,2
 56639,25962,Saranchuk Mykola Mykolayovych,,Not Disclosed,28599,Private Entrepreneur Saranchuk Mykola Mykolayovych,,,PDBORG:28599,,0
 263786,25963,Coopenet Chacabuco,Cable/DSL/ISP,Not Disclosed,28600,COOP. ELECTRICA DE CHACABUCO LTDA.,AR,,PDBORG:28600,J61,0
 141598,25964,Mitra Catv Trijaya Multimedia,Content,Not Disclosed,28601,PT Mitra Catv Trijaya Multimedia,,,PDBORG:28601,J62_63,0
@@ -14652,7 +14652,7 @@
 207781,26144,Marcel Menzel,Non-Profit,Europe,28768,Marcel Menzel,DE,,PDBORG:28768,S,4
 137087,26145,Sb Networks,,Not Disclosed,28769,Sb Networks,,,PDBORG:28769,J61,0
 205930,26146,Virtuaal.com,,Not Disclosed,28771,Virtuaal.com OU,EE,,PDBORG:28771,,0
-15681,26147,ENGIE Belgium,Enterprise,Europe,19759,Groupe ENGIE SA,,,PDBORG:19759,N,0
+15681,26147,ENGIE Belgium,Enterprise,Europe,19759,Groupe ENGIE SA,,,PDBORG:19759,D,0
 56767,26149,Zirdai,Cable/DSL/ISP,Regional,28773,Zirdai Limited,IE,,PDBORG:28773,J61,3
 53274,26150,Skyrunner,,Regional,28774,Skyrunner,US,,PDBORG:28774,,2
 50627,26151,Frosinone Wireless,,Not Disclosed,28775,Frosinone Wireless srl,IT,,PDBORG:28775,J61,1
@@ -18029,7 +18029,7 @@
 146963,31496,STRIKE SYSTEMS,,Not Disclosed,33784,STRIKE SYSTEMS PTY LIMITED,AU,,PDBORG:33784,J62_63,0
 270830,31498,Zion Internet,,Not Disclosed,33787,F. R. DE MORAIS SILVA,BR,,PDBORG:33787,J62_63,0
 150419,31502,SubCo,,Not Disclosed,33788,SubCo Pty Ltd,AU,,PDBORG:33788,,1
-209915,31503,trivago HQ,Enterprise,Europe,14458,trivago N.V.,DE,,PDBORG:14458,G,1
+209915,31503,trivago HQ,Enterprise,Europe,14458,trivago N.V.,DE,,PDBORG:14458,I,1
 271785,31504,TELECOMUNICACIONES NETHOME,Network Services,Regional,33789,TELECOMUNICACIONES NETHOME CIA.LTDA.,EC,,PDBORG:33789,J61,0
 37480,31505,Cobranet Limited,Cable/DSL/ISP,Africa,11316,Cobranet Ltd,NG,,PDBORG:11316,J61,6
 327765,31507,Swazi MTN,,Not Disclosed,33791,Swazi MTN Ltd,,,PDBORG:33791,,0
@@ -19316,7 +19316,7 @@
 21405,33484,T-Systems Schweiz AG,,Not Disclosed,35674,T-Systems Schweiz AG,,,PDBORG:35674,J62_63,0
 273758,33485,PROCURADORIA GERAL DE JUSTIÇA,Government,South America,35675,PROCURADORIA GERAL DE JUSTIÇA,BR,,PDBORG:35675,O,0
 398764,33487,Athena Cloud,Enterprise,North America,35677,Athena Cloud,,,PDBORG:35677,J62_63,0
-46630,33488,Canadian Pacific Railway,,Not Disclosed,35678,Canadian Pacific Railway Company,,,PDBORG:35678,H52,0
+46630,33488,Canadian Pacific Railway,,Not Disclosed,35678,Canadian Pacific Railway Company,,,PDBORG:35678,H49,0
 2540,33489,Ingres Information Services,,Not Disclosed,35679,Ingres Information Services,,,PDBORG:35679,,0
 202341,33492,MyCloud Unipessoal,,Not Disclosed,35681,MyCloud Unipessoal Lda,,,PDBORG:35681,,0
 272939,33493,TELECOMNET,Cable/DSL/ISP,Regional,35684,TELECOMNET S.A.,,,PDBORG:35684,J61,0
@@ -20106,7 +20106,7 @@
 39199,34742,RadioNet (AS39199),Cable/DSL/ISP,Regional,36863,Private Enterprise RadioNet,UA,,PDBORG:36863,J61,2
 133217,34744,AFOYI,,Not Disclosed,36865,AFOYI,,,PDBORG:36865,,0
 395388,34745,t4t.net,Educational/Research,North America,36866,t4t.net,US,,PDBORG:36866,P,0
-2386,34747,AT&T Data Communications Services,,Not Disclosed,36869,AT&T Data Communications Services,,,PDBORG:36869,H53,0
+2386,34747,AT&T Data Communications Services,,Not Disclosed,36869,AT&T Data Communications Services,,,PDBORG:36869,J61,0
 57399,34748,PathConnect Routing Labs,Network Services,Not Disclosed,31822,PathConnect GmbH,DE,,PDBORG:31822,J62_63,2
 152117,34749,Edgevana,Enterprise,Global,36870,Edgevana,US,,PDBORG:36870,,0
 54043,34751,GOZFLY LLC,Enterprise,North America,36872,GOZFLY LLC,US,,PDBORG:36872,,0
@@ -22342,7 +22342,7 @@
 4816,38033,China Telecom (Group),,Not Disclosed,39905,China Telecom (Group),,,PDBORG:39905,J61,0
 60949,38034,4x Solutions UK,,Not Disclosed,39906,4x Solutions UK LTD,,,PDBORG:39906,,0
 273697,38035,TO HOST DATACENTERS LTDA,,Not Disclosed,39907,TO HOST DATACENTERS LTDA,,,PDBORG:39907,J62_63,0
-38943,38036,Knorr-Bremse AG,Enterprise,Global,39908,Knorr-Bremse AG,,,PDBORG:39908,H49,0
+38943,38036,Knorr-Bremse AG,Enterprise,Global,39908,Knorr-Bremse AG,,,PDBORG:39908,C28,0
 394334,38038,NETLINKVOICE-JAN1,,Not Disclosed,39910,Netlink Voice,US,,PDBORG:39910,,0
 393582,38039,VIDEO DIRECT SATELLITE & ENTERTAINMENT,,Not Disclosed,39911,VIDEO DIRECT SATELLITE & ENTERTAINMENT,,,PDBORG:39911,J58T60,0
 53182,38041,lazernet.com.br ltda me,Cable/DSL/ISP,Regional,39913,lazernet.com.br ltda me,,,PDBORG:39913,J61,1
@@ -25735,7 +25735,7 @@
 207709,42391,HIZHOSTING,,Not Disclosed,44162,"CNC BILISIM HIZMETLERI INSAAT SANAYI VE TICARET LIMITED SIRKETI, ----------------------------------------------------------------",,,PDBORG:44162,,0
 22526,42392,ITC Holdings,Educational/Research,Not Disclosed,44163,ITC Holdings Corp,US,,PDBORG:44163,D,1
 142200,42393,NETNOVA (AS142200),,Not Disclosed,44164,NETNOVA,,,PDBORG:44164,,0
-202189,42394,NS Groep N.V.,,Not Disclosed,44165,NS Groep N.V.,,,PDBORG:44165,H49,0
+202189,42394,NS Groep N.V.,,Not Disclosed,44165,NS Groep N.V.,,,PDBORG:44165,R,0
 131145,42395,e-MAX NETWORK CORP.,,Not Disclosed,44166,e-MAX NETWORK CORP.,,,PDBORG:44166,J61,0
 18414,42397,FOX L3 Service,Network Services,Asia Pacific,32614,National Center for High-performance Computing,TW,,PDBORG:32614,J61,4
 203648,42401,TERANET,Cable/DSL/ISP,Not Disclosed,44171,"TOV ""TERA NET"", UA",UA,,PDBORG:44171,J61,0
@@ -28066,7 +28066,7 @@ Abuse-mailbox validation failed. Please refer to ORG-IG165-RIPE for further info
 28589,5909,Convex Internet Solutions,NSP,South America,8241,Convex Internet Solutions,BR,,PDBORG:8241,J61,0
 30870,5913,Trans-IX,NSP,Europe,12761,Trans-IX,NL,,PDBORG:12761,J61,6
 262952,5916,AiRLiFE COMUNICACAO VIRTUAL,Cable/DSL/ISP,South America,8244,AiRLiFE COMUNICACAO VIRTUAL LTDA,BR,,PDBORG:8244,J61,0
-6507,5918,Riot Games,Content,Regional,12996,Riot Games,,,PDBORG:12996,J62_63,44
+6507,5918,Riot Games,Content,Regional,12996,Riot Games,,,PDBORG:12996,J58T60,44
 59318,5919,SINET CAMBODIA,NSP,Asia Pacific,11934,SINET CAMBODIA,,,PDBORG:11934,J61,4
 8968,5926,BT Italia,NSP,Europe,8282,BT Italia S.p.A.,IT,,PDBORG:8282,J61,1
 28634,5928,Life Tecnologia,Cable/DSL/ISP,South America,8258,Life Tecnologia,BR,,PDBORG:8258,J61,2
@@ -28436,7 +28436,7 @@ Abuse-mailbox validation failed. Please refer to ORG-IG165-RIPE for further info
 43709,9538,SilesNet,Cable/DSL/ISP,Regional,13465,SilesNet,CZ,,PDBORG:13465,J61,0
 327901,9550,Level-7 Internet,Cable/DSL/ISP,Regional,13475,Level-7 Internet (Pty) Ltd,ZA,,PDBORG:13475,J61,3
 43391,9551,Netdirekt A.S.,Content,Global,13476,Netdirekt A.S.,,,PDBORG:13476,J62_63,1
-201722,9558,NEXT SRL,Cable/DSL/ISP,Regional,13497,NEXT SRL,IT,,PDBORG:13497,C13T15,1
+201722,9558,NEXT SRL,Cable/DSL/ISP,Regional,13497,NEXT SRL,IT,,PDBORG:13497,G,1
 41722,9588,Miran,Cable/DSL/ISP,Europe,12909,Miran Ltd,RU,,PDBORG:12909,J61,7
 200612,9590,Gulf Bridge International,NSP,Global,13723,Gulf Bridge International,QA,,PDBORG:13723,J61,4
 196810,9602,Moresi.com SA,Cable/DSL/ISP,Europe,2591,Moresi.Com SA,CH,,PDBORG:2591,J61,2
@@ -28610,7 +28610,7 @@ Abuse-mailbox validation failed. Please refer to ORG-IG165-RIPE for further info
 202087,10590,A J SHERIFF ELECTRICAL,Cable/DSL/ISP,Europe,14449,GIBFIBRE LTD,GI,,PDBORG:14449,J61,1
 263990,10595,FASTNET COMUNICACAO,Cable/DSL/ISP,Regional,14454,FASTNET COMUNICACAO EIRELI - ME,BR,,PDBORG:14454,J61,0
 133934,10596,AUS IT SERVICES,NSP,Australia,14455,AUS IT SERVICES PTY LTD,AU,,PDBORG:14455,J61,7
-198018,10600,trivago,Enterprise,Global,14458,trivago N.V.,DE,,PDBORG:14458,G,2
+198018,10600,trivago,Enterprise,Global,14458,trivago N.V.,DE,,PDBORG:14458,I,2
 52932,10606,Tecnowireless Telecom,Cable/DSL/ISP,Regional,14464,Fibron Telecom Ltda,BR,,PDBORG:14464,J61,0
 263855,10607,MZLNet,Cable/DSL/ISP,Regional,14465,MZLNET,BR,,PDBORG:14465,J61,1
 395033,10608,fiberdrop,,Not Disclosed,14466,"fiberdrop, LLC",US,,PDBORG:14466,,1
