@@ -1,0 +1,12 @@
+{
+ "source": "OpenStreetMap via Overture Maps base/infrastructure",
+ "release": "2026-11-18.0",
+ "license": "ODbL 1.0, © OpenStreetMap contributors",
+ "classes": {
+  "substation": "substation",
+  "power_line": "line",
+  "cable": "line",
+  "plant": "plant"
+ },
+ "fetched_utc": "2026-12-09T03:49:47Z"
+}

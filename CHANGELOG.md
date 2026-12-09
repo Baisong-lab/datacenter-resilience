@@ -1,6 +1,7 @@
 # 进展记录
 
 ## 2026-12-09（12月9日进度）
+- **电网关联（变电站/输电线）**：从 OSM（经 Overture 官方发布）取全球变电站 88.5 万、输电线 137.6 万段，新增 `scripts/grid_links.py`，给 21,006 个有坐标设施推定接入变电站并分级（高 4,258、中 12,304、低 4,390、无 54），找出共用同一变电站的设施群 3,025 个（覆盖 10,703 设施）。**这是空间推断，不是电网公司公布的供电关系**，依据和距离逐条写在 `output/grid/facility_grid_link.csv`。
 - **评估三个新来源**：OSM 导出压缩包（有用）、Book1.xlsx（只有国家级汇总，不并入）、opengridworks.com（用户已获书面许可）。评估见 `global_dc/source_scan_2026-12-09/`。
 - **OSM 2026-09 导出**：925 个新 OSM 编号清洗后保留 817（新增脚本 `scripts/osm_extract_clean.py`），`build.py` 2b 步合并；新增楼层、高度、建成日期、OSM 类别、运营商 Wikidata 列。
 - **OpenGridWorks 数据中心图层**：ORNAQ 欧洲数据中心 1,093、Epoch AI 园区 96、Megaprojects 349（`raw/opengridworks_2026-12-09/`），`build.py` 8h 步合并。
