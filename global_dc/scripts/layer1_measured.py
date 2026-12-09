@@ -22,7 +22,8 @@ def _ipmap_point(v):
     city = v.get("cityName") or v.get("city") or ""
     if not city or v.get("type", "city") != "city": return None            # 只用城市级结果
     eng = sorted(k for k, c in (v.get("contributions") or {}).items() if (c or {}).get("score", 0) > 0 and k != "worlds")
-    strong = bool({"latency", "crowdsourced", "ixp", "simple-anycast"} & set(eng))   # 实测时延/人工众包；仅反向 DNS 命名推断较弱
+    strong = bool({"latency", "crowdsourced", "ixp", "simple-anycast"} & set(eng))   # 实测时延/人工众包
+    if not strong: return None   # 只有反向 DNS 命名匹配的结果不用：会把 mobile./eu./central. 这类主机名误认成城市 Mobile、Central 等
     return float(lat), float(lon), city, v.get("countryCodeAlpha2") or v.get("countryCode") or "", "+".join(eng) or "?", strong
 
 # SIC 两位大类 → ISIC Rev.4 代码（粗略，用于 EDGAR 申报公司行业）
@@ -63,7 +64,7 @@ def apply(g):
     hav, norm, find_company, add_company, set_sector = g["hav"], g["norm"], g["find_company"], g["add_company"], g["set_sector"]
     cloud_of, asn_of, asn_net, own_fac, net_fac_by_asn = g["cloud_of"], g["asn_of"], g["asn_net"], g["own_fac"], g["net_fac_by_asn"]
     region_dcs, REG_NODE, CDN_CNAME, org, name_index = g["region_dcs"], g["REG_NODE"], g["CDN_CNAME"], g["org"], g["name_index"]
-    prov_fac = g["prov_fac"]
+    prov_fac = g["prov_fac"]; reg, reg_cloud, reg_country, a3 = g["reg"], g["reg_cloud"], g["reg_country"], g["a3"]
     R2 = os.path.join(ROOT, "raw", "service_2026-12-09")
     stats = {}
 
@@ -112,6 +113,17 @@ def apply(g):
                 labs = ",".join(sorted({i[0] for i in items}))
                 ev0 = f"{labs} 子域名 .{o['domain']} → {items[0][2]}"
                 pts = [i[3] for i in items if i[3]]
+                # 地区粒度：IPmap 城市（半实测）；云区域（IP 段，区域级实测）
+                if pts:
+                    p = pts[0]
+                    near_c = [dc for a, b, dc in fac_xy if abs(a - p[0]) < 0.5 and hav(p[0], p[1], a, b) <= 25]
+                    prov_name = (items[0][4] if kind == "cloud" else (asn_net[key]["name"] if kind == "asn" else f"AS{items[0][4] or '?'}"))
+                    reg(cid, "城市", f"CITY:{p[2]}|{p[3]}", f"{p[2]}（{p[3]}）", a3(p[3]) if p[3] else "", p[0], p[1], prov_name, near_c, "半实测",
+                        ev0 + f"；RIPE IPmap 定位 {p[2]}（依据 {p[4]}）", f"DNS A（{ASOF2}）+ RIPE IPmap", "中")
+                    st["region_city_rows"] += 1
+                if kind == "cloud":
+                    reg_cloud(cid, items[0][4], key.split(":")[-1], ev0, f"DNS A（{ASOF2}）+ {items[0][4]} 官方 IP 段")
+                    st["region_cloud_rows"] += 1
                 if kind == "cloud":
                     pv = items[0][4]; dcs = region_dcs.get(key, [])
                     if pts:
@@ -132,11 +144,14 @@ def apply(g):
                             n = spread(cid, near, "hosting_customer_located", "应用/API 由托管商承载（子域名 + IPmap 城市级定位）", oname,
                                        f"ASN:{key}", "core_service",
                                        ev0 + f"，IP 属于 AS{key} {n_['name']}；RIPE IPmap 定位 {p[2]}（{p[3]}，依据 {p[4]}）；取该 AS 在 50 km 内的设施",
-                                       f"DNS A（{ASOF2}）+ iptoasn + RIPE IPmap + PeeringDB netfac", "中" if p[5] and len(near) <= 3 else "低", "半实测")
+                                       f"DNS A（{ASOF2}）+ iptoasn + RIPE IPmap + PeeringDB netfac", "中" if len(near) <= 3 else "低", "半实测")
                             st["asn_located_strong" if p[5] else "asn_located_rdns"] += 1
                             st["asn_located_groups"] += 1; st["asn_located_edges"] += n; continue
                         st["asn_located_no_fac"] += 1
                     local = [dc for dc in cand if F[dc]["country_iso3"] == home]
+                    if local and not pts:
+                        reg_country(cid, home, oname, local, ev0 + f"，IP 属于 AS{key} {n_['name']}，该网络在 {home} 有设施（城市未测）",
+                                    f"DNS A（{ASOF2}）+ iptoasn + PeeringDB netfac")
                     n = spread(cid, local or cand, "hosting_customer_subdomain", "应用/API 由托管商承载（子域名观测，位置未定）", oname,
                                f"ASN:{key}", "core_service", ev0 + f"，IP 属于 AS{key} {n_['name']}" + ("，限本国" if local else ""),
                                f"DNS A（{ASOF2}）+ iptoasn + PeeringDB netfac", "低", "推算")
@@ -185,12 +200,15 @@ def apply(g):
                 src = f"SEC EDGAR 全文检索 10-K {h.get('adsh','')}（{h.get('file_date','')}）"
                 if kind == "cloud":
                     dcs = [r["dc_id"] for r in prov_fac.get(prov, []) if r["country_iso3"] == "USA"]
+                    reg_country(cid, "USA", prov, dcs, f"{nm} 10-K 正文出现 “{prov} 云”（可能是使用、合作或竞争）；区域未披露，记到美国", src)
                     n = spread(cid, dcs, "cloud_customer_disclosed", f"10-K 提到使用/依赖 {prov} 云（区域未披露）", prov, f"CLOUD:{prov}:USA",
                                "core_service", f"{nm} 2026 年度 10-K 正文出现 “{prov} 云”关键词（可能是使用、合作或竞争关系）；设施=该云厂商在美设施平分",
                                src, "低", "推算", cap=30)
                 else:
                     dcs = op_state.get((norm(prov).split(" ")[0], state), [])
                     if not dcs: st["colo_no_state_fac"] += 1; continue
+                    reg(cid, "州/省", f"STATE:USA:{state}:{prov}", f"{state}（USA）", "USA", None, None, prov, dcs, "推算",
+                        f"{nm} 10-K 正文出现 “{prov}”；记到公司总部所在州 {state} 的该运营商设施", src, "低")
                     n = spread(cid, dcs, "colo_customer_disclosed", f"10-K 提到租用 {prov} 数据中心（具体楼未披露）", prov, f"COLO:{prov}:{state}",
                                "core_it", f"{nm} 2026 年度 10-K 正文出现 “{prov}”；设施=该运营商在公司总部所在州 {state} 的设施平分",
                                src, "低", "推算")

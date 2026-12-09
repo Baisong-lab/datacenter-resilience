@@ -231,10 +231,23 @@ AI 园区匹配：同国家内按门牌号、邮编、城市、园区名关键�
 - 重点企业 = Wikidata 企业中关键行业（金融 K、电力燃气 D、供水 E、运输 H、电信 J61、卫生 Q、公共管理 O、教育 P、采矿 B05_06、炼油 C19、制药 C21）全部 + 其他上市公司，共 15,727 个域名（`raw/service_2026-12-09/key_domains.csv`）。
 - 原始数据由 `scripts/fetch_layer1_layer2.py` 在用户电脑下载（云端和设备 VM 都连不上这些站点）：
   - D7 子域名 DNS：关键行业查 16 个标签（api/app/online/login/secure/my/portal/mobile/m/pay/payments/ebanking/netbanking/ib/auth/services），上市公司查 7 个；先探测通配符。6,621 个域名有子域名解析。
-  - RIPE IPmap（基于 RIPE Atlas 探针时延、众包和反向 DNS 的基础设施 IP 定位）：9,121 个非 CDN 公网 IP，仅 1,043 个得到城市级位置（11%），其中多数只靠反向 DNS 命名；有时延/众包依据且候选楼 ≤3 栋时置信度“中”，否则“低”。没有自己发起 Atlas traceroute（需要账号和积分）。
+  - RIPE IPmap（基于 RIPE Atlas 探针时延、众包和反向 DNS 的基础设施 IP 定位）：9,121 个非 CDN 公网 IP，1,043 个有城市级结果，但其中 932 个只靠反向 DNS 命名匹配，会把 mobile./eu./central. 这类主机名误认成 Mobile、Central 等城市，已全部弃用；只用有时延/众包/IXP 依据的 111 个。候选楼 ≤3 栋时置信度“中”，否则“低”。没有自己发起 Atlas traceroute（需要账号和积分）。
   - D8 SEC EDGAR 全文检索：2025-12 至 2026-12 的 10-K 中提到 AWS/Azure/Google Cloud/OCI/Equinix/Digital Realty/CyrusOne 等的申报公司。剔除 IT/电信公司本身和商业抵押贷款证券化信托（数据中心是贷款抵押物，不是用户）。“提及”可能是使用、合作或竞争，置信度一律“低”。云厂商→该厂商在美设施平分；托管商→该运营商在公司总部所在州的设施平分。
   - D9 公开披露（`raw/disclosures_2026-12-09/public_disclosures.csv`，人工核对）：11 家交易所的撮合引擎/核心机房（德交所 Equinix FR2、Euronext Aruba IT3、纳斯达克 Equinix NY11、CME CyrusOne Aurora、Cboe Equinix NY5、NYSE Mahwah、ICE Basildon、LSEG Docklands、HKEX 将军澳、ASX ALC、CSE Equinix TR2），每条带原文和出处。可按同格式继续追加银行、支付、政府云合同。
-- 结果（主表 23,231 设施）：有企业依赖的设施 27.8% → 30.2%（新增覆盖 553 个），含非电信/IT 企业的设施 13.6% → 16.2%；新边涉及关键行业企业 893 家。半实测边只有 364 条（73 个设施），说明公开测量能精确到楼的很少，其余仍是推算。
+- 结果（主表 23,231 设施）：有企业依赖的设施 27.8% → 29.9%，含非电信/IT 企业的设施 13.6% → 15.9%。半实测边只有 315 条（52 个设施），说明公开测量能精确到楼的很少，其余仍是推算。
+
+### 企业 → 地区依赖（精确不到楼时记到地区）`output/service/company_region_dependency.csv(.gz)`
+每家企业记录它的服务器能确定到的最细地区，`region_level` 标粒度，`evidence_layer` 标实测/半实测/推算，`n_facilities_in_region` 和 `dc_ids_sample` 给该地区内的候选设施：
+
+| region_level | 来源 | 证据分层 |
+| --- | --- | --- |
+| 楼 | 依赖表中实测边（PeeringDB、DCWMap、专线接入点、AI 园区、公开披露）和只指向 ≤3 栋楼的半实测边 | 实测/半实测 |
+| 城市 | IPmap 时延/众包定位到的城市（半实测）；或企业所用托管商/SaaS 在本国的设施都在同一都市圈（≤50 km，推算） | 半实测/推算 |
+| 云区域 | 官网或子域名 IP 落在 AWS/Azure/Google/Oracle 官方公布的某区域 IP 段（区域级实测；“global”段不计） | 实测 |
+| 州/省 | 10-K 提到托管商，取总部所在州 | 推算 |
+| 国家 | 托管商/SaaS 在本国有设施但分布在多个城市；10-K 提到云厂商 | 推算 |
+
+按最细粒度计的企业数：楼 15,023、城市 3,491、云区域 1,984、州 20、国家 4,011。非电信/IT 企业：楼 1,245、城市 1,770、云区域 1,107、州 14、国家 2,301，即能定位到国家以下的非电信/IT 企业从只算楼时的 1,245 家增加到 4,136 家。
 
 ### 第二层：国家×行业统计分配（`scripts/sector_allocation.py`，输出 `output/service/sector_allocation/`）
 - 份额 = 就业人数（ILOSTAT EMP_TEMP_SEX_ECO_NB_A，ISIC 门类，最近年份）× 企业购买云服务比例（OECD ICT Access and Usage by Businesses 指标 G3_B，≥10 人企业，37 国含欧盟各国；欧盟数据即 Eurostat 企业 ICT 调查），按国家归一化。未调查的国家/门类依次用：本国全行业值×OECD 行业倍数 → 本国全行业 → OECD 汇总，`country_sector_weights.csv` 逐格注明。
