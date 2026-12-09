@@ -1,0 +1,68 @@
+market_id,market_name,country_iso3,centers,alloc,parent_market_id,note
+US_VA,Virginia（全州）,USA,"39.03,-77.48,45;38.75,-77.48,25;38.47,-78.00,25;37.54,-77.43,45;36.67,-78.39,40",1,,C&W 口径为全州；主要集群：Ashburn/Loudoun、Manassas/Prince William、Culpeper、Richmond/Henrico、Boydton/Mecklenburg
+US_NOVA,Northern Virginia,USA,"39.03,-77.48,45;38.75,-77.48,25;38.47,-78.00,25",0,US_VA,CBRE 口径（Loudoun、Prince William、Fairfax、Culpeper 等）；仅作对照
+US_OR,Oregon（全州）,USA,"45.54,-122.94,40;45.60,-121.18,30;44.30,-120.83,30;45.85,-119.50,50",1,,C&W 口径；Hillsboro、The Dalles、Prineville、Umatilla/Hermiston/Boardman
+US_HIL,"Hillsboro, OR",USA,"45.54,-122.94,40",0,US_OR,CBRE 口径（Portland/Hillsboro）；仅作对照
+US_COL,Columbus,USA,"40.00,-82.85,60",1,,含 New Albany、Hilliard、Dublin OH
+US_PHX,Phoenix,USA,"33.45,-112.07,60",1,,含 Mesa、Chandler、Goodyear
+US_ATL,Atlanta,USA,"33.75,-84.39,70",1,,含 Douglasville、Lithia Springs、Fayetteville
+US_DFW,Dallas-Ft. Worth,USA,"32.85,-96.95,60",1,,含 Fort Worth、Plano、Garland、Red Oak、Midlothian
+US_OMA,Omaha,USA,"41.25,-95.95,50",1,,含 Council Bluffs（IA）、Papillion
+US_CHI,Chicago,USA,"41.88,-87.90,60",1,,含 Elk Grove、Aurora、Itasca
+US_IA,Iowa（Des Moines、Cedar Rapids）,USA,"41.60,-93.70,45;41.98,-91.66,30",1,,Council Bluffs 归 Omaha
+US_AUS,Austin/San Antonio,USA,"30.27,-97.74,50;29.42,-98.49,50",1,,
+US_SV,Silicon Valley,USA,"37.37,-121.95,50",1,,
+US_CAR,Carolinas,USA,"35.23,-80.84,50;35.85,-78.75,50;35.91,-81.54,25;35.33,-81.87,25;33.06,-80.04,30",1,,Charlotte、Raleigh-Durham、Lenoir、Forest City、Berkeley County SC
+US_CLT,Charlotte-Raleigh,USA,"35.23,-80.84,50;35.85,-78.75,50",0,US_CAR,CBRE 口径；仅作对照
+US_CWA,Central Washington,USA,"47.23,-119.85,40;47.42,-120.31,25;47.13,-119.28,25",1,,Quincy、Wenatchee、Moses Lake
+US_NYC,NYC-NNJ / New York Tri-State,USA,"40.75,-74.10,60",1,,
+US_SLC,Salt Lake City,USA,"40.65,-111.95,50",1,,
+US_HOU,Houston,USA,"29.76,-95.37,50",1,,
+US_SOCAL,Southern California,USA,"34.05,-118.25,60",1,,
+US_SEA,Seattle,USA,"47.60,-122.30,40",1,,
+US_DEN,Denver,USA,"39.74,-104.99,40",1,,
+US_MSP,Minneapolis,USA,"44.98,-93.27,40",1,,
+BR_SAO,São Paulo,BRA,"-23.55,-46.75,60",1,,
+MX_QRO,Querétaro,MEX,"20.59,-100.39,40",1,,
+CL_SCL,Santiago,CHL,"-33.45,-70.65,40",1,,
+CO_BOG,Bogotá,COL,"4.71,-74.07,40",1,,
+CN_BJS,Beijing,CHN,"39.90,116.40,100",1,,
+CN_SHA,Shanghai,CHN,"31.23,121.47,80",1,,
+GB_LON,London,GBR,"51.50,-0.15,60",1,,含 Slough、Docklands、Park Royal、Hayes
+IE_DUB,Dublin,IRL,"53.35,-6.30,40",1,,
+DE_FRA,Frankfurt,DEU,"50.11,8.68,40",1,,含 Offenbach、Hanau、Eschborn
+NL_AMS,Amsterdam,NLD,"52.35,4.85,40",1,,含 Schiphol、Almere
+FR_PAR,Paris,FRA,"48.86,2.35,50",1,,
+IT_MIL,Milan,ITA,"45.46,9.19,50",1,,
+ES_MAD,Madrid,ESP,"40.42,-3.70,50",1,,
+ES_ZAZ,Zaragoza,ESP,"41.65,-0.88,70",1,,含 AWS Villanueva de Gállego、El Burgo de Ebro、Huesca
+FI_HEL,Helsinki,FIN,"60.17,24.94,60",1,,
+SE_STO,Stockholm,SWE,"59.33,18.06,50",1,,
+NO_OSL,Oslo,NOR,"59.91,10.75,50",1,,
+DE_BER,Berlin,DEU,"52.52,13.40,40",1,,
+DK_CPH,Copenhagen,DNK,"55.68,12.57,50",1,,
+CH_ZRH,Zurich,CHE,"47.38,8.54,40",1,,
+PL_WAW,Warsaw,POL,"52.23,21.01,40",1,,
+AE_DXB,Dubai,ARE,"25.20,55.27,40",1,,
+AE_AUH,Abu Dhabi,ARE,"24.45,54.38,50",1,,
+IS_REY,Reykjavik,ISL,"64.13,-21.90,50",1,,含 Keflavik
+ZA_JNB,Johannesburg,ZAF,"-26.10,28.05,50",1,,含 Midrand、Isando
+JP_TYO,Greater Tokyo,JPN,"35.68,139.70,70",1,,含 Inzai、Saitama
+SG_SIN,Singapore,SGP,"1.35,103.82,40",1,,全国
+MY_JHB,Johor,MYS,"1.60,103.60,60",1,,
+AU_SYD,Sydney,AUS,"-33.87,151.00,50",1,,
+AU_MEL,Melbourne,AUS,"-37.81,144.95,50",1,,
+AU_PER,Perth,AUS,"-31.95,115.86,40",1,,
+IN_BOM,Mumbai,IND,"19.10,72.95,50",1,,含 Navi Mumbai
+IN_DEL,Delhi NCR,IND,"28.60,77.20,50",1,,含 Noida、Gurugram
+KR_SEL,Greater Seoul,KOR,"37.50,127.00,50",1,,
+HK_HKG,Hong Kong,HKG,"22.35,114.15,40",1,,
+ID_JKT,Jakarta,IDN,"-6.20,106.80,60",1,,含 Bekasi、Cikarang
+ID_BTH,Batam,IDN,"1.08,104.03,30",1,,
+TH_BKK,Bangkok,THA,"13.75,100.60,80",1,,
+TW_TPE,Taipei,TWN,"25.05,121.55,40",1,,
+NZ_AKL,Auckland,NZL,"-36.85,174.76,40",1,,
+PH_MNL,Manila,PHL,"14.55,121.03,40",1,,
+VN_SGN,Ho Chi Minh City,VNM,"10.78,106.70,40",1,,
+IE_ALL,Ireland（全国）,IRL,"53.40,-7.90,300",0,,官方全国值，仅作对照
+DE_ALL,Germany（全国）,DEU,"51.10,10.40,500",0,,官方全国值，仅作对照

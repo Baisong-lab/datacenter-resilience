@@ -1,6 +1,7 @@
 # 进展记录
 
 ## 2026-12-09（12月9日进度）
+- **市场级 IT 容量（城市/集群）**：转录 CBRE、Cushman & Wakefield 公开报告和爱尔兰/德国/新加坡官方统计的 62 个市场 MW（运营/在建/规划，223 行，每行标口径和时点，`raw/market_capacity_2026-12-09/`）。新增 `scripts/market_capacity.py`：设施→市场映射、市场总量扣除已知值后按面积估算占比分摊（新列 `it_capacity_mkt_*`，置信度低，不覆盖来源值），容量覆盖 46.0% → 55.6%。核对表 `output/market/market_capacity_check.csv` 显示 22 个市场的单栋已知值之和超过市场总量（园区满建/总电力/重复收录），面积估算总体偏高约 1.5 倍。
 - **补全 IT 容量 MW**：新增德国联邦数据中心能效登记（323 座，IT 额定接入功率 + PUE，官方来源）和运营商官方披露 81 条（Iron Mountain 季报、NEXTDC、Scala、Vantage/STACK、Virtus），`build.py` 8i 步合并，口径更好时覆盖旧值（267 处）。每个容量值新增口径归一、范围、年份、置信度四列，并修好一直为空的 `capacity_source`。来源值覆盖 15.2% → 15.7%（明确 IT 负载 710 → 832）。新增 `scripts/capacity_estimate.py` 按面积估算 IT 负载（单列、置信度低、带 P25–P75 区间），含估算后覆盖 46.0%。已有设施编号不变，新增 14 条德国登记设施。
 - **补全设施→企业→行业依赖（两层方案）**：第一层对 15,727 个重点企业域名查子域名 DNS、用 RIPE IPmap 定位服务器城市、检索 SEC 10-K 中的云/托管商披露，并人工核对 11 家交易所撮合/核心机房；第二层用 ILO 就业 × OECD 企业云使用率把 21,111 个运营设施的容量按国家×行业分配。依赖表每条边新增 `evidence_layer`（实测/半实测/推算）。有企业依赖的设施 27.8% → 29.9%，含非电信/IT 企业 13.6% → 15.9%。新增企业→地区依赖表 `company_region_dependency.csv`：精确不到楼的记到城市/云区域/州/国家，能定位到国家以下的非电信/IT 企业 1,245 → 4,136 家。新增脚本 `layer1_measured.py`、`sector_allocation.py`、`fetch_layer1_layer2.py`，输出 `output/service/sector_allocation/`。
 - **电网关联（变电站/输电线）**：从 OSM（经 Overture 官方发布）取全球变电站 88.5 万、输电线 137.6 万段，新增 `scripts/grid_links.py`，给 21,006 个有坐标设施推定接入变电站并分级（高 4,258、中 12,304、低 4,390、无 54），找出共用同一变电站的设施群 3,025 个（覆盖 10,703 设施）。**这是空间推断，不是电网公司公布的供电关系**，依据和距离逐条写在 `output/grid/facility_grid_link.csv`。

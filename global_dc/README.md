@@ -302,3 +302,19 @@ AI 园区匹配：同国家内按门牌号、邮编、城市、园区名关键�
 - 结果（`output/capacity_coverage.json`）：来源值 3,521 → 3,649（15.7%），其中明确 IT 负载 832（3.6%）、官方高置信度 360；加上面积估算 7,039 条后共 10,691（46.0%）。
 - 没做的：美国各州发电机空气许可（弗吉尼亚 DEQ 公开清单不含容量，需逐份读许可 PDF）；Equinix、Digital Realty、NTT 等大型托管商官网不按楼公布 MW；CyrusOne、Aligned、AirTrunk 等官网只给地点或平台总量。若学校图书馆有 451 Research / datacenterHawk 等商业库的学术授权，可显著提高“来源值”覆盖。
 - 重跑顺序：build.py → building_footprints.py apply（坐标变了才需要 fetch/match）→ capacity_estimate.py → 其余（service_relations、coverage、grid_links）照旧。
+
+## 市场级 IT 容量（城市/集群，2026-12-09）
+- 目的：单栋 MW 公开得少，改用咨询机构和官方按“市场”公布的总量，自上而下补到设施，并用来核对单栋值和面积估算。
+- 数据 `raw/market_capacity_2026-12-09/`（说明见该目录 README）：CBRE（北美 H1 2026、全球 Q1 2026、亚太 Q1 2026）、Cushman & Wakefield（全球 2026 前 30 市场、EMEA H2 2025、APAC H1 2026）、爱尔兰 CSO 2025 用电、Bitkom 2025、新加坡 EDB，共 223 行、62 个分摊市场 + 5 个对照口径。每行标口径（含不含超大规模自建、IT 负载/托管库存/用电折算）、时点、置信度。
+- 脚本 `scripts/market_capacity.py raw output`（在 capacity_estimate.py 之后运行）：
+  1. 按近似地理边界（国家 + 若干圆）把设施归到市场；
+  2. 参考总量优先用 C&W 运营 IT 负载（含自建），没有时用 CBRE；
+  3. 剩余量 = 总量 − 市场内已知来源值（IT 负载/未区分/估算，总电力按 PUE 折 IT；同值、<5 km、不同来源的记录视为重复只算一次），按面积估算值占比分给没有来源值的设施，无面积的按本市场 P25 占位；
+  4. 新列 `market_id`、`market_name`、`market_it_mw`、`market_ref_source`、`it_capacity_mkt_mw`、`it_capacity_mkt_method`、`it_capacity_mkt_confidence`（低）。不覆盖 `it_capacity_mw` 和 `it_capacity_est_*`。
+- 核对表 `output/market/market_capacity_check.csv`（每市场：各来源总量、已知值合计（其中明确 IT 负载/未区分）、面积估算合计、覆盖比、缩放系数 = 剩余量/面积估算）、`market_capacity_sources.csv`、`market_report.json`。
+- 结果：7,839 个设施落入市场（运营/未知状态 7,186），3,974 个获得分摊值；含来源值 + 面积估算 + 市场分摊的容量覆盖 46.0% → 55.6%。
+- 核对发现：
+  - 22 个市场的“已知值之和 ≥ 市场总量”（如 Phoenix 3,923 vs 2,341、Johor 2,374 vs 1,110、London 1,489 vs 1,295），主要因为 ATLAS/Compute Atlas/Epoch 的“未区分”值多为园区满建或总电力、园区合计与单栋重复收录。这些市场不分摊，说明单栋来源值在这些地方系统性偏高，建议用于投入产出分析时以市场总量为上限。
+  - 有剩余量的市场里，缩放系数中位数 0.68：面积×密度估算总体偏高约 1.5 倍（纽约、南加州、约翰内斯堡尤其高，多为大楼里的小机房）；北京、上海、首尔、孟买、台北偏低（主表在这些城市漏设施或缺面积）。
+  - 官方对照：爱尔兰全国 2025 平均用电功率 875 MW（总电力）vs C&W Dublin 运营 IT 1,264 MW，折合利用率约一半，量级一致；德国全国 IT 连接功率 2,980 MW vs 主表德国已知值 2,032 MW。
+- 局限：市场边界是人工近似圆；C&W 与 CBRE 口径不同（Virginia 11,275 含自建 vs Northern Virginia 4,497 仅托管）；未覆盖的市场（中国二线、非洲大部、拉美其他）没有分摊值。
