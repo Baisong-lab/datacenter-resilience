@@ -1,135 +1,130 @@
 ﻿campus,dc_id,match_score,match_basis,match_confidence,weight,owner,users,project,epoch_power_mw,country_iso3,address,source_url,observed_date
-Colossus 2,DC007676,9,园区名词：colossus；所有者词：xai；名称完全一致,高,0.5,SpaceXAI #confident,"Anthropic #confident, Cursor #confident, SpaceXAI #confident, Reflection #confident",,1246,USA,"5420 Tulane Rd, Memphis, TN 38109",https://epoch.ai/data/data-centers,2026-12-08
-Colossus 2,DC007259,9,邮编一致；园区名词：colossus；所有者词：xai；名称包含,高,0.5,SpaceXAI #confident,"Anthropic #confident, Cursor #confident, SpaceXAI #confident, Reflection #confident",,1246,USA,"5420 Tulane Rd, Memphis, TN 38109",https://epoch.ai/data/data-centers,2026-12-08
-OpenAI Stargate Abilene,DC005906,8,门牌号一致；邮编一致；城市一致,高,0.5,Oracle #confident,OpenAI #confident,Stargate #confident,824,USA,"5502 Spinks Rd, Abilene, TX 79601",https://epoch.ai/data/data-centers,2026-12-08
-OpenAI Stargate Abilene,DC005904,8,门牌号一致；邮编一致；城市一致,高,0.5,Oracle #confident,OpenAI #confident,Stargate #confident,824,USA,"5502 Spinks Rd, Abilene, TX 79601",https://epoch.ai/data/data-centers,2026-12-08
-Anthropic-Amazon New Carlisle,DC020843,4,城市一致；所有者词：amazon、aws,中,0.2,Amazon #confident,Anthropic #confident,Project Rainier #confident,1037,USA,"55001 Larrison Blvd, New Carlisle, IN 46552",https://epoch.ai/data/data-centers,2026-12-08
-Anthropic-Amazon New Carlisle,DC020559,4,城市一致；所有者词：amazon、aws,中,0.2,Amazon #confident,Anthropic #confident,Project Rainier #confident,1037,USA,"55001 Larrison Blvd, New Carlisle, IN 46552",https://epoch.ai/data/data-centers,2026-12-08
-Anthropic-Amazon New Carlisle,DC019335,4,城市一致；所有者词：amazon,中,0.2,Amazon #confident,Anthropic #confident,Project Rainier #confident,1037,USA,"55001 Larrison Blvd, New Carlisle, IN 46552",https://epoch.ai/data/data-centers,2026-12-08
-Anthropic-Amazon New Carlisle,DC007763,4,城市一致；所有者词：amazon、aws,中,0.2,Amazon #confident,Anthropic #confident,Project Rainier #confident,1037,USA,"55001 Larrison Blvd, New Carlisle, IN 46552",https://epoch.ai/data/data-centers,2026-12-08
-Anthropic-Amazon New Carlisle,DC007672,4,城市一致；所有者词：amazon、aws,中,0.2,Amazon #confident,Anthropic #confident,Project Rainier #confident,1037,USA,"55001 Larrison Blvd, New Carlisle, IN 46552",https://epoch.ai/data/data-centers,2026-12-08
-Meta Prometheus,DC020532,9,城市一致；园区名词：prometheus；所有者词：meta；名称包含,高,1.0,Meta #confident,Meta #confident,Prometheus #confident,676,USA,"1 Community Cir, New Albany, OH 43054",https://epoch.ai/data/data-centers,2026-12-08
-Microsoft Fairwater Atlanta,DC006421,10,门牌号一致；邮编一致；城市一致；园区名词：atlanta,高,1.0,Microsoft #confident,"OpenAI #likely, Microsoft #likely",Microsoft AI WAN #confident,636,USA,"1435 Hwy 54 W, Fayetteville, GA 30214",https://epoch.ai/data/data-centers,2026-12-08
-Google Pryor (North),DC020768,7,城市一致；所有者词：google；名称包含,高,0.5,Google #confident,Google DeepMind #speculative,,368,USA,"4581 Webb St, Pryor, OK 74361",https://epoch.ai/data/data-centers,2026-12-08
-Google Pryor (North),DC019810,7,城市一致；所有者词：google；名称包含,高,0.5,Google #confident,Google DeepMind #speculative,,368,USA,"4581 Webb St, Pryor, OK 74361",https://epoch.ai/data/data-centers,2026-12-08
-DayOne Nusajaya,DC020513,9,园区名词：dayone、nusajaya；名称完全一致,高,1.0,,,,473,MYS,,https://epoch.ai/data/data-centers,2026-12-08
-DayOne Kempas,DC020518,11,城市一致；园区名词：dayone、kempas；名称完全一致,高,1.0,,,,421.691664,MYS,"HP79+MP, 81300 Johor Bahru, Johor, Malaysia",https://epoch.ai/data/data-centers,2026-12-08
-Microsoft Fairwater Wisconsin,DC020767,6,城市一致；园区名词：fairwater；所有者词：microsoft,高,0.5,Microsoft #confident,"OpenAI #likely, Microsoft #likely",Microsoft AI WAN #confident,369,USA,"4800 90th St, Mount Pleasant, WI 53403",https://epoch.ai/data/data-centers,2026-12-08
-Microsoft Fairwater Wisconsin,DC007687,6,城市一致；园区名词：fairwater；所有者词：microsoft,高,0.5,Microsoft #confident,"OpenAI #likely, Microsoft #likely",Microsoft AI WAN #confident,369,USA,"4800 90th St, Mount Pleasant, WI 53403",https://epoch.ai/data/data-centers,2026-12-08
-Google Fort Wayne,DC019796,7,城市一致；所有者词：google；名称包含,高,0.5,Google #confident,Google DeepMind #speculative,,173,USA,"6015 Adams Center Road, Fort Wayne, IN 46806",https://epoch.ai/data/data-centers,2026-12-08
-Google Fort Wayne,DC009653,7,城市一致；所有者词：google；名称包含,高,0.5,Google #confident,Google DeepMind #speculative,,173,USA,"6015 Adams Center Road, Fort Wayne, IN 46806",https://epoch.ai/data/data-centers,2026-12-08
+Colossus 2,DC007675,11,城市一致；园区名词：colossus；所有者词：xai；名称完全一致,高,1.0,SpaceXAI #confident,"Anthropic #confident, Cursor #confident, SpaceXAI #confident, Reflection #confident",,1246,USA,"5420 Tulane Rd, Memphis, TN 38109",https://epoch.ai/data/data-centers,2026-12-08
+OpenAI Stargate Abilene,DC005907,8,门牌号一致；邮编一致；城市一致,高,0.5,Oracle #confident,OpenAI #confident,Stargate #confident,824,USA,"5502 Spinks Rd, Abilene, TX 79601",https://epoch.ai/data/data-centers,2026-12-08
+OpenAI Stargate Abilene,DC005905,8,门牌号一致；邮编一致；城市一致,高,0.5,Oracle #confident,OpenAI #confident,Stargate #confident,824,USA,"5502 Spinks Rd, Abilene, TX 79601",https://epoch.ai/data/data-centers,2026-12-08
+Anthropic-Amazon New Carlisle,DC021237,4,城市一致；所有者词：amazon、aws,中,0.2,Amazon #confident,Anthropic #confident,Project Rainier #confident,1037,USA,"55001 Larrison Blvd, New Carlisle, IN 46552",https://epoch.ai/data/data-centers,2026-12-08
+Anthropic-Amazon New Carlisle,DC020953,4,城市一致；所有者词：amazon、aws,中,0.2,Amazon #confident,Anthropic #confident,Project Rainier #confident,1037,USA,"55001 Larrison Blvd, New Carlisle, IN 46552",https://epoch.ai/data/data-centers,2026-12-08
+Anthropic-Amazon New Carlisle,DC019731,4,城市一致；所有者词：amazon,中,0.2,Amazon #confident,Anthropic #confident,Project Rainier #confident,1037,USA,"55001 Larrison Blvd, New Carlisle, IN 46552",https://epoch.ai/data/data-centers,2026-12-08
+Anthropic-Amazon New Carlisle,DC007762,4,城市一致；所有者词：amazon、aws,中,0.2,Amazon #confident,Anthropic #confident,Project Rainier #confident,1037,USA,"55001 Larrison Blvd, New Carlisle, IN 46552",https://epoch.ai/data/data-centers,2026-12-08
+Anthropic-Amazon New Carlisle,DC007671,4,城市一致；所有者词：amazon、aws,中,0.2,Amazon #confident,Anthropic #confident,Project Rainier #confident,1037,USA,"55001 Larrison Blvd, New Carlisle, IN 46552",https://epoch.ai/data/data-centers,2026-12-08
+Meta Prometheus,DC020926,9,城市一致；园区名词：prometheus；所有者词：meta；名称包含,高,1.0,Meta #confident,Meta #confident,Prometheus #confident,676,USA,"1 Community Cir, New Albany, OH 43054",https://epoch.ai/data/data-centers,2026-12-08
+Microsoft Fairwater Atlanta,DC006422,10,门牌号一致；邮编一致；城市一致；园区名词：atlanta,高,1.0,Microsoft #confident,"OpenAI #likely, Microsoft #likely",Microsoft AI WAN #confident,636,USA,"1435 Hwy 54 W, Fayetteville, GA 30214",https://epoch.ai/data/data-centers,2026-12-08
+Google Pryor (North),DC021162,7,城市一致；所有者词：google；名称包含,高,0.5,Google #confident,Google DeepMind #speculative,,368,USA,"4581 Webb St, Pryor, OK 74361",https://epoch.ai/data/data-centers,2026-12-08
+Google Pryor (North),DC020205,7,城市一致；所有者词：google；名称包含,高,0.5,Google #confident,Google DeepMind #speculative,,368,USA,"4581 Webb St, Pryor, OK 74361",https://epoch.ai/data/data-centers,2026-12-08
+DayOne Nusajaya,DC022727,9,园区名词：dayone、nusajaya；名称完全一致,高,0.5,,,,473,MYS,,https://epoch.ai/data/data-centers,2026-12-08
+DayOne Nusajaya,DC020908,9,园区名词：dayone、nusajaya；名称完全一致,高,0.5,,,,473,MYS,,https://epoch.ai/data/data-centers,2026-12-08
+DayOne Kempas,DC022728,13,邮编一致；城市一致；园区名词：dayone、kempas；名称完全一致,高,1.0,,,,421.691664,MYS,"HP79+MP, 81300 Johor Bahru, Johor, Malaysia",https://epoch.ai/data/data-centers,2026-12-08
+Microsoft Fairwater Wisconsin,DC021161,6,城市一致；园区名词：fairwater；所有者词：microsoft,高,0.5,Microsoft #confident,"OpenAI #likely, Microsoft #likely",Microsoft AI WAN #confident,369,USA,"4800 90th St, Mount Pleasant, WI 53403",https://epoch.ai/data/data-centers,2026-12-08
+Microsoft Fairwater Wisconsin,DC007686,6,城市一致；园区名词：fairwater；所有者词：microsoft,高,0.5,Microsoft #confident,"OpenAI #likely, Microsoft #likely",Microsoft AI WAN #confident,369,USA,"4800 90th St, Mount Pleasant, WI 53403",https://epoch.ai/data/data-centers,2026-12-08
+Google Fort Wayne,DC020191,7,城市一致；所有者词：google；名称包含,高,0.5,Google #confident,Google DeepMind #speculative,,173,USA,"6015 Adams Center Road, Fort Wayne, IN 46806",https://epoch.ai/data/data-centers,2026-12-08
+Google Fort Wayne,DC009660,7,城市一致；所有者词：google；名称包含,高,0.5,Google #confident,Google DeepMind #speculative,,173,USA,"6015 Adams Center Road, Fort Wayne, IN 46806",https://epoch.ai/data/data-centers,2026-12-08
 Google Columbus,DC007160,6,门牌号一致；所有者词：google,高,1.0,Google #confident,Google DeepMind #speculative,,303,USA,"5076 S High St, Columbus, OH 43207",https://epoch.ai/data/data-centers,2026-12-08
 Google New Albany,DC007136,13,门牌号一致；邮编一致；城市一致；所有者词：google；名称包含,高,1.0,Google #confident,Google DeepMind #speculative,,333,USA,"1101 Beech Rd SW, New Albany, OH 43054",https://epoch.ai/data/data-centers,2026-12-08
-Anthropic Lake Mariner,DC006320,12,门牌号一致；邮编一致；城市一致；园区名词：lake、mariner,高,1.0,AI XPV Platform #confident,Anthropic #likely,,210,USA,"7725 Lake Rd, Barker, NY 14012",https://epoch.ai/data/data-centers,2026-12-08
-Google Mesa,DC006890,7,园区名词：mesa；所有者词：google；名称包含,高,1.0,Google #confident,,,183,USA,,https://epoch.ai/data/data-centers,2026-12-08
+Anthropic Lake Mariner,DC006321,19,门牌号一致；邮编一致；城市一致；园区名词：lake、mariner；所有者词：platform、xpv；名称完全一致,高,1.0,AI XPV Platform #confident,Anthropic #likely,,210,USA,"7725 Lake Rd, Barker, NY 14012",https://epoch.ai/data/data-centers,2026-12-08
+Google Mesa,DC006892,7,园区名词：mesa；所有者词：google；名称包含,高,1.0,Google #confident,,,183,USA,,https://epoch.ai/data/data-centers,2026-12-08
 Google Red Oak,DC008462,7,城市一致；所有者词：google；名称包含,高,1.0,Google #confident,,,154,USA,"330 Austin Blvd, Red Oak, TX 75154",https://epoch.ai/data/data-centers,2026-12-08
 Colossus 1,DC007258,15,门牌号一致；邮编一致；城市一致；园区名词：colossus；所有者词：xai；名称包含,高,1.0,SpaceXAI #confident,Anthropic #confident,,340,USA,"3231 Riverport Rd, Memphis, TN 38109",https://epoch.ai/data/data-centers,2026-12-08
-Google Council Bluffs (East),DC001517,7,城市一致；所有者词：google；名称包含,高,1.0,Google #confident,Google DeepMind #speculative,,237,USA,"10410 Bunge Ave, Council Bluffs, IA 51503",https://epoch.ai/data/data-centers,2026-12-08
-CoreWeave Denton TX,DC005742,8,门牌号一致；邮编一致；城市一致,高,1.0,CoreWeave #confident,OpenAI #likely,,262,USA,"8171 Jim Christal Rd, Denton, TX 76207",https://epoch.ai/data/data-centers,2026-12-08
-OpenAI Stargate UAE,DC020506,9,城市一致；园区名词：uae；所有者词：g42；名称包含,高,1.0,G42 #likely,OpenAI #confident,Stargate #confident,200,ARE,"Nexus L&T Project Office, Al Bihouth, Al Dhafrah, Abu Dhabi, United Arab Emirates",https://epoch.ai/data/data-centers,2026-12-08
-QTS Richmond 1,DC004366,17,门牌号一致；邮编一致；城市一致；园区名词：qts、richmond；名称完全一致,高,1.0,,,,238,USA,"6000 Technology Blvd, Sandston, VA 23150",https://epoch.ai/data/data-centers,2026-12-08
-Bridge Data Centres MY06,DC012582,6,城市一致；园区名词：bridge、my06,中,1.0,ByteDance #likely,ByteDance #likely,,243,MYS,"Bridge Data Centres, Sedenak Tech Park, Johor, Malaysia",https://epoch.ai/data/data-centers,2026-12-08
-Meta Rosemount,DC006773,9,邮编一致；城市一致；所有者词：meta；名称包含,高,1.0,Meta #confident,Meta #confident,,178,USA,"1772-2396 145th St, Rosemount, MN 55068, USA",https://epoch.ai/data/data-centers,2026-12-08
+Google Council Bluffs (East),DC001518,7,城市一致；所有者词：google；名称包含,高,1.0,Google #confident,Google DeepMind #speculative,,237,USA,"10410 Bunge Ave, Council Bluffs, IA 51503",https://epoch.ai/data/data-centers,2026-12-08
+CoreWeave Denton TX,DC005744,8,门牌号一致；邮编一致；城市一致,高,1.0,CoreWeave #confident,OpenAI #likely,,262,USA,"8171 Jim Christal Rd, Denton, TX 76207",https://epoch.ai/data/data-centers,2026-12-08
+OpenAI Stargate UAE,DC022742,11,城市一致；园区名词：uae；所有者词：g42；名称完全一致,高,1.0,G42 #likely,OpenAI #confident,Stargate #confident,200,ARE,"Nexus L&T Project Office, Al Bihouth, Al Dhafrah, Abu Dhabi, United Arab Emirates",https://epoch.ai/data/data-centers,2026-12-08
+QTS Richmond 1,DC008919,13,门牌号一致；城市一致；园区名词：qts、richmond；名称包含,高,1.0,,,,238,USA,"6000 Technology Blvd, Sandston, VA 23150",https://epoch.ai/data/data-centers,2026-12-08
+Bridge Data Centres MY06,DC022725,13,城市一致；园区名词：bridge、my06；所有者词：bytedance；名称完全一致,高,1.0,ByteDance #likely,ByteDance #likely,,243,MYS,"Bridge Data Centres, Sedenak Tech Park, Johor, Malaysia",https://epoch.ai/data/data-centers,2026-12-08
+Meta Rosemount,DC006775,9,邮编一致；城市一致；所有者词：meta；名称包含,高,1.0,Meta #confident,Meta #confident,,178,USA,"1772-2396 145th St, Rosemount, MN 55068, USA",https://epoch.ai/data/data-centers,2026-12-08
 Amazon Madison Mega Site,,,设施表中未找到（多为在建或新园区）,,,Amazon #confident,Anthropic #speculative,Project Rainier #speculative,284,USA,"Amazon Data Services Inc, Madison Mega Site Nissan Parkway and Highway 22 Canton, Mississippi Madison County",https://epoch.ai/data/data-centers,2026-12-08
-Google Bristow,DC008800,7,城市一致；所有者词：google；名称包含,高,1.0,Google,Google DeepMind,,238,USA,"13001 Rollins Ford Road, Bristow, VA 20136",https://epoch.ai/data/data-centers,2026-12-08
-Microsoft Goodyear,DC014922,10,门牌号一致；邮编一致；城市一致；所有者词：microsoft,高,0.2,Microsoft #confident,"OpenAI #likely, Microsoft #confident",,202,USA,"14250 W Broadway Rd, Goodyear, AZ 85338",https://epoch.ai/data/data-centers,2026-12-08
-Microsoft Goodyear,DC014921,10,门牌号一致；邮编一致；城市一致；所有者词：microsoft,高,0.2,Microsoft #confident,"OpenAI #likely, Microsoft #confident",,202,USA,"14250 W Broadway Rd, Goodyear, AZ 85338",https://epoch.ai/data/data-centers,2026-12-08
-Microsoft Goodyear,DC014920,10,门牌号一致；邮编一致；城市一致；所有者词：microsoft,高,0.2,Microsoft #confident,"OpenAI #likely, Microsoft #confident",,202,USA,"14250 W Broadway Rd, Goodyear, AZ 85338",https://epoch.ai/data/data-centers,2026-12-08
-Microsoft Goodyear,DC014654,10,门牌号一致；邮编一致；城市一致；所有者词：microsoft,高,0.2,Microsoft #confident,"OpenAI #likely, Microsoft #confident",,202,USA,"14250 W Broadway Rd, Goodyear, AZ 85338",https://epoch.ai/data/data-centers,2026-12-08
-Microsoft Goodyear,DC014542,10,门牌号一致；邮编一致；城市一致；所有者词：microsoft,高,0.2,Microsoft #confident,"OpenAI #likely, Microsoft #confident",,202,USA,"14250 W Broadway Rd, Goodyear, AZ 85338",https://epoch.ai/data/data-centers,2026-12-08
-Meta Jeffersonville,DC020560,9,城市一致；所有者词：meta；名称完全一致,高,1.0,Meta #confident,Meta #confident,,178,USA,"500 8th St, Jeffersonville, IN 47130, USA",https://epoch.ai/data/data-centers,2026-12-08
-Google Kansas City East,DC020547,9,园区名词：kansas；所有者词：google；名称完全一致,高,1.0,Google #confident,,,105,USA,,https://epoch.ai/data/data-centers,2026-12-08
-Meta Temple,DC013474,7,城市一致；所有者词：meta；名称包含,高,1.0,Meta #confident,Meta #confident,,178,USA,"2310 Eberhardt Rd, Temple, TX 76504",https://epoch.ai/data/data-centers,2026-12-08
+Google Bristow,DC008801,7,城市一致；所有者词：google；名称包含,高,1.0,Google,Google DeepMind,,238,USA,"13001 Rollins Ford Road, Bristow, VA 20136",https://epoch.ai/data/data-centers,2026-12-08
+Microsoft Goodyear,DC014934,10,门牌号一致；邮编一致；城市一致；所有者词：microsoft,高,0.2,Microsoft #confident,"OpenAI #likely, Microsoft #confident",,202,USA,"14250 W Broadway Rd, Goodyear, AZ 85338",https://epoch.ai/data/data-centers,2026-12-08
+Microsoft Goodyear,DC014933,10,门牌号一致；邮编一致；城市一致；所有者词：microsoft,高,0.2,Microsoft #confident,"OpenAI #likely, Microsoft #confident",,202,USA,"14250 W Broadway Rd, Goodyear, AZ 85338",https://epoch.ai/data/data-centers,2026-12-08
+Microsoft Goodyear,DC014932,10,门牌号一致；邮编一致；城市一致；所有者词：microsoft,高,0.2,Microsoft #confident,"OpenAI #likely, Microsoft #confident",,202,USA,"14250 W Broadway Rd, Goodyear, AZ 85338",https://epoch.ai/data/data-centers,2026-12-08
+Microsoft Goodyear,DC014666,10,门牌号一致；邮编一致；城市一致；所有者词：microsoft,高,0.2,Microsoft #confident,"OpenAI #likely, Microsoft #confident",,202,USA,"14250 W Broadway Rd, Goodyear, AZ 85338",https://epoch.ai/data/data-centers,2026-12-08
+Microsoft Goodyear,DC014554,10,门牌号一致；邮编一致；城市一致；所有者词：microsoft,高,0.2,Microsoft #confident,"OpenAI #likely, Microsoft #confident",,202,USA,"14250 W Broadway Rd, Goodyear, AZ 85338",https://epoch.ai/data/data-centers,2026-12-08
+Meta Jeffersonville,DC020954,9,城市一致；所有者词：meta；名称完全一致,高,1.0,Meta #confident,Meta #confident,,178,USA,"500 8th St, Jeffersonville, IN 47130, USA",https://epoch.ai/data/data-centers,2026-12-08
+Google Kansas City East,DC020941,9,园区名词：kansas；所有者词：google；名称完全一致,高,1.0,Google #confident,,,105,USA,,https://epoch.ai/data/data-centers,2026-12-08
+Meta Temple,DC013482,7,城市一致；所有者词：meta；名称包含,高,1.0,Meta #confident,Meta #confident,,178,USA,"2310 Eberhardt Rd, Temple, TX 76504",https://epoch.ai/data/data-centers,2026-12-08
 AWS New Albany,,,设施表中未找到（多为在建或新园区）,,,Amazon #confident,,,213,USA,13360 Miller Rd NW,https://epoch.ai/data/data-centers,2026-12-08
-Google Omaha,DC007055,13,门牌号一致；邮编一致；城市一致；所有者词：google；名称包含,高,1.0,Google #confident,Google DeepMind #speculative,,237,USA,"11110 State St, Omaha, NE 68142",https://epoch.ai/data/data-centers,2026-12-08
-Google Lincoln,DC019801,7,城市一致；所有者词：google；名称包含,高,1.0,Google #confident,,,141,USA,"5475 Cloud Ct, Lincoln, NE 68514",https://epoch.ai/data/data-centers,2026-12-08
-QTS Richmond 2,DC008937,11,邮编一致；城市一致；园区名词：qts、richmond；名称包含,高,1.0,,,,180,USA,"6030–6070 Technology Blvd, Sandston, VA 23150",https://epoch.ai/data/data-centers,2026-12-08
+Google Omaha,DC007056,13,门牌号一致；邮编一致；城市一致；所有者词：google；名称包含,高,1.0,Google #confident,Google DeepMind #speculative,,237,USA,"11110 State St, Omaha, NE 68142",https://epoch.ai/data/data-centers,2026-12-08
+Google Lincoln,DC020196,7,城市一致；所有者词：google；名称包含,高,1.0,Google #confident,,,141,USA,"5475 Cloud Ct, Lincoln, NE 68514",https://epoch.ai/data/data-centers,2026-12-08
+QTS Richmond 2,DC008938,11,邮编一致；城市一致；园区名词：qts、richmond；名称包含,高,1.0,,,,180,USA,"6030–6070 Technology Blvd, Sandston, VA 23150",https://epoch.ai/data/data-centers,2026-12-08
 Google The Dalles,DC008257,4,城市一致；所有者词：google,中,0.5,Google #confident,,,154,USA,"3500 River Rd, The Dalles, OR",https://epoch.ai/data/data-centers,2026-12-08
-Google The Dalles,DC005178,4,城市一致；所有者词：google,中,0.5,Google #confident,,,154,USA,"3500 River Rd, The Dalles, OR",https://epoch.ai/data/data-centers,2026-12-08
-QTS Richmond 3,DC008938,9,城市一致；园区名词：qts、richmond；名称包含,高,0.5,,,,144,USA,"3525–3543 Portugee Rd, Sandston, VA 23150",https://epoch.ai/data/data-centers,2026-12-08
-QTS Richmond 3,DC007886,9,园区名词：qts、richmond；名称完全一致,高,0.5,,,,144,USA,"3525–3543 Portugee Rd, Sandston, VA 23150",https://epoch.ai/data/data-centers,2026-12-08
-Meta Montgomery,DC020557,9,城市一致；所有者词：meta；名称完全一致,高,1.0,Meta #confident,Meta #confident,,153,USA,"Co Rd 42, Montgomery, AL 36105, USA",https://epoch.ai/data/data-centers,2026-12-08
-Meta Kuna,DC020558,9,城市一致；所有者词：meta；名称完全一致,高,1.0,Meta #confident,Meta #confident,,152,USA,"601 Kuna Mora Rd, Kuna ID 83634",https://epoch.ai/data/data-centers,2026-12-08
+Google The Dalles,DC005180,4,城市一致；所有者词：google,中,0.5,Google #confident,,,154,USA,"3500 River Rd, The Dalles, OR",https://epoch.ai/data/data-centers,2026-12-08
+QTS Richmond 3,DC008939,9,城市一致；园区名词：qts、richmond；名称包含,高,0.5,,,,144,USA,"3525–3543 Portugee Rd, Sandston, VA 23150",https://epoch.ai/data/data-centers,2026-12-08
+QTS Richmond 3,DC007885,9,园区名词：qts、richmond；名称完全一致,高,0.5,,,,144,USA,"3525–3543 Portugee Rd, Sandston, VA 23150",https://epoch.ai/data/data-centers,2026-12-08
+Meta Montgomery,DC020951,9,城市一致；所有者词：meta；名称完全一致,高,1.0,Meta #confident,Meta #confident,,153,USA,"Co Rd 42, Montgomery, AL 36105, USA",https://epoch.ai/data/data-centers,2026-12-08
+Meta Kuna,DC020952,9,城市一致；所有者词：meta；名称完全一致,高,1.0,Meta #confident,Meta #confident,,152,USA,"601 Kuna Mora Rd, Kuna ID 83634",https://epoch.ai/data/data-centers,2026-12-08
 Meta Cheyenne,,,设施表中未找到（多为在建或新园区）,,,Meta #confident,Meta #confident,,152,USA,"Cheyenne, WY 82007, USA",https://epoch.ai/data/data-centers,2026-12-08
-Amazon Ridgeland,,,设施表中未找到（多为在建或新园区）,,,Amazon #confident,Anthropic #speculative,Project Rainier #speculative,228,USA,"1626 County Line Road Ridgeland, Mississippi",https://epoch.ai/data/data-centers,2026-12-08
+Amazon Ridgeland,DC022736,13,门牌号一致；园区名词：ridgeland；所有者词：amazon；名称完全一致,高,1.0,Amazon #confident,Anthropic #speculative,Project Rainier #speculative,228,USA,"1626 County Line Road Ridgeland, Mississippi",https://epoch.ai/data/data-centers,2026-12-08
 Meta Huntsville,,,设施表中未找到（多为在建或新园区）,,,Meta #confident,Meta #confident,,146,USA,"5400 Prosperity Dr NW, Toney, AL",https://epoch.ai/data/data-centers,2026-12-08
-Coreweave Helios,DC020536,7,园区名词：helios；所有者词：coreweave；名称包含,高,1.0,CoreWeave #confident,OpenAI #speculative,,132,USA,"984 County Road 112, Afton, TX 79220",https://epoch.ai/data/data-centers,2026-12-08
-Microsoft Project Osmium,DC007940,11,邮编一致；园区名词：osmium；所有者词：microsoft；名称完全一致,高,1.0,Microsoft #confident,OpenAI #speculative,,190,USA,"5855 SW Kerry St, Cumming, IA 50061",https://epoch.ai/data/data-centers,2026-12-08
-YTL Johor,,,设施表中未找到（多为在建或新园区）,,,,,,113,MYS,"YTL Green Data Centers, Kulai, Johor, Malaysia",https://epoch.ai/data/data-centers,2026-12-08
-Meta Eagle Mountain,DC020570,9,城市一致；所有者词：meta；名称完全一致,高,0.5,Meta #confident,Meta #confident,,133,USA,"1275 N Community Cir, Eagle Mountain, UT 84005",https://epoch.ai/data/data-centers,2026-12-08
+Coreweave Helios,DC022732,17,门牌号一致；邮编一致；城市一致；园区名词：helios；所有者词：coreweave；名称完全一致,高,1.0,CoreWeave #confident,OpenAI #speculative,,132,USA,"984 County Road 112, Afton, TX 79220",https://epoch.ai/data/data-centers,2026-12-08
+Microsoft Project Osmium,DC007939,11,邮编一致；园区名词：osmium；所有者词：microsoft；名称完全一致,高,1.0,Microsoft #confident,OpenAI #speculative,,190,USA,"5855 SW Kerry St, Cumming, IA 50061",https://epoch.ai/data/data-centers,2026-12-08
+YTL Johor,DC022726,9,城市一致；园区名词：ytl；名称完全一致,高,1.0,,,,113,MYS,"YTL Green Data Centers, Kulai, Johor, Malaysia",https://epoch.ai/data/data-centers,2026-12-08
+Meta Eagle Mountain,DC020964,9,城市一致；所有者词：meta；名称完全一致,高,0.5,Meta #confident,Meta #confident,,133,USA,"1275 N Community Cir, Eagle Mountain, UT 84005",https://epoch.ai/data/data-centers,2026-12-08
 Meta Eagle Mountain,DC008261,9,邮编一致；城市一致；所有者词：meta；名称包含,高,0.5,Meta #confident,Meta #confident,,133,USA,"1275 N Community Cir, Eagle Mountain, UT 84005",https://epoch.ai/data/data-centers,2026-12-08
 Meta Aiken,,,设施表中未找到（多为在建或新园区）,,,Meta #confident,Meta #confident,,129,USA,"7601 State Hwy 105, Trenton, SC 29847, USA",https://epoch.ai/data/data-centers,2026-12-08
-Google Midlothian,DC005737,9,邮编一致；城市一致；所有者词：google；名称包含,高,1.0,Google #confident,,,103,USA,"3250 Railport Parkway, Midlothian, TX 76065",https://epoch.ai/data/data-centers,2026-12-08
-Google Storey County,DC020577,9,园区名词：storey；所有者词：google；名称完全一致,高,1.0,Google #confident,Google DeepMind #speculative,,161,USA,,https://epoch.ai/data/data-centers,2026-12-08
-Meta Los Lunas,DC003180,13,门牌号一致；邮编一致；城市一致；所有者词：facebook、meta；名称包含,高,1.0,Meta #confident,Meta #confident,,118,USA,"4250 Messenger Lp, Los Lunas, NM 87031",https://epoch.ai/data/data-centers,2026-12-08
+Google Midlothian,DC005739,9,邮编一致；城市一致；所有者词：google；名称包含,高,1.0,Google #confident,,,103,USA,"3250 Railport Parkway, Midlothian, TX 76065",https://epoch.ai/data/data-centers,2026-12-08
+Google Storey County,DC020971,9,园区名词：storey；所有者词：google；名称完全一致,高,1.0,Google #confident,Google DeepMind #speculative,,161,USA,,https://epoch.ai/data/data-centers,2026-12-08
+Meta Los Lunas,DC003181,13,门牌号一致；邮编一致；城市一致；所有者词：facebook、meta；名称包含,高,1.0,Meta #confident,Meta #confident,,118,USA,"4250 Messenger Lp, Los Lunas, NM 87031",https://epoch.ai/data/data-centers,2026-12-08
 Google Lancaster,DC007166,13,门牌号一致；邮编一致；城市一致；所有者词：google；名称包含,高,1.0,Google #confident,,,137,USA,"105 Whiley Rd, Lancaster, OH 43130",https://epoch.ai/data/data-centers,2026-12-08
-Meta-QTS Hillsboro 2,DC020588,11,城市一致；园区名词：qts；所有者词：meta；名称完全一致,高,1.0,Meta #likely,Meta #likely,,180,USA,"4755 NE Huffman St, Hillsboro, OR 97124",https://epoch.ai/data/data-centers,2026-12-08
-Google Waltham Cross,DC007596,9,园区名词：cross、waltham；所有者词：google；名称包含,高,1.0,Google #confident,Google DeepMind #speculative,,88,GBR,"Land at Maxwell's Farm West, Great Cambridge Road, Cheshunt, EN8 8XH",https://epoch.ai/data/data-centers,2026-12-08
-Google Arcola,DC006154,11,邮编一致；城市一致；园区名词：arcola；所有者词：google；名称包含,高,1.0,Google #confident,,,77,USA,"42575 Arcola Blvd, Sterling, VA 20166",https://epoch.ai/data/data-centers,2026-12-08
-VNET Bayin Ulanqab,DC020589,11,城市一致；园区名词：bayin、vnet；所有者词：bytedance；名称包含,高,1.0,ByteDance #speculative,ByteDance #speculative,10 GW Hyperscale 2.0 #confident,221,CHN,"Bayin, Ulanqab, China",https://epoch.ai/data/data-centers,2026-12-08
+Meta-QTS Hillsboro 2,DC020982,11,城市一致；园区名词：qts；所有者词：meta；名称完全一致,高,1.0,Meta #likely,Meta #likely,,180,USA,"4755 NE Huffman St, Hillsboro, OR 97124",https://epoch.ai/data/data-centers,2026-12-08
+Google Waltham Cross,DC007595,9,园区名词：cross、waltham；所有者词：google；名称包含,高,1.0,Google #confident,Google DeepMind #speculative,,88,GBR,"Land at Maxwell's Farm West, Great Cambridge Road, Cheshunt, EN8 8XH",https://epoch.ai/data/data-centers,2026-12-08
+Google Arcola,DC006155,11,邮编一致；城市一致；园区名词：arcola；所有者词：google；名称包含,高,1.0,Google #confident,,,77,USA,"42575 Arcola Blvd, Sterling, VA 20166",https://epoch.ai/data/data-centers,2026-12-08
+VNET Bayin Ulanqab,DC020983,11,城市一致；园区名词：bayin、vnet；所有者词：bytedance；名称包含,高,1.0,ByteDance #speculative,ByteDance #speculative,10 GW Hyperscale 2.0 #confident,221,CHN,"Bayin, Ulanqab, China",https://epoch.ai/data/data-centers,2026-12-08
+Google Papillion,DC007060,9,邮编一致；园区名词：papillion；所有者词：google；名称包含,高,0.3333,Google #confident,Google DeepMind #speculative,,237,USA,"14651-15249 Gold Coast Rd 68138 Papillion Nebraska, USA",https://epoch.ai/data/data-centers,2026-12-08
 Google Papillion,DC007059,9,邮编一致；园区名词：papillion；所有者词：google；名称包含,高,0.3333,Google #confident,Google DeepMind #speculative,,237,USA,"14651-15249 Gold Coast Rd 68138 Papillion Nebraska, USA",https://epoch.ai/data/data-centers,2026-12-08
 Google Papillion,DC007058,9,邮编一致；园区名词：papillion；所有者词：google；名称包含,高,0.3333,Google #confident,Google DeepMind #speculative,,237,USA,"14651-15249 Gold Coast Rd 68138 Papillion Nebraska, USA",https://epoch.ai/data/data-centers,2026-12-08
-Google Papillion,DC007057,9,邮编一致；园区名词：papillion；所有者词：google；名称包含,高,0.3333,Google #confident,Google DeepMind #speculative,,237,USA,"14651-15249 Gold Coast Rd 68138 Papillion Nebraska, USA",https://epoch.ai/data/data-centers,2026-12-08
 Meta Gallatin,DC007246,9,邮编一致；城市一致；所有者词：meta；名称包含,高,0.5,Meta #confident,Meta #confident,,87,USA,"1 Meta Lp, Gallatin, TN 37066",https://epoch.ai/data/data-centers,2026-12-08
 Meta Gallatin,DC007245,9,邮编一致；城市一致；所有者词：meta；名称包含,高,0.5,Meta #confident,Meta #confident,,87,USA,"1 Meta Lp, Gallatin, TN 37066",https://epoch.ai/data/data-centers,2026-12-08
-CoreWeave Ellendale ND,DC005945,8,门牌号一致；邮编一致；城市一致,高,1.0,CoreWeave #confident,OpenAI #speculative,,68,USA,"9685 87th Ave SE, Ellendale, ND 58436",https://epoch.ai/data/data-centers,2026-12-08
+CoreWeave Ellendale ND,DC005946,15,门牌号一致；邮编一致；城市一致；所有者词：coreweave；名称完全一致,高,1.0,CoreWeave #confident,OpenAI #speculative,,68,USA,"9685 87th Ave SE, Ellendale, ND 58436",https://epoch.ai/data/data-centers,2026-12-08
+Meta Sarpy,DC007066,11,邮编一致；城市一致；园区名词：sarpy；所有者词：meta；名称包含,高,0.2,Meta #confident,Meta #confident,,80,USA,"14436-14998 Fairview Rd, Springfield, NE 68059, USA",https://epoch.ai/data/data-centers,2026-12-08
 Meta Sarpy,DC007065,11,邮编一致；城市一致；园区名词：sarpy；所有者词：meta；名称包含,高,0.2,Meta #confident,Meta #confident,,80,USA,"14436-14998 Fairview Rd, Springfield, NE 68059, USA",https://epoch.ai/data/data-centers,2026-12-08
 Meta Sarpy,DC007064,11,邮编一致；城市一致；园区名词：sarpy；所有者词：meta；名称包含,高,0.2,Meta #confident,Meta #confident,,80,USA,"14436-14998 Fairview Rd, Springfield, NE 68059, USA",https://epoch.ai/data/data-centers,2026-12-08
 Meta Sarpy,DC007063,11,邮编一致；城市一致；园区名词：sarpy；所有者词：meta；名称包含,高,0.2,Meta #confident,Meta #confident,,80,USA,"14436-14998 Fairview Rd, Springfield, NE 68059, USA",https://epoch.ai/data/data-centers,2026-12-08
 Meta Sarpy,DC007062,11,邮编一致；城市一致；园区名词：sarpy；所有者词：meta；名称包含,高,0.2,Meta #confident,Meta #confident,,80,USA,"14436-14998 Fairview Rd, Springfield, NE 68059, USA",https://epoch.ai/data/data-centers,2026-12-08
-Meta Sarpy,DC007061,11,邮编一致；城市一致；园区名词：sarpy；所有者词：meta；名称包含,高,0.2,Meta #confident,Meta #confident,,80,USA,"14436-14998 Fairview Rd, Springfield, NE 68059, USA",https://epoch.ai/data/data-centers,2026-12-08
-CoreWeave Chester VA,DC020609,7,城市一致；所有者词：coreweave；名称包含,高,1.0,CoreWeave #confident,OpenAI #speculative,,82,USA,"1401 Meadowville Technology Parkway, Chester, VA",https://epoch.ai/data/data-centers,2026-12-08
-Oracle Batam,DC020610,7,园区名词：batam；所有者词：oracle；名称包含,高,1.0,Oracle #likely,Tencent #speculative,,72,IDN,,https://epoch.ai/data/data-centers,2026-12-08
-AWS Berwick,DC006950,10,门牌号一致；邮编一致；城市一致；所有者词：amazon、aws,高,1.0,Amazon #confident,Anthropic #speculative,Project Rainier #speculative,108,USA,"1125 Electron Ave, Berwick, PA 18603",https://epoch.ai/data/data-centers,2026-12-08
-Huawei Horinger,DC020608,9,城市一致；所有者词：huawei；名称完全一致,高,1.0,Huawei #confident,,,169.9,CHN,"Huawei, Horinger, China",https://epoch.ai/data/data-centers,2026-12-08
-CoreWeave Marble NC,DC020621,4,城市一致；所有者词：coreweave,中,1.0,CoreWeave #confident,OpenAI #speculative,,65,USA,"155 Palmer Ln, Marble, NC 28905",https://epoch.ai/data/data-centers,2026-12-08
-Core42 Lake Mariner,DC006320,12,门牌号一致；邮编一致；城市一致；园区名词：lake、mariner,高,1.0,Core42 #confident,G42 #likely,,58,USA,"7725 Lake Rd, Barker, NY 14012",https://epoch.ai/data/data-centers,2026-12-08
-China Unicom Hohhot,DC020739,7,园区名词：hohhot；所有者词：unicom；名称包含,高,1.0,China Unicom #confident,,,105,CHN,,https://epoch.ai/data/data-centers,2026-12-08
-Microsoft SAT40,DC005867,10,门牌号一致；邮编一致；城市一致；所有者词：microsoft,高,1.0,Microsoft #confident,,,75,USA,"15000 Lambda Drive, San Antonio, TX 78245",https://epoch.ai/data/data-centers,2026-12-08
-STACK Infrastructure NVA02,DC006287,9,邮编一致；园区名词：nva02、stack；名称包含,高,1.0,,,,85,USA,"9590 Hornbaker Rd, Manassas, VA 20109",https://epoch.ai/data/data-centers,2026-12-08
-Microsoft-Nebius New Jersey,DC006995,9,城市一致；园区名词：jersey；所有者词：nebius；名称包含,高,1.0,Nebius #confident,Microsoft #likely,,50,USA,"3963 S Lincoln Ave, Vineland, New Jersey",https://epoch.ai/data/data-centers,2026-12-08
-Huawei Wuhu,DC020605,9,城市一致；所有者词：huawei；名称完全一致,高,1.0,Huawei #confident,,,197,CHN,"Wuhu, China",https://epoch.ai/data/data-centers,2026-12-08
-CoreWeave Norway,DC020638,7,园区名词：norway；所有者词：coreweave；名称包含,高,1.0,CoreWeave #confident,OpenAI #speculative,,42,NOR,"Stølevegen 39, 4715 Øvrebø, Norway",https://epoch.ai/data/data-centers,2026-12-08
-Nebius Mantsala,DC020646,9,园区名词：mantsala；所有者词：nebius；名称完全一致,高,1.0,Nebius #confident,Microsoft #speculative,,75,FIN,,https://epoch.ai/data/data-centers,2026-12-08
-Envision Galaxy Ulanqab,DC020647,7,园区名词：envision、galaxy、ulanqab；名称包含,高,1.0,,,,118,CHN,,https://epoch.ai/data/data-centers,2026-12-08
-Southgate Melbourne,,,设施表中未找到（多为在建或新园区）,,,Firmus #confident,,,41,AUS,,https://epoch.ai/data/data-centers,2026-12-08
-Stream Phoenix,DC006839,13,门牌号一致；城市一致；园区名词：phoenix、stream；名称包含,高,1.0,,,,64,USA,2950 S. Litchfield Road,https://epoch.ai/data/data-centers,2026-12-08
-Microsoft SAT14,DC005884,12,门牌号一致；邮编一致；城市一致；园区名词：sat14；所有者词：microsoft,高,1.0,Microsoft #confident,,,47,USA,"3545 Wiseman Boulevard, San Antonio, TX 78251",https://epoch.ai/data/data-centers,2026-12-08
-Vantage TX1,DC005866,10,门牌号一致；邮编一致；城市一致；园区名词：vantage,高,1.0,,,,32,USA,"14720 Omicron Dr, San Antonio, TX 78245",https://epoch.ai/data/data-centers,2026-12-08
-China Mobile Horinger,DC020776,4,城市一致；所有者词：mobile,中,0.2,China Mobile #confident,,,72,CHN,"Yun Zhan Xi Jie, He Lin Ge Er Xian, Hu He Hao Te Shi, Nei Meng Gu Zi Zhi Qu, China, 010111",https://epoch.ai/data/data-centers,2026-12-08
-China Mobile Horinger,DC020726,4,城市一致；所有者词：mobile,中,0.2,China Mobile #confident,,,72,CHN,"Yun Zhan Xi Jie, He Lin Ge Er Xian, Hu He Hao Te Shi, Nei Meng Gu Zi Zhi Qu, China, 010111",https://epoch.ai/data/data-centers,2026-12-08
-China Mobile Horinger,DC020581,4,城市一致；所有者词：mobile,中,0.2,China Mobile #confident,,,72,CHN,"Yun Zhan Xi Jie, He Lin Ge Er Xian, Hu He Hao Te Shi, Nei Meng Gu Zi Zhi Qu, China, 010111",https://epoch.ai/data/data-centers,2026-12-08
-China Mobile Horinger,DC005679,4,城市一致；所有者词：mobile,中,0.2,China Mobile #confident,,,72,CHN,"Yun Zhan Xi Jie, He Lin Ge Er Xian, Hu He Hao Te Shi, Nei Meng Gu Zi Zhi Qu, China, 010111",https://epoch.ai/data/data-centers,2026-12-08
+CoreWeave Chester VA,DC021003,7,城市一致；所有者词：coreweave；名称包含,高,1.0,CoreWeave #confident,OpenAI #speculative,,82,USA,"1401 Meadowville Technology Parkway, Chester, VA",https://epoch.ai/data/data-centers,2026-12-08
+Oracle Batam,DC022729,9,园区名词：batam；所有者词：oracle；名称完全一致,高,1.0,Oracle #likely,Tencent #speculative,,72,IDN,,https://epoch.ai/data/data-centers,2026-12-08
+AWS Berwick,DC006952,10,门牌号一致；邮编一致；城市一致；所有者词：amazon、aws,高,1.0,Amazon #confident,Anthropic #speculative,Project Rainier #speculative,108,USA,"1125 Electron Ave, Berwick, PA 18603",https://epoch.ai/data/data-centers,2026-12-08
+Huawei Horinger,DC021002,9,城市一致；所有者词：huawei；名称完全一致,高,1.0,Huawei #confident,,,169.9,CHN,"Huawei, Horinger, China",https://epoch.ai/data/data-centers,2026-12-08
+CoreWeave Marble NC,DC022740,15,门牌号一致；邮编一致；城市一致；所有者词：coreweave；名称完全一致,高,1.0,CoreWeave #confident,OpenAI #speculative,,65,USA,"155 Palmer Ln, Marble, NC 28905",https://epoch.ai/data/data-centers,2026-12-08
+Core42 Lake Mariner,DC006321,12,门牌号一致；邮编一致；城市一致；园区名词：lake、mariner,高,1.0,Core42 #confident,G42 #likely,,58,USA,"7725 Lake Rd, Barker, NY 14012",https://epoch.ai/data/data-centers,2026-12-08
+China Unicom Hohhot,DC021133,7,园区名词：hohhot；所有者词：unicom；名称包含,高,1.0,China Unicom #confident,,,105,CHN,,https://epoch.ai/data/data-centers,2026-12-08
+Microsoft SAT40,DC005868,10,门牌号一致；邮编一致；城市一致；所有者词：microsoft,高,1.0,Microsoft #confident,,,75,USA,"15000 Lambda Drive, San Antonio, TX 78245",https://epoch.ai/data/data-centers,2026-12-08
+STACK Infrastructure NVA02,DC006288,9,邮编一致；园区名词：nva02、stack；名称包含,高,1.0,,,,85,USA,"9590 Hornbaker Rd, Manassas, VA 20109",https://epoch.ai/data/data-centers,2026-12-08
+Microsoft-Nebius New Jersey,DC022741,15,门牌号一致；城市一致；园区名词：jersey；所有者词：nebius；名称完全一致,高,1.0,Nebius #confident,Microsoft #likely,,50,USA,"3963 S Lincoln Ave, Vineland, New Jersey",https://epoch.ai/data/data-centers,2026-12-08
+Huawei Wuhu,DC020999,9,城市一致；所有者词：huawei；名称完全一致,高,1.0,Huawei #confident,,,197,CHN,"Wuhu, China",https://epoch.ai/data/data-centers,2026-12-08
+CoreWeave Norway,DC021032,7,园区名词：norway；所有者词：coreweave；名称包含,高,1.0,CoreWeave #confident,OpenAI #speculative,,42,NOR,"Stølevegen 39, 4715 Øvrebø, Norway",https://epoch.ai/data/data-centers,2026-12-08
+Nebius Mantsala,DC021040,9,园区名词：mantsala；所有者词：nebius；名称完全一致,高,1.0,Nebius #confident,Microsoft #speculative,,75,FIN,,https://epoch.ai/data/data-centers,2026-12-08
+Envision Galaxy Ulanqab,DC022743,9,园区名词：envision、galaxy、ulanqab；名称完全一致,高,1.0,,,,118,CHN,,https://epoch.ai/data/data-centers,2026-12-08
+Southgate Melbourne,DC022724,11,园区名词：melbourne、southgate；所有者词：firmus；名称完全一致,高,1.0,Firmus #confident,,,41,AUS,,https://epoch.ai/data/data-centers,2026-12-08
+Stream Phoenix,DC006841,13,门牌号一致；城市一致；园区名词：phoenix、stream；名称包含,高,1.0,,,,64,USA,2950 S. Litchfield Road,https://epoch.ai/data/data-centers,2026-12-08
+Microsoft SAT14,DC005885,12,门牌号一致；邮编一致；城市一致；园区名词：sat14；所有者词：microsoft,高,1.0,Microsoft #confident,,,47,USA,"3545 Wiseman Boulevard, San Antonio, TX 78251",https://epoch.ai/data/data-centers,2026-12-08
+Vantage TX1,DC005867,10,门牌号一致；邮编一致；城市一致；园区名词：vantage,高,1.0,,,,32,USA,"14720 Omicron Dr, San Antonio, TX 78245",https://epoch.ai/data/data-centers,2026-12-08
+China Mobile Horinger,DC021170,4,城市一致；所有者词：mobile,中,0.2,China Mobile #confident,,,72,CHN,"Yun Zhan Xi Jie, He Lin Ge Er Xian, Hu He Hao Te Shi, Nei Meng Gu Zi Zhi Qu, China, 010111",https://epoch.ai/data/data-centers,2026-12-08
+China Mobile Horinger,DC021120,4,城市一致；所有者词：mobile,中,0.2,China Mobile #confident,,,72,CHN,"Yun Zhan Xi Jie, He Lin Ge Er Xian, Hu He Hao Te Shi, Nei Meng Gu Zi Zhi Qu, China, 010111",https://epoch.ai/data/data-centers,2026-12-08
+China Mobile Horinger,DC020975,4,城市一致；所有者词：mobile,中,0.2,China Mobile #confident,,,72,CHN,"Yun Zhan Xi Jie, He Lin Ge Er Xian, Hu He Hao Te Shi, Nei Meng Gu Zi Zhi Qu, China, 010111",https://epoch.ai/data/data-centers,2026-12-08
+China Mobile Horinger,DC005681,4,城市一致；所有者词：mobile,中,0.2,China Mobile #confident,,,72,CHN,"Yun Zhan Xi Jie, He Lin Ge Er Xian, Hu He Hao Te Shi, Nei Meng Gu Zi Zhi Qu, China, 010111",https://epoch.ai/data/data-centers,2026-12-08
 China Mobile Horinger,DC002358,4,城市一致；所有者词：mobile,中,0.2,China Mobile #confident,,,72,CHN,"Yun Zhan Xi Jie, He Lin Ge Er Xian, Hu He Hao Te Shi, Nei Meng Gu Zi Zhi Qu, China, 010111",https://epoch.ai/data/data-centers,2026-12-08
 Mistral Bruyères-le-Châtel,,,设施表中未找到（多为在建或新园区）,,,Mistral AI #likely,Mistral AI #confident,,31,FRA,"2 Rue de la Libération, 91680",https://epoch.ai/data/data-centers,2026-12-08
-CoreWeave Dalton 1 & 2,DC006477,8,门牌号一致；邮编一致；城市一致,高,1.0,CoreWeave #confident,OpenAI #speculative,,28,USA,"2205 Industrial South Rd, Dalton, GA, 30721",https://epoch.ai/data/data-centers,2026-12-08
-Alibaba Zhangbei,DC020673,9,园区名词：zhangbei；所有者词：alibaba；名称完全一致,高,1.0,Alibaba #confident,Alibaba #likely,,169,CHN,"Alibaba Zhangbei Yun Calculation Data Center, Zhangbei County, Zhangjiakou, Hebei, China, 076471",https://epoch.ai/data/data-centers,2026-12-08
-Start Campus Sines Data Campus,DC020674,9,城市一致；园区名词：start；名称完全一致,高,1.0,Nscale #confident,Microsoft #confident,,33,PRT,"Start Campus - Sustainable Data Center Services, Sines, Portugal",https://epoch.ai/data/data-centers,2026-12-08
-xAI QTS Atlanta,DC020712,11,城市一致；园区名词：qts；所有者词：xai；名称完全一致,高,1.0,SpaceXAI #confident,SpaceXAI #confident,,17.32971,USA,"1025 Jefferson Street NW, Atlanta, GA 30318",https://epoch.ai/data/data-centers,2026-12-08
-Nscale Keflavik,DC020730,9,园区名词：keflavik；所有者词：nscale；名称完全一致,高,1.0,Nscale #confident,,,5.11,ISL,"Valhallarbraut 868, 262 Reykjanesbær, Iceland",https://epoch.ai/data/data-centers,2026-12-08
-Anthropic Abernathy,DC007927,5,城市一致；名称包含,高,1.0,AI XPV Platform #confident,Anthropic #likely,,0,USA,"1414 Farm to Market Rd 54, Abernathy, TX 79311",https://epoch.ai/data/data-centers,2026-12-08
-Anthropic Barber Lake,DC020612,6,园区名词：barber、lake；所有者词：cipher、mining,高,0.3333,Cipher Mining #confident,Anthropic #confident,,0,USA,,https://epoch.ai/data/data-centers,2026-12-08
-Anthropic Barber Lake,DC019506,6,园区名词：barber、lake；所有者词：cipher,高,0.3333,Cipher Mining #confident,Anthropic #confident,,0,USA,,https://epoch.ai/data/data-centers,2026-12-08
-Anthropic Barber Lake,DC005793,6,园区名词：barber、lake；所有者词：cipher、mining,高,0.3333,Cipher Mining #confident,Anthropic #confident,,0,USA,,https://epoch.ai/data/data-centers,2026-12-08
-Anthropic River Bend,DC020590,6,城市一致；园区名词：bend、river,中,1.0,AI XPV Platform #confident,Anthropic #confident,,0,USA,"PM7P+P3, St. Francisville, LA 70775",https://epoch.ai/data/data-centers,2026-12-08
-CoreWeave Lancaster Greenfield site,DC006954,11,门牌号一致；城市一致；所有者词：coreweave；名称包含,高,1.0,CoreWeave #confident,OpenAI #speculative,,0,USA,"216 Greenfield Rd, Lancaster, PA",https://epoch.ai/data/data-centers,2026-12-08
-CoreWeave Muskogee OK,DC020669,4,城市一致；所有者词：coreweave,中,1.0,CoreWeave #confident,OpenAI #speculative,,0,USA,"1525 W 43rd St S, Muskogee, OK 74401, USA",https://epoch.ai/data/data-centers,2026-12-08
-Crusoe Abilene Expansion,DC005906,13,门牌号一致；邮编一致；城市一致；园区名词：crusoe；名称包含,高,0.5,Microsoft #confident,Microsoft #likely,,0,USA,"5502 Spinks Rd, Abilene, TX 79601",https://epoch.ai/data/data-centers,2026-12-08
-Crusoe Abilene Expansion,DC005904,13,门牌号一致；邮编一致；城市一致；园区名词：crusoe；名称包含,高,0.5,Microsoft #confident,Microsoft #likely,,0,USA,"5502 Spinks Rd, Abilene, TX 79601",https://epoch.ai/data/data-centers,2026-12-08
+CoreWeave Dalton 1 & 2,DC022739,15,门牌号一致；邮编一致；城市一致；所有者词：coreweave；名称完全一致,高,1.0,CoreWeave #confident,OpenAI #speculative,,28,USA,"2205 Industrial South Rd, Dalton, GA, 30721",https://epoch.ai/data/data-centers,2026-12-08
+Alibaba Zhangbei,DC021067,9,园区名词：zhangbei；所有者词：alibaba；名称完全一致,高,1.0,Alibaba #confident,Alibaba #likely,,169,CHN,"Alibaba Zhangbei Yun Calculation Data Center, Zhangbei County, Zhangjiakou, Hebei, China, 076471",https://epoch.ai/data/data-centers,2026-12-08
+Start Campus Sines Data Campus,DC021068,9,城市一致；园区名词：start；名称完全一致,高,1.0,Nscale #confident,Microsoft #confident,,33,PRT,"Start Campus - Sustainable Data Center Services, Sines, Portugal",https://epoch.ai/data/data-centers,2026-12-08
+xAI QTS Atlanta,DC021106,11,城市一致；园区名词：qts；所有者词：xai；名称完全一致,高,1.0,SpaceXAI #confident,SpaceXAI #confident,,17.32971,USA,"1025 Jefferson Street NW, Atlanta, GA 30318",https://epoch.ai/data/data-centers,2026-12-08
+Nscale Keflavik,DC021124,9,园区名词：keflavik；所有者词：nscale；名称完全一致,高,1.0,Nscale #confident,,,5.11,ISL,"Valhallarbraut 868, 262 Reykjanesbær, Iceland",https://epoch.ai/data/data-centers,2026-12-08
+Anthropic Abernathy,DC007926,5,城市一致；名称包含,高,1.0,AI XPV Platform #confident,Anthropic #likely,,0,USA,"1414 Farm to Market Rd 54, Abernathy, TX 79311",https://epoch.ai/data/data-centers,2026-12-08
+Anthropic Barber Lake,DC022733,11,园区名词：barber、lake；所有者词：cipher、mining；名称完全一致,高,1.0,Cipher Mining #confident,Anthropic #confident,,0,USA,,https://epoch.ai/data/data-centers,2026-12-08
+Anthropic River Bend,DC020984,6,城市一致；园区名词：bend、river,中,1.0,AI XPV Platform #confident,Anthropic #confident,,0,USA,"PM7P+P3, St. Francisville, LA 70775",https://epoch.ai/data/data-centers,2026-12-08
+CoreWeave Lancaster Greenfield site,DC006956,11,门牌号一致；城市一致；所有者词：coreweave；名称包含,高,1.0,CoreWeave #confident,OpenAI #speculative,,0,USA,"216 Greenfield Rd, Lancaster, PA",https://epoch.ai/data/data-centers,2026-12-08
+CoreWeave Muskogee OK,DC022735,15,门牌号一致；邮编一致；城市一致；所有者词：coreweave；名称完全一致,高,1.0,CoreWeave #confident,OpenAI #speculative,,0,USA,"1525 W 43rd St S, Muskogee, OK 74401, USA",https://epoch.ai/data/data-centers,2026-12-08
+Crusoe Abilene Expansion,DC005905,17,门牌号一致；邮编一致；城市一致；园区名词：crusoe；所有者词：microsoft；名称完全一致,高,1.0,Microsoft #confident,Microsoft #likely,,0,USA,"5502 Spinks Rd, Abilene, TX 79601",https://epoch.ai/data/data-centers,2026-12-08
 EcoDataCenter 2,,,设施表中未找到（多为在建或新园区）,,,Mistral AI #confident,Mistral AI #confident,,0,SWE,"Kvarnsvedsvägen 420, 784 66 Borlänge, Sweden",https://epoch.ai/data/data-centers,2026-12-08
-Goodnight,DC005801,10,门牌号一致；邮编一致；城市一致；园区名词：goodnight,高,1.0,Google #speculative,Google DeepMind #speculative,,0,USA,"10001 Lima Rd, Claude, TX 79019",https://epoch.ai/data/data-centers,2026-12-08
-Google Cedar Rapids,DC020541,9,园区名词：cedar、rapids；所有者词：google；名称包含,高,0.5,Google #confident,Google DeepMind #speculative,,0,USA,"5800 EDGEWOOD RD SW CEDAR RAPIDS, IA 52404",https://epoch.ai/data/data-centers,2026-12-08
-Google Cedar Rapids,DC007757,9,园区名词：cedar、rapids；所有者词：google；名称包含,高,0.5,Google #confident,Google DeepMind #speculative,,0,USA,"5800 EDGEWOOD RD SW CEDAR RAPIDS, IA 52404",https://epoch.ai/data/data-centers,2026-12-08
+Goodnight,DC005803,10,门牌号一致；邮编一致；城市一致；园区名词：goodnight,高,1.0,Google #speculative,Google DeepMind #speculative,,0,USA,"10001 Lima Rd, Claude, TX 79019",https://epoch.ai/data/data-centers,2026-12-08
+Google Cedar Rapids,DC020935,9,园区名词：cedar、rapids；所有者词：google；名称包含,高,0.5,Google #confident,Google DeepMind #speculative,,0,USA,"5800 EDGEWOOD RD SW CEDAR RAPIDS, IA 52404",https://epoch.ai/data/data-centers,2026-12-08
+Google Cedar Rapids,DC007756,9,园区名词：cedar、rapids；所有者词：google；名称包含,高,0.5,Google #confident,Google DeepMind #speculative,,0,USA,"5800 EDGEWOOD RD SW CEDAR RAPIDS, IA 52404",https://epoch.ai/data/data-centers,2026-12-08
 Meta Bowling Green,DC007207,9,邮编一致；城市一致；所有者词：meta；名称包含,高,1.0,Meta #confident,Meta #confident,,0,USA,"12356 Middleton Pike, Bowling Green, OH 43402",https://epoch.ai/data/data-centers,2026-12-08
-Meta Hyperion,DC019995,9,园区名词：hyperion；所有者词：meta；名称完全一致,高,1.0,Meta #confident,Meta #confident,Hyperion #confident,0,USA,"Holly Ridge, LA 71269",https://epoch.ai/data/data-centers,2026-12-08
-Microsoft Narvik Norway,DC020801,7,园区名词：narvik、norway；名称包含,高,1.0,Nscale #likely,Microsoft #likely,,0,NOR,,https://epoch.ai/data/data-centers,2026-12-08
-OpenAI Stargate Lordstown,DC020516,7,园区名词：lordstown；所有者词：softbank；名称包含,高,0.5,Softbank #confident,OpenAI #confident,Stargate #confident,0,USA,"2300 Hallock Young Rd, Warren, OH 44481",https://epoch.ai/data/data-centers,2026-12-08
-OpenAI Stargate Lordstown,DC020343,7,园区名词：lordstown；所有者词：softbank；名称包含,高,0.5,Softbank #confident,OpenAI #confident,Stargate #confident,0,USA,"2300 Hallock Young Rd, Warren, OH 44481",https://epoch.ai/data/data-centers,2026-12-08
-OpenAI Stargate Michigan,DC007689,5,园区名词：michigan；名称包含,高,1.0,Oracle #confident,OpenAI #confident,Stargate #confident,0,USA,,https://epoch.ai/data/data-centers,2026-12-08
-OpenAI Stargate Milam,DC020517,7,园区名词：milam；所有者词：softbank；名称包含,高,0.5,Softbank #confident,OpenAI #confident,Stargate #confident,0,USA,,https://epoch.ai/data/data-centers,2026-12-08
-OpenAI Stargate Milam,DC020344,7,园区名词：milam；所有者词：softbank；名称包含,高,0.5,Softbank #confident,OpenAI #confident,Stargate #confident,0,USA,,https://epoch.ai/data/data-centers,2026-12-08
-OpenAI Stargate New Mexico,,,设施表中未找到（多为在建或新园区）,,,Oracle #confident,OpenAI #confident,Stargate #confident,0,USA,,https://epoch.ai/data/data-centers,2026-12-08
-OpenAI Stargate Shackelford,DC020514,7,园区名词：shackelford；所有者词：oracle；名称包含,高,1.0,Oracle #confident,OpenAI #confident,Stargate #confident,0,USA,"175 Private Road 1604, Abilene, TX 79601, Shackelford County",https://epoch.ai/data/data-centers,2026-12-08
+Meta Hyperion,DC020390,9,园区名词：hyperion；所有者词：meta；名称完全一致,高,1.0,Meta #confident,Meta #confident,Hyperion #confident,0,USA,"Holly Ridge, LA 71269",https://epoch.ai/data/data-centers,2026-12-08
+Microsoft Narvik Norway,DC022745,11,园区名词：narvik、norway；所有者词：nscale；名称完全一致,高,1.0,Nscale #likely,Microsoft #likely,,0,NOR,,https://epoch.ai/data/data-centers,2026-12-08
+OpenAI Stargate Lordstown,DC022738,17,门牌号一致；邮编一致；城市一致；园区名词：lordstown；所有者词：softbank；名称完全一致,高,1.0,Softbank #confident,OpenAI #confident,Stargate #confident,0,USA,"2300 Hallock Young Rd, Warren, OH 44481",https://epoch.ai/data/data-centers,2026-12-08
+OpenAI Stargate Michigan,DC007688,5,园区名词：michigan；名称包含,高,1.0,Oracle #confident,OpenAI #confident,Stargate #confident,0,USA,,https://epoch.ai/data/data-centers,2026-12-08
+OpenAI Stargate Milam,DC022737,9,园区名词：milam；所有者词：softbank；名称完全一致,高,1.0,Softbank #confident,OpenAI #confident,Stargate #confident,0,USA,,https://epoch.ai/data/data-centers,2026-12-08
+OpenAI Stargate New Mexico,DC022731,9,园区名词：mexico；所有者词：oracle；名称完全一致,高,1.0,Oracle #confident,OpenAI #confident,Stargate #confident,0,USA,,https://epoch.ai/data/data-centers,2026-12-08
+OpenAI Stargate Shackelford,DC022734,17,门牌号一致；邮编一致；城市一致；园区名词：shackelford；所有者词：oracle；名称完全一致,高,1.0,Oracle #confident,OpenAI #confident,Stargate #confident,0,USA,"175 Private Road 1604, Abilene, TX 79601, Shackelford County",https://epoch.ai/data/data-centers,2026-12-08
 OpenAI Stargate Wisconsin,,,设施表中未找到（多为在建或新园区）,,,Oracle #confident,OpenAI #confident,Stargate #confident,0,USA,,https://epoch.ai/data/data-centers,2026-12-08
-QTS Cedar Rapids,DC020537,9,园区名词：cedar、qts、rapids；所有者词：meta；名称包含,高,1.0,Meta #speculative,Meta #speculative,,0,USA,"6200 76th Ave SW, Fairfax, IA 52228",https://epoch.ai/data/data-centers,2026-12-08
-QTS Eagle Mountain,DC008754,9,城市一致；园区名词：qts；名称完全一致,高,1.0,Meta #speculative,Meta #speculative,,0,USA,"652 E Hyperscale Way, Eagle Mountain, UT 84013",https://epoch.ai/data/data-centers,2026-12-08
+QTS Cedar Rapids,DC022744,19,门牌号一致；邮编一致；城市一致；园区名词：cedar、qts、rapids；所有者词：meta；名称完全一致,高,1.0,Meta #speculative,Meta #speculative,,0,USA,"6200 76th Ave SW, Fairfax, IA 52228",https://epoch.ai/data/data-centers,2026-12-08
+QTS Eagle Mountain,DC022730,17,门牌号一致；邮编一致；城市一致；园区名词：qts；所有者词：meta；名称完全一致,高,1.0,Meta #speculative,Meta #speculative,,0,USA,"652 E Hyperscale Way, Eagle Mountain, UT 84013",https://epoch.ai/data/data-centers,2026-12-08

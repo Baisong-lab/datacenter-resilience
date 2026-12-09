@@ -1,0 +1,72 @@
+country_iso3,country,reported_facilities,main,total_data_centers,ratio
+USA,United States,3960,8012,5426.0,2.02
+GBR,United Kingdom,498,1053,523.0,2.11
+DEU,Germany,470,787,529.0,1.67
+CHN,China,365,1761,449.0,4.82
+FRA,France,335,746,322.0,2.23
+CAN,Canada,285,481,336.0,1.69
+IND,India,275,617,99.0,2.24
+AUS,Australia,268,442,314.0,1.65
+JPN,Japan,249,453,222.0,1.82
+ITA,Italy,206,309,168.0,1.5
+BRA,Brazil,198,639,196.0,3.23
+ESP,Spain,189,285,143.0,1.51
+NLD,Netherlands,186,405,298.0,2.18
+IDN,Indonesia,184,336,84.0,1.83
+RUS,Russia,178,264,251.0,1.48
+IRL,Ireland,128,214,80.0,1.67
+CHE,Switzerland,113,195,121.0,1.73
+SWE,Sweden,110,192,95.0,1.75
+MYS,Malaysia,109,172,34.0,1.58
+POL,Poland,97,178,144.0,1.84
+USA,United States,4088,8012,5426.0,1.96
+DEU,Germany,507,787,529.0,1.55
+GBR,United Kingdom,506,1053,523.0,2.08
+CHN,China,369,1761,449.0,4.77
+FRA,France,346,746,322.0,2.16
+CAN,Canada,286,481,336.0,1.68
+IND,India,278,617,99.0,2.22
+AUS,Australia,270,442,314.0,1.64
+JPN,Japan,255,453,222.0,1.78
+ITA,Italy,216,309,168.0,1.43
+BRA,Brazil,204,639,196.0,3.13
+ESP,Spain,195,285,143.0,1.46
+NLD,Netherlands,187,405,298.0,2.17
+IDN,Indonesia,185,336,84.0,1.82
+RUS,Russia,181,264,251.0,1.46
+IRL,Ireland,127,214,80.0,1.69
+CHE,Switzerland,114,195,121.0,1.71
+SWE,Sweden,110,192,95.0,1.75
+FIN,Finland,105,99,25.0,0.94
+POL,Poland,99,178,144.0,1.8
+NOR,Norway,92,115,26.0,1.25
+DNK,Denmark,82,89,42.0,1.09
+TUR,Turkiye,76,111,,1.46
+MEX,Mexico,64,172,173.0,2.69
+ROU,Romania,63,86,60.0,1.37
+AUT,Austria,53,109,68.0,2.06
+BEL,Belgium,48,109,32.0,2.27
+PRT,Portugal,45,69,10.0,1.53
+UKR,Ukraine,37,77,55.0,2.08
+BGR,Bulgaria,31,84,27.0,2.71
+CZE,Czechia,26,62,36.0,2.38
+GRC,Greece,26,38,15.0,1.46
+LVA,Latvia,24,33,25.0,1.38
+LTU,Lithuania,20,24,20.0,1.2
+SVN,Slovenia,20,18,21.0,0.9
+CYP,Cyprus,18,30,2.0,1.67
+HUN,Hungary,17,25,19.0,1.47
+LUX,Luxembourg,16,32,16.0,2.0
+HRV,Croatia,16,15,18.0,0.94
+SVK,Slovakia,13,21,13.0,1.62
+SRB,Serbia,13,16,13.0,1.23
+EST,Estonia,12,20,12.0,1.67
+ISL,Iceland,12,32,3.0,2.67
+MLT,Malta,12,9,3.0,0.75
+MKD,North Macedonia,7,8,5.0,1.14
+MDA,Moldova,6,7,7.0,1.17
+GEO,Georgia,4,13,8.0,3.25
+BIH,Bosnia and Herzegovina,4,6,2.0,1.5
+MCO,Monaco,3,1,3.0,0.33
+AZE,Azerbaijan,3,10,3.0,3.33
+BLR,Belarus,2,7,6.0,3.5

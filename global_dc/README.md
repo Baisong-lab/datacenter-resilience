@@ -211,3 +211,8 @@ AI 园区匹配：同国家内按门牌号、邮编、城市、园区名关键�
 - 地理编码后重跑（2026-12-08 晚）：重新取了 Overture 轮廓（17,470 个设施点周围 17.8 万栋），补上 8,010 条（高 2,771、中 1,894、低 3,345），面积覆盖率（含估算）55.4%。地址编码坐标不算高精度，所以新增的多为“低”。
 - 校验：已有 DCWMap 白空间面积的 810 个设施，轮廓占地/白空间比值在 0.5–5 倍之间的比例：高 66%、中 68%、低 51%（中位数 1.8、1.5、0.9）。比值偏离不一定是匹配错，也可能是多层楼或园区。另有 2,924 个设施本来就是 OSM 轮廓坐标，估算面积与原面积 99% 一致，这只说明程序没错，不能当作准确率。
 - 注意：面积是占地面积，不是总建筑面积，也不是白空间；多层楼的机房面积可能大于占地。共用一栋楼的多个设施（如电信楼里的多个机房）面积是整栋楼，`note` 列已标出。低置信度的记录建议只作参考。
+
+## 新来源（2026-12-09）：OSM 2026-09 导出与 OpenGridWorks
+- **OSM 2026-09 导出**（`raw/osm_extract_2026-09/`，用户提供）：4,802 条中 3,877 条已在旧 OSM 快照里，只补字段；925 个新编号经 `scripts/osm_extract_clean.py` 清洗（剔除 Akshaya/公共服务中心、培训、商店、机柜等非数据中心，以及无名称无运营商的点），保留 817 个。`build.py` 2b 步合并。新增列：`building_levels`、`height_m`、`osm_start_date`、`osm_facility_kind`、`operator_wikidata`；`osm_facility_kind=hyperscale` 且无其他类型依据的设施标为“云计算相关”。
+- **OpenGridWorks**（`raw/opengridworks_2026-12-09/`，用户持书面许可）：`build.py` 8h 步（在 DCWMap 之前，让 IT 负载 MW 优先）。ORNAQ 欧洲数据中心补 IT/总电力 MW（`capacity_type` 注明口径）、PUE、设施/白空间面积、用地、状态、类型；Epoch AI 园区补当前/规划 IT MW、状态，类型标为 AI 相关；Megaprojects 只有坐标，名称记为 “Datacenter Megaproject (OpenGridWorks)”。重新导出可用 `scripts/ogw_export_snippet.js`（在浏览器控制台运行）。
+- 用户给的 Book1.xlsx 是国家级汇总（无设施级数据），未并入；评估见 `source_scan_2026-12-09/`。
