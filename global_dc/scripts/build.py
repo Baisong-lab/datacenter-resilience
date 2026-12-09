@@ -242,7 +242,8 @@ FIELDS = ["dc_id", "name", "operator", "operator_raw", "address", "city", "admin
           "pue", "pue_source",
           "operator_category", "postcode",
           "climate_temp_c", "climate_precip_mm", "elevation_m", "climate_zone", "climate_source",
-          "dedup_note", "sources", "source_ids"]
+          "dedup_note", "sources", "source_ids",
+          "building_levels", "height_m", "osm_start_date", "osm_facility_kind", "operator_wikidata"]
 recs = []
 
 
@@ -465,6 +466,60 @@ def osm_fields(r, it):
 
 
 merge_source(osm_items, "OSM", osm_fields)
+
+# ---------------------------------------------------------------- 2b. OSM 2026-09 导出（用户提供的“世界数据中心数据集2.zip”，ODbL）
+# 先由 scripts/osm_extract_clean.py 清洗（keep 列）。旧快照已有的编号只补字段；新编号按“匹配补字段，匹配不到则新增”。
+# 补充字段：楼层数、高度、建成日期、OSM 设施类别（hyperscale 等）、运营商 Wikidata 编号。
+OSMX = os.path.join(RAW, "osm_extract_2026-09", "data_centers_clean.csv")
+if os.path.exists(OSMX):
+    by_osm = {}
+    for r in recs:
+        for t in r["source_ids"]:
+            if t.startswith("OSM:"):
+                by_osm[t[4:]] = r
+
+    def osmx_extra(r, x):
+        for f, v in (("building_levels", x["building_levels"]), ("height_m", x["height_m"]),
+                     ("osm_start_date", x["start_date"]), ("operator_wikidata", x["operator_wikidata"]),
+                     ("osm_facility_kind", "" if x["facility_kind"] == "unclassified" else x["facility_kind"])):
+            if v and not r[f]:
+                r[f] = v
+        if not r["city"] and x["city"]:
+            r["city"] = x["city"]
+        if not r["postcode"] and x["postcode"]:
+            r["postcode"] = x["postcode"]
+        if not r["admin1"] and x["state"]:
+            r["admin1"] = x["state"]
+
+    osmx_items = []
+    for x in csv.DictReader(open(OSMX, encoding="utf-8")):
+        if x["keep"] != "1":
+            stats["OSM2026 清洗剔除"] += 1
+            continue
+        key = f"{x['osm_type']}/{x['osm_id']}"
+        if x["is_new_id"] == "0":
+            if key in by_osm:
+                osmx_extra(by_osm[key], x)
+                stats["OSM2026 旧编号补字段"] += 1
+            continue
+        lat, lon = to_f(x["latitude"]), to_f(x["longitude"])
+        approx = "approximate" in (x["name"] or "").lower()
+        osmx_items.append(dict(name=x["name"] or x["name_en"], operator=x["operator"] or x["owner"],
+                               address=" ".join(filter(None, [x["street"]])), city=x["city"], admin1=x["state"],
+                               postcode=x["postcode"], lat=lat, lon=lon, iso=x["country_iso3"] or iso3_from_point(lat, lon),
+                               osm=key, x=x, area=to_f(x["footprint_area_m2"]),
+                               prec="近似" if approx else ("建筑轮廓" if x["osm_type"] != "node" else "建筑级")))
+
+    def osmx_fields(r, it):
+        put_coords(r, it, "OSM", it["prec"])
+        if not r["country_iso3"]:
+            r["country_iso3"] = it["iso"]
+        if it["area"] and "building" in it["x"]["tagging_scheme"]:
+            setf(r, "building_area_m2", round(it["area"]), "OSM:" + it["osm"], {"building_area_type": "建筑占地（轮廓）"})
+        setf(r, "status", "运营中", "OSM（已建成并被测绘，推定）")
+        osmx_extra(r, it["x"])
+
+    merge_source(osmx_items, "OSM", osmx_fields)
 
 # ---------------------------------------------------------------- 3. PeeringDB 设施
 pdb = J("peeringdb_fac.json")
@@ -709,6 +764,94 @@ if os.path.exists(cl_path):
         r["climate_source"] = "SciData_CN2024:" + row["Object-ID"]
         stats["SciData 中国 气候字段补充"] += 1
 
+# ---------------------------------------------------------------- 8h. OpenGridWorks 数据中心图层（2026-12-09，用户持书面许可）
+# 由内置浏览器读取 opengridworks.com 地图已加载的图层要素导出（scripts/ogw_export_snippet.js 同法）。三个图层：
+#   ORNAQ 欧洲数据中心（1,093：运营商、状态、IT/总电力 MW、PUE、面积、用地、类型）
+#   Epoch AI 园区（96，CC BY 4.0：当前/规划 IT MW、owner、users）
+#   OpenGridWorks Megaprojects（349，只有坐标）
+# 放在 DCWMap 之前，使 ORNAQ 的 IT 负载 MW 优先于 DCWMap 的总电力。
+OGW = os.path.join(RAW, "opengridworks_2026-12-09")
+if os.path.isdir(OGW):
+    def _rows(f):
+        return list(csv.DictReader(open(os.path.join(OGW, f), encoding="utf-8-sig")))
+
+    ORNAQ_TYPE = {"hyperscaler": "云计算相关", "ai_neocloud": "AI相关"}
+    ORNAQ_BASIS = {"it": "IT 负载", "white": "白空间电力（ORNAQ 口径）", "gross": "总电力（ORNAQ 口径）",
+                   "gross_derived": "总电力推算（ORNAQ 口径）", "grid": "电网接入容量（ORNAQ 口径）",
+                   "buildings": "建筑合计（ORNAQ 口径）", "design": "设计容量（ORNAQ 口径）",
+                   "design_floor": "设计容量（ORNAQ 口径）", "unknown": "口径未注明（ORNAQ）"}
+    orn_items = []
+    for x in _rows("ogw_ornaq_europe_2026-11-25.csv"):
+        lat, lon = to_f(x["_lat"]), to_f(x["_lon"])
+        orn_items.append(dict(name=x["name"], operator=x["reported_operator"] or x["operator"], address=x["address"],
+                              iso=iso3(x["country"]) or (iso3_from_point(lat, lon) if lat is not None else ""),
+                              lat=lat, lon=lon, sid=x["id"], x=x,
+                              prec="建筑级" if x["coordinate_precision"] in ("address", "exact", "building") else "近似"))
+
+    def orn_fields(r, x_it):
+        x, src = x_it["x"], f"ORNAQ(OGW):{x_it['sid']}"
+        put_coords(r, x_it, "ORNAQ", x_it["prec"])
+        if fnum(x["published_mw"]):
+            setf(r, "it_capacity_mw", fnum(x["published_mw"]), src, {"capacity_type": ORNAQ_BASIS.get(x["display_basis"], "口径未注明（ORNAQ）")})
+        elif fnum(x["it_design_mw"]):
+            setf(r, "it_capacity_mw", fnum(x["it_design_mw"]), src, {"capacity_type": "IT 负载"})
+        elif fnum(x["estimated_capacity_mw"]):
+            setf(r, "it_capacity_mw", fnum(x["estimated_capacity_mw"]), src, {"capacity_type": "估算（ORNAQ：" + (x["estimate_method"] or "") + "）"})
+        if fnum(x["pue"]):
+            setf(r, "pue", fnum(x["pue"]), src)
+        if fnum(x["space_m2"]):
+            setf(r, "building_area_m2", fnum(x["space_m2"]), src, {"building_area_type": "设施面积（ORNAQ）"})
+        elif fnum(x["it_space_m2"]):
+            setf(r, "building_area_m2", fnum(x["it_space_m2"]), src, {"building_area_type": "白空间（IT 面积，ORNAQ）"})
+        if fnum(x["land_ha"]):
+            setf(r, "land_area_m2", round(fnum(x["land_ha"]) * 10000), src)
+        st = {"operational": "运营中", "partially_operational": "部分运营"}.get(x["status"])
+        if st:
+            setf(r, "status", st, src)
+        ft = ORNAQ_TYPE.get(x["facility_type"]) or ("AI相关" if x["ai_facility"] == "true" else "")
+        if ft and not r["facility_type"]:
+            r["facility_type"], r["facility_type_basis"] = ft, f"ORNAQ facility_type={x['facility_type']}"
+        r["sources"].add("ORNAQ")
+
+    merge_source(orn_items, "ORNAQ", orn_fields)
+
+    ep_items = []
+    for x in _rows("ogw_epoch_2026-11-25.csv"):
+        lat, lon = to_f(x["_lat"]), to_f(x["_lon"])
+        ep_items.append(dict(name=x["title"] or x["epoch_handle"], operator=x["owner"], address=x["address"], city=x["city"],
+                             admin1=x["state_province"], iso=iso3(x["country"]) or (iso3_from_point(lat, lon) if lat is not None else ""),
+                             lat=lat, lon=lon, sid=x["epoch_handle"], x=x))
+
+    def ep_fields(r, it):
+        x, src = it["x"], f"Epoch(OGW):{it['sid']}"
+        put_coords(r, it, "Epoch", "建筑级")
+        cur, plan = fnum(x["current_power_mw"]), fnum(x["planned_power_mw"])
+        if cur:
+            setf(r, "it_capacity_mw", cur, src, {"capacity_type": "IT 负载"})
+        elif plan:
+            setf(r, "it_capacity_mw", plan, src, {"capacity_type": "规划 IT 负载（Epoch）"})
+        setf(r, "status", "运营中" if cur else "在建/规划中", src + "（当前 IT 电力推定）")
+        if not r["facility_type"] or r["facility_type_basis"].startswith("默认"):
+            r["facility_type"], r["facility_type_basis"] = "AI相关", "Epoch AI Data Centers"
+        r["sources"].add("Epoch")
+
+    merge_source(ep_items, "Epoch", ep_fields)
+
+    mg_items = []
+    for x in _rows("ogw_megaprojects_2026-05-04.csv"):
+        lat, lon = to_f(x["_lat"]), to_f(x["_lon"])
+        if lat is None:
+            continue
+        mg_items.append(dict(name="", operator="", iso=iso3_from_point(lat, lon), lat=lat, lon=lon, sid=x["entry_id"]))
+
+    def mg_fields(r, it):
+        put_coords(r, it, "OGW_Mega", "近似")
+        if not r["name"]:
+            r["name"] = "Datacenter Megaproject (OpenGridWorks)"
+        r["sources"].add("OGW_Mega")
+
+    merge_source(mg_items, "OGW_Mega", mg_fields)
+
 # ---------------------------------------------------------------- 8e. Data Centers World Map（map.datacente.rs，DCWMap/ColoResearch）
 # 2026-12-07 经用户电脑从地图公开接口 /api/geo/world 下载一次（用户决定采集并自担风险；站点条款链接失效，无法核实）。
 # 字段：名称、公司、国家、坐标、gross_max_power（kW，总电力）、m2（白空间）、投产时间、IXP/网络/云/CDN/光纤列表、认证。
@@ -878,7 +1021,7 @@ for r, k, q, why in geo_cand:
 # 合并时保留全部 source_ids 与各字段 *_source 溯源。
 ER_AUTO, ER_REVIEW = 5.0, 3.0
 PRECISE = ("建筑轮廓", "建筑级")
-CURATED = {"OSM", "SciData_CN2024", "PeeringDB", "ComputeAtlas", "DCWMap", "DCM"}  # 这些来源内部各条记录本身就是不同设施
+CURATED = {"OSM", "SciData_CN2024", "PeeringDB", "ComputeAtlas", "DCWMap", "DCM", "ORNAQ", "OGW_Mega"}  # 这些来源内部各条记录本身就是不同设施
 STREET_WORDS = {"street", "st", "road", "rd", "avenue", "ave", "av", "drive", "dr", "lane", "ln", "way", "boulevard", "blvd",
                 "place", "pl", "court", "ct", "parkway", "pkwy", "highway", "hwy", "close", "strasse", "straße", "str",
                 "weg", "allee", "platz", "ring", "rue", "via", "calle", "avenida", "rua", "chemin", "boulevard", "unit",
@@ -1393,6 +1536,8 @@ for r in recs:
         r["facility_type"], r["facility_type_basis"] = "AI相关", "规则：AI 运营商或名称关键词"
     elif r["operator"] in CLOUD_OPS:
         r["facility_type"], r["facility_type_basis"] = "云计算相关", "规则：云厂商自建/租用"
+    elif r["osm_facility_kind"] == "hyperscale":
+        r["facility_type"], r["facility_type_basis"] = "云计算相关", "OSM facility_kind=hyperscale"
     else:
         r["facility_type"], r["facility_type_basis"] = "普通数据中心", "默认（托管/企业/电信等）"
     if not r["status"]:

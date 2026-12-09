@@ -77,6 +77,7 @@ USA|2401 walsh street santa clara united states,2401 Walsh Street Santa Clara Un
 USA|2403 walsh street santa clara united states,2403 Walsh Street Santa Clara United States,USA,US,2403 Walsh Street Santa Clara United States,Walsh,,2403,城市中心点→门牌,1
 AUS|247 pulteney street 5000 adelaide australia,247 Pulteney Street 5000 Adelaide Australia,AUS,AU,247 Pulteney Street 5000 Adelaide Australia,Adelaide,,5000,城市中心点→门牌,1
 "USA|250 williams st nw 30303 atlanta usa, georgia, united states","250 Williams St NW 30303 Atlanta USA, Georgia, United States",USA,US,250 Williams St NW 30303 Atlanta USA,Atlanta,Georgia,30303,城市中心点→门牌,1
+"USA|williams st nw 250 30303 atlanta united states, georgia","Williams St NW 250 30303 Atlanta United States, Georgia",USA,US,Williams St NW 250 30303 Atlanta United States,Atlanta,Georgia,30303,城市中心点→门牌,1
 SGP|29a international parkway 609923 singapore singapore,29A International Parkway 609923 Singapore Singapore,SGP,SG,29A International Parkway 609923 Singapore Singapore,Singapore,,609923,城市中心点→门牌,1
 "NLD|falcon drive 3, harbor view corporate park sint maarten netherlands antilles","Falcon Drive 3, Harbor View Corporate Park Sint Maarten Netherlands Antilles",NLD,NL,"Falcon Drive 3, Harbor View Corporate Park Sint Maarten Netherlands Antilles",Antilles,,,无坐标,1
 GBR|3 waxlow road nw10 7nu london united kingdom,3 Waxlow Road NW10 7NU London United Kingdom,GBR,GB,3 Waxlow Road NW10 7NU London United Kingdom,London,,,城市中心点→门牌,1
@@ -147,7 +148,6 @@ SGP|6 changi s ln 486400 singapore singapore,6 Changi S Ln 486400 Singapore Sing
 "USA|6606 lyndon b johnson fwy 75240 dallas usa, texas, united states","6606 Lyndon B Johnson Fwy 75240 Dallas USA, Texas, United States",USA,US,6606 Lyndon B Johnson Fwy 75240 Dallas USA,Dallas,Texas,75240,城市中心点→门牌,1
 "USA|700 austin ave 76701-2020 waco usa, texas, united states","700 Austin Ave 76701-2020 Waco USA, Texas, United States",USA,US,700 Austin Ave 76701-2020 Waco USA,Waco,Texas,76701-2020,城市中心点→门牌,2
 "USA|701 e trade st 28202 charlotte usa, north carolina, united states","701 E Trade St 28202 Charlotte USA, North Carolina, United States",USA,US,701 E Trade St 28202 Charlotte USA,Charlotte,North Carolina,28202,城市中心点→门牌,1
-"USA|701 s lasalle st. 60605 chicago united states, illinois","701 S Lasalle St. 60605 Chicago United States, Illinois",USA,US,701 S Lasalle St. 60605 Chicago United States,Chicago,Illinois,60605,城市中心点→门牌,1
 "USA|707 wilshire blvd 90017 los angeles usa, california, united states","707 Wilshire Blvd 90017 Los Angeles USA, California, United States",USA,US,707 Wilshire Blvd 90017 Los Angeles USA,Los,California,90017,城市中心点→门牌,1
 FRA|71 av andré roussin 13321 marseille france,71 Av André Roussin 13321 Marseille France,FRA,FR,71 Av André Roussin 13321 Marseille France,Marseille,,13321,城市中心点→门牌,1
 "USA|leonard st 717 75201 dallas united states, texas","Leonard St 717 75201 Dallas United States, Texas",USA,US,Leonard St 717 75201 Dallas United States,Dallas,Texas,75201,城市中心点→门牌,1
@@ -190,7 +190,7 @@ FRA|93 rue felix pyat marseille france,93 rue Felix Pyat Marseille France,FRA,FR
 "USA|3930 e. watkins, 1st floor 85034 phoenix united states, arizona","3930 E. Watkins, 1st Floor 85034 Phoenix United States, Arizona",USA,US,"3930 E. Watkins, 1st Floor 85034 Phoenix United States",Phoenix,Arizona,85034,城市中心点→门牌,1
 "USA|710 north tucker blvd, suite 410 63101 st. louis united states, missouri","710 North Tucker Blvd, Suite 410 63101 St. Louis United States, Missouri",USA,US,"710 North Tucker Blvd, Suite 410 63101 St. Louis United States",St.,Missouri,63101,无坐标,1
 "JPN|6-2-3 toyosu, k?t?-ku tokyo japan","6-2-3 Toyosu, K?t?-ku Tokyo Japan",JPN,JP,"6-2-3 Toyosu, K?t?-ku Tokyo Japan",Tokyo,,,城市中心点→门牌,1
-NLD|lakenblekerstraat 13 1431 ge aalsmeer netherlands,Lakenblekerstraat 13 1431 GE Aalsmeer Netherlands,NLD,NL,Lakenblekerstraat 13 1431 GE Aalsmeer Netherlands,Aalsmeer,,1431,城市中心点→门牌,2
+NLD|lakenblekerstraat 13 1431 ge aalsmeer netherlands,Lakenblekerstraat 13 1431 GE Aalsmeer Netherlands,NLD,NL,Lakenblekerstraat 13 1431 GE Aalsmeer Netherlands,Aalsmeer,,1431,城市中心点→门牌,3
 CIV|avenue boga dougou abidjan côte d'ivoire,Avenue Boga Dougou Abidjan Côte d'Ivoire,CIV,CI,Avenue Boga Dougou Abidjan Côte d'Ivoire,d'Ivoire,,,无坐标,1
 "NGA|plot 1061, 1061 herbert macaulay way abuja, federal capital territory nigeria","Plot 1061, 1061 Herbert Macaulay Way Abuja, Federal Capital Territory Nigeria",NGA,NG,"Plot 1061, 1061 Herbert Macaulay Way Abuja, Federal Capital Territory Nigeria",Herbert,,1061,无坐标,1
 DEU|kruppstraße 105 de-60388 frankfurt am main germany,Kruppstraße 105 DE-60388 Frankfurt am Main Germany,DEU,DE,Kruppstraße 105 DE-60388 Frankfurt am Main Germany,Main,,,城市中心点→门牌,1
@@ -215,6 +215,7 @@ NLD|rondebeltweg 62 1328bg almere netherlands,Rondebeltweg 62 1328BG Almere Neth
 "USA|1650 union hill rd 30005 alpharetta usa, georgia, united states","1650 Union Hill Rd 30005 Alpharetta USA, Georgia, United States",USA,US,1650 Union Hill Rd 30005 Alpharetta USA,Alpharetta,Georgia,30005,城市中心点→门牌,1
 NLD|lemelerbergweg 28 1101ah amsterdam netherlands,Lemelerbergweg 28 1101AH Amsterdam Netherlands,NLD,NL,Lemelerbergweg 28 1101AH Amsterdam Netherlands,Amsterdam,,1101AH,城市中心点→门牌,1
 NLD|h.j.e. wenckebachweg 127 1096 am amsterdam netherlands,H.J.E. Wenckebachweg 127 1096 AM Amsterdam Netherlands,NLD,NL,H.J.E. Wenckebachweg 127 1096 AM Amsterdam Netherlands,Amsterdam,,1096,城市中心点→门牌,1
+NLD|kabelweg 51 amsterdam netherlands,Kabelweg 51 Amsterdam Netherlands,NLD,NL,Kabelweg 51 Amsterdam Netherlands,Amsterdam,,,城市中心点→门牌,1
 NLD|lemelerbergweg 28 1101 ah amsterdam netherlands,Lemelerbergweg 28 1101 AH Amsterdam Netherlands,NLD,NL,Lemelerbergweg 28 1101 AH Amsterdam Netherlands,Amsterdam,,1101,城市中心点→门牌,1
 NLD|amsterdam netherlands 877.843.7627,Amsterdam Netherlands 877.843.7627,NLD,NL,Amsterdam Netherlands 877.843.7627,877.843.7627,,,城市中心点→门牌,1
 NLD|kruislaan 409 1097 ec amsterdam netherlands,Kruislaan 409 1097 EC Amsterdam Netherlands,NLD,NL,Kruislaan 409 1097 EC Amsterdam Netherlands,Amsterdam,,1097,城市中心点→门牌,1
@@ -235,6 +236,7 @@ NLD|stekkenbergweg 4 1105aj amsterdam netherlands,Stekkenbergweg 4 1105AJ Amster
 NLD|gyroscoopweg 72 1042 ac amsterdam netherlands,Gyroscoopweg 72 1042 AC Amsterdam Netherlands,NLD,NL,Gyroscoopweg 72 1042 AC Amsterdam Netherlands,Amsterdam,,1042,城市中心点→门牌,1
 NLD|gyroscoopweg 2n 1042 amsterdam netherlands,Gyroscoopweg 2N 1042 Amsterdam Netherlands,NLD,NL,Gyroscoopweg 2N 1042 Amsterdam Netherlands,Amsterdam,,1042,城市中心点→门牌,1
 NLD|joop geesinkweg 401-404 1096 ax amsterdam netherlands,Joop Geesinkweg 401-404 1096 AX Amsterdam Netherlands,NLD,NL,Joop Geesinkweg 401-404 1096 AX Amsterdam Netherlands,Amsterdam,,1096,城市中心点→门牌,1
+NLD|amsterdam science park 120 1098 sj amsterdam netherlands,Amsterdam Science Park 120 1098 SJ Amsterdam Netherlands,NLD,NL,Amsterdam Science Park 120 1098 SJ Amsterdam Netherlands,Amsterdam,,1098,城市中心点→门牌,1
 NLD|van der madeweg 14a 1099 bt amsterdam netherlands,Van der Madeweg 14A 1099 BT Amsterdam Netherlands,NLD,NL,Van der Madeweg 14A 1099 BT Amsterdam Netherlands,Amsterdam,,1099,城市中心点→门牌,1
 NLD|paalbergweg 36 1105 bv amsterdam netherlands,Paalbergweg 36 1105 BV Amsterdam Netherlands,NLD,NL,Paalbergweg 36 1105 BV Amsterdam Netherlands,Amsterdam,,1105,城市中心点→门牌,1
 NLD|gyroscoopweg 2 1042az amsterdam netherlands,Gyroscoopweg 2 1042AZ Amsterdam Netherlands,NLD,NL,Gyroscoopweg 2 1042AZ Amsterdam Netherlands,Amsterdam,,1042AZ,城市中心点→门牌,1
@@ -243,6 +245,7 @@ NLD|gyroscoopweg 2 1042az amsterdam netherlands,Gyroscoopweg 2 1042AZ Amsterdam 
 USA|75 broad st. 20th floor 10004 new york united states,75 Broad St. 20th Floor 10004 New York United States,USA,US,75 Broad St. 20th Floor 10004 New York United States,New,New York,10004,城市中心点→门牌,1
 "USA|4010 n 3rd str az 85012 phoenix united states, arizona","4010 N 3rd Str AZ 85012 Phoenix United States, Arizona",USA,US,4010 N 3rd Str AZ 85012 Phoenix United States,Str,Arizona,,城市中心点→门牌,1
 "USA|44664 guilford dr 20147-6042 ashburn usa, district of columbia, united states","44664 Guilford Dr 20147-6042 Ashburn USA, District of Columbia, United States",USA,US,44664 Guilford Dr 20147-6042 Ashburn USA,Ashburn,District of Columbia,20147-6042,城市中心点→门牌,1
+SGP|25 kallang avenue #05-04 339416 singapore singapore,25 Kallang Avenue #05-04 339416 Singapore Singapore,SGP,SG,25 Kallang Avenue #05-04 339416 Singapore Singapore,Singapore,,339416,城市中心点→门牌,1
 "USA|21263 smith switch rd 20147 ashburn usa, district of columbia, united states","21263 Smith Switch Rd 20147 Ashburn USA, District of Columbia, United States",USA,US,21263 Smith Switch Rd 20147 Ashburn USA,Ashburn,District of Columbia,20147,城市中心点→门牌,1
 "USA|21800 beaumeade cir 20147-6201 ashburn usa, district of columbia, united states","21800 Beaumeade Cir 20147-6201 Ashburn USA, District of Columbia, United States",USA,US,21800 Beaumeade Cir 20147-6201 Ashburn USA,Ashburn,District of Columbia,20147-6201,城市中心点→门牌,1
 "USA|22271 broderick dr 20166 sterling usa, district of columbia, united states","22271 Broderick Dr 20166 Sterling USA, District of Columbia, United States",USA,US,22271 Broderick Dr 20166 Sterling USA,Sterling,District of Columbia,20166,城市中心点→门牌,1
@@ -504,7 +507,7 @@ USA|1401 rosa parks corktown united states,1401 Rosa Parks Corktown United State
 DEU|adam-opel-strasse 60386 frankfurt germany,Adam-Opel-Strasse 60386 Frankfurt Germany,DEU,DE,Adam-Opel-Strasse 60386 Frankfurt Germany,Frankfurt,,60386,城市中心点→门牌,1
 DJI|djibouti djibouti info@wingu.africa,Djibouti Djibouti info@wingu.africa,DJI,DJ,Djibouti Djibouti info@wingu.africa,info@wingu.africa,,,无坐标,1
 "USA|8 corporate ridge pkwy 31907 columbus usa, georgia, united states","8 Corporate Ridge Pkwy 31907 Columbus USA, Georgia, United States",USA,US,8 Corporate Ridge Pkwy 31907 Columbus USA,Columbus,Georgia,31907,城市中心点→门牌,1
-DEU|lützowstrasse 105/106 10785 berlin germany,Lützowstrasse 105/106 10785 Berlin Germany,DEU,DE,Lützowstrasse 105/106 10785 Berlin Germany,Berlin,,10785,城市中心点→门牌,2
+DEU|lützowstrasse 105/106 10785 berlin germany,Lützowstrasse 105/106 10785 Berlin Germany,DEU,DE,Lützowstrasse 105/106 10785 Berlin Germany,Berlin,,10785,城市中心点→门牌,3
 GBR|7 greenwich view place london united kingdom,7 Greenwich View Place London United Kingdom,GBR,GB,7 Greenwich View Place London United Kingdom,London,,,城市中心点→门牌,1
 "USA|1255 euclid ave, #200 44115-1820 cleveland usa, ohio, united states","1255 Euclid Ave, #200 44115-1820 Cleveland USA, Ohio, United States",USA,US,"1255 Euclid Ave, #200 44115-1820 Cleveland USA",Cleveland,Ohio,44115-1820,城市中心点→门牌,1
 "USA|1200 west 7th street ca 90017 los angeles united states, california","1200 West 7th Street CA 90017 Los Angeles United States, California",USA,US,1200 West 7th Street CA 90017 Los Angeles United States,Street,California,,城市中心点→门牌,1
@@ -534,6 +537,7 @@ NLD|e-zone vredenberg curacao netherlands antilles,E-Zone Vredenberg Curacao Net
 "KEN|sameer business park block a, mombasa rd nairobi kenya","Sameer Business Park Block A, Mombasa Rd Nairobi Kenya",KEN,KE,"Sameer Business Park Block A, Mombasa Rd Nairobi Kenya",Nairobi,,,无坐标,1
 "USA|401 shadeland ave 46219 indianapolis usa, united states","401 Shadeland Ave 46219 Indianapolis USA, United States",USA,US,401 Shadeland Ave 46219 Indianapolis USA,Indianapolis,Indiana,46219,城市中心点→门牌,1
 "GBR|unit 1, globe house bentinck road ub7 7rq london united kingdom","Unit 1, Globe House Bentinck Road UB7 7RQ London United Kingdom",GBR,GB,"Unit 1, Globe House Bentinck Road UB7 7RQ London United Kingdom",London,,,城市中心点→门牌,1
+NLD|park forum 1041 5657 hj eindhoven netherlands,Park Forum 1041 5657 HJ Eindhoven Netherlands,NLD,NL,Park Forum 1041 5657 HJ Eindhoven Netherlands,Eindhoven,,5657,城市中心点→门牌,1
 NLD|high tech campus 53 5656 ae eindhoven netherlands,High Tech Campus 53 5656 AE Eindhoven Netherlands,NLD,NL,High Tech Campus 53 5656 AE Eindhoven Netherlands,Eindhoven,,5656,城市中心点→门牌,1
 "USA|11455 cedar oak dr 79936-6009 el paso usa, texas, united states","11455 Cedar Oak Dr 79936-6009 El Paso USA, Texas, United States",USA,US,11455 Cedar Oak Dr 79936-6009 El Paso USA,Paso,Texas,79936-6009,城市中心点→门牌,1
 "USA|500 w overland ave 79901 el paso usa, texas, united states","500 W Overland Ave 79901 El Paso USA, Texas, United States",USA,US,500 W Overland Ave 79901 El Paso USA,Paso,Texas,79901,城市中心点→门牌,1
@@ -576,12 +580,12 @@ DEU|eschborner landstraße 110 60489 frankfurt am main germany,Eschborner Landst
 DEU|westhafenpl. 1 60327 frankfurt am main germany,Westhafenpl. 1 60327 Frankfurt am Main Germany,DEU,DE,Westhafenpl. 1 60327 Frankfurt am Main Germany,Frankfurt,,60327,城市中心点→门牌,1
 DEU|frankenallee 71 - 81 60327 frankfurt am main germany,Frankenallee 71 - 81 60327 Frankfurt am Main Germany,DEU,DE,Frankenallee 71 - 81 60327 Frankfurt am Main Germany,Frankfurt,,60327,城市中心点→门牌,1
 DEU|hanauer landstr. 291b 60314 frankfurt am main germany,Hanauer Landstr. 291b 60314 Frankfurt am Main Germany,DEU,DE,Hanauer Landstr. 291b 60314 Frankfurt am Main Germany,Frankfurt,,60314,城市中心点→门牌,1
+DEU|hanauer landstraße 196 60314 frankfurt am main germany,Hanauer Landstraße 196 60314 Frankfurt am Main Germany,DEU,DE,Hanauer Landstraße 196 60314 Frankfurt am Main Germany,Frankfurt,,60314,城市中心点→门牌,1
 DEU|kleyerstrasse 90 60327 frankfurt am main germany,Kleyerstrasse 90 60327 Frankfurt am Main Germany,DEU,DE,Kleyerstrasse 90 60327 Frankfurt am Main Germany,Frankfurt,,60327,城市中心点→门牌,1
 DEU|lyoner str. 15 60528 frankfurt am main germany,Lyoner Str. 15 60528 Frankfurt am Main Germany,DEU,DE,Lyoner Str. 15 60528 Frankfurt am Main Germany,Frankfurt,,60528,城市中心点→门牌,1
 DEU|rebstöcker str. 55 60326 frankfurt am main germany,Rebstöcker Str. 55 60326 Frankfurt am Main Germany,DEU,DE,Rebstöcker Str. 55 60326 Frankfurt am Main Germany,Frankfurt,,60326,城市中心点→门牌,1
 DEU|rebstoeckerstrasse 25-31 60314 frankfurt am main germany,Rebstoeckerstrasse 25-31 60314 Frankfurt am Main Germany,DEU,DE,Rebstoeckerstrasse 25-31 60314 Frankfurt am Main Germany,Frankfurt,,60314,城市中心点→门牌,1
 DEU|eschborner landstrasse 100 60489 frankfurt am main germany,Eschborner Landstrasse 100 60489 Frankfurt am Main Germany,DEU,DE,Eschborner Landstrasse 100 60489 Frankfurt am Main Germany,Frankfurt,,60489,城市中心点→门牌,1
-DEU|hanauer landstraße 302 60314 frankfurt am main germany,Hanauer Landstraße 302 60314 Frankfurt am Main Germany,DEU,DE,Hanauer Landstraße 302 60314 Frankfurt am Main Germany,Frankfurt,,60314,城市中心点→门牌,1
 DEU|hanauer landstraße 298 60314 frankfurt am main germany,Hanauer Landstraße 298 60314 Frankfurt am Main Germany,DEU,DE,Hanauer Landstraße 298 60314 Frankfurt am Main Germany,Frankfurt,,60314,城市中心点→门牌,1
 DEU|weismüllerstrasse 38 60314 frankfurt am main germany,Weismüllerstrasse 38 60314 Frankfurt am Main Germany,DEU,DE,Weismüllerstrasse 38 60314 Frankfurt am Main Germany,Frankfurt,,60314,城市中心点→门牌,1
 DEU|ammerthalstrasse 22-32 60314 frankfurt am main germany,Ammerthalstrasse 22-32 60314 Frankfurt am Main Germany,DEU,DE,Ammerthalstrasse 22-32 60314 Frankfurt am Main Germany,Frankfurt,,60314,城市中心点→门牌,1
@@ -616,6 +620,7 @@ NLD|liverpoolweg 9744 tw groningen netherlands,Liverpoolweg 9744 TW Groningen Ne
 CHN|guangzhou china +86-10-53228000,Guangzhou China +86-10-53228000,CHN,CN,Guangzhou China +86-10-53228000,+86-10-53228000,,,城市中心点→门牌,1
 CHN|1 tian yun lu guangzhou shi china,1 Tian Yun Lu Guangzhou Shi China,CHN,CN,1 Tian Yun Lu Guangzhou Shi China,Shi,,,城市中心点→门牌,1
 "GBR|7 greenwich view e14 9nn london uk, united kingdom","7 Greenwich View E14 9NN London UK, United Kingdom",GBR,GB,7 Greenwich View E14 9NN London UK,London,,,城市中心点→门牌,1
+GBR|faulkner street m1 4eh manchester united kingdom,Faulkner Street M1 4EH Manchester United Kingdom,GBR,GB,Faulkner Street M1 4EH Manchester United Kingdom,Manchester,,,城市中心点→门牌,1
 NLD|gyroscoopweg 134 1042az amsterdam netherlands,Gyroscoopweg 134 1042AZ Amsterdam Netherlands,NLD,NL,Gyroscoopweg 134 1042AZ Amsterdam Netherlands,Amsterdam,,1042AZ,城市中心点→门牌,1
 NLD|gyroscoopweg 134-140 amsterdam netherlands,Gyroscoopweg 134-140 Amsterdam Netherlands,NLD,NL,Gyroscoopweg 134-140 Amsterdam Netherlands,Amsterdam,,,城市中心点→门牌,1
 "NLD|gyroscoopweg 2e-2f 1042 ab amsterdam netherlands, alberta","Gyroscoopweg 2E-2F 1042 AB Amsterdam Netherlands, Alberta",NLD,NL,Gyroscoopweg 2E-2F 1042 AB Amsterdam Netherlands,Amsterdam,Alberta,,城市中心点→门牌,1
@@ -634,6 +639,7 @@ DEU|wendenstraße 377 20537 hamburg germany,Wendenstraße 377 20537 Hamburg Germ
 DEU|süderstraße 198 20537 hamburg germany,Süderstraße 198 20537 Hamburg Germany,DEU,DE,Süderstraße 198 20537 Hamburg Germany,Hamburg,,20537,城市中心点→门牌,1
 "BIH|ba đình vietnam +81-3-3500-8111, bosnia and herzegovina","Ba Đình Vietnam +81-3-3500-8111, Bosnia and Herzegovina",BIH,BA,Ba Đình Vietnam +81-3-3500-8111,+81-3-3500-8111,,,无坐标,1
 CAN|101 6th avenue south west t2p 3p4 calgary canada,101 6th Avenue South West T2P 3P4 Calgary Canada,CAN,CA,101 6th Avenue South West T2P 3P4 Calgary Canada,Calgary,,,城市中心点→门牌,1
+CAN|555 west hastings st. v0h-3x4 vancouver canada,555 West Hastings St. V0H-3X4 Vancouver Canada,CAN,CA,555 West Hastings St. V0H-3X4 Vancouver Canada,Vancouver,,,城市中心点→门牌,1
 GBR|6 harbour exchange e14 9ge london united kingdom,6 Harbour Exchange E14 9GE London United Kingdom,GBR,GB,6 Harbour Exchange E14 9GE London United Kingdom,London,,,城市中心点→门牌,1
 "GBR|harbour exchange square e14 9ge london uk, united kingdom","Harbour Exchange Square E14 9GE London UK, United Kingdom",GBR,GB,Harbour Exchange Square E14 9GE London UK,London,,,城市中心点→门牌,1
 GBR|110 buckingham avenue sl1 4pf slough united kingdom,110 Buckingham Avenue SL1 4PF Slough United Kingdom,GBR,GB,110 Buckingham Avenue SL1 4PF Slough United Kingdom,Slough,,,城市中心点→门牌,1
@@ -666,7 +672,6 @@ USA|777 walker (2 shell plaza) houston united states,777 Walker (2 Shell Plaza) 
 IND|hyderabad india +91 022 30386000,Hyderabad India +91 022 30386000,IND,IN,Hyderabad India +91 022 30386000,30386000,,30386000,城市中心点→门牌,1
 "USA|44521 hastings dr va 20147 ashburn united states, virginia","44521 Hastings Dr VA 20147 Ashburn United States, Virginia",USA,US,44521 Hastings Dr VA 20147 Ashburn United States,Ashburn,Virginia,,城市中心点→门牌,1
 CHE|josefstrasse 225 8500 zurich switzerland,Josefstrasse 225 8500 Zurich Switzerland,CHE,CH,Josefstrasse 225 8500 Zurich Switzerland,Zurich,,8500,城市中心点→门牌,1
-GBR|oxford road m13 9pl manchester united kingdom,Oxford Road M13 9PL Manchester United Kingdom,GBR,GB,Oxford Road M13 9PL Manchester United Kingdom,Manchester,,,城市中心点→门牌,1
 GBR|archway m15 5rn manchester united kingdom,Archway M15 5RN Manchester United Kingdom,GBR,GB,Archway M15 5RN Manchester United Kingdom,Manchester,,,城市中心点→门牌,1
 "GBR|reynolds house, manchester technopark, 4 archway m15 5rn manchester united kingdom","Reynolds House, Manchester Technopark, 4 Archway M15 5RN Manchester United Kingdom",GBR,GB,"Reynolds House, Manchester Technopark, 4 Archway M15 5RN Manchester United Kingdom",Manchester,,,城市中心点→门牌,1
 "USA|701 w henry, suite 101 46225 indianapolis united states","701 W Henry, Suite 101 46225 Indianapolis United States",USA,US,"701 W Henry, Suite 101 46225 Indianapolis United States",Indianapolis,Indiana,46225,城市中心点→门牌,1
@@ -706,7 +711,6 @@ CHE|josefstrasse 225 8005 zurich switzerland,Josefstrasse 225 8005 Zurich Switze
 HKG|145-159 yeung uk road tsuen wan hong kong,145-159 Yeung Uk Road Tsuen Wan Hong Kong,HKG,HK,145-159 Yeung Uk Road Tsuen Wan Hong Kong,Kong,,,城市中心点→门牌,1
 SGP|singapore singapore 65 6808 3388,Singapore Singapore 65 6808 3388,SGP,SG,Singapore Singapore 65 6808 3388,3388,,3388,城市中心点→门牌,1
 "SGP|creative resource building, 31 international business park, jurong east singapore singapore","Creative resource building, 31 International Business Park, Jurong East Singapore Singapore",SGP,SG,"Creative resource building, 31 International Business Park, Jurong East Singapore Singapore",Singapore,,,城市中心点→门牌,1
-"USA|1100 main st. 64105 kansas city united states, missouri","1100 Main St. 64105 Kansas City United States, Missouri",USA,US,1100 Main St. 64105 Kansas City United States,Kansas,Missouri,64105,城市中心点→门牌,1
 USA|1627 main street kansas city united states,1627 Main Street Kansas City United States,USA,US,1627 Main Street Kansas City United States,Main,,1627,城市中心点→门牌,1
 "USA|1111 main st. 64105 kansas city united states, missouri","1111 Main St. 64105 Kansas City United States, Missouri",USA,US,1111 Main St. 64105 Kansas City United States,Kansas,Missouri,64105,城市中心点→门牌,1
 "USA|kansas city usa 800-935-6966, united states","Kansas City USA 800-935-6966, United States",USA,US,Kansas City USA 800-935-6966,800-935-6966,,,城市中心点→门牌,1
@@ -734,6 +738,7 @@ NGA|chief chuks ikokwu street lagos nigeria,Chief Chuks Ikokwu Street Lagos Nige
 "USA|7135 south decatur boulevard nv 89118 las vegas united states, nevada","7135 South Decatur Boulevard NV 89118 Las Vegas United States, Nevada",USA,US,7135 South Decatur Boulevard NV 89118 Las Vegas United States,Boulevard,Nevada,,城市中心点→门牌,1
 "USA|w warm springs road 89139 las vegas usa, nevada, united states","W Warm Springs Road 89139 Las Vegas USA, Nevada, United States",USA,US,W Warm Springs Road 89139 Las Vegas USA,Las,Nevada,89139,城市中心点→门牌,1
 "USA|westwind rd 89139 las vegas usa, nevada, united states","Westwind Rd 89139 Las Vegas USA, Nevada, United States",USA,US,Westwind Rd 89139 Las Vegas USA,Las,Nevada,89139,城市中心点→门牌,1
+"USA|1110 palms airport dr nv 89119 las vegas united states, nevada","1110 Palms Airport Dr NV 89119 Las Vegas United States, Nevada",USA,US,1110 Palms Airport Dr NV 89119 Las Vegas United States,Vegas,Nevada,,城市中心点→门牌,1
 "USA|6171 west century boulevard ca 90045 los angeles united states, california","6171 West Century Boulevard CA 90045 Los Angeles United States, California",USA,US,6171 West Century Boulevard CA 90045 Los Angeles United States,Boulevard,California,,城市中心点→门牌,1
 "USA|1200 w 7th st ca 90017 los angeles united states, california","1200 W 7th St CA 90017 Los Angeles United States, California",USA,US,1200 W 7th St CA 90017 Los Angeles United States,Angeles,California,,城市中心点→门牌,1
 GBR|north street ls7 2aa leeds united kingdom,North Street LS7 2AA Leeds United Kingdom,GBR,GB,North Street LS7 2AA Leeds United Kingdom,Leeds,,,城市中心点→门牌,1
@@ -832,6 +837,7 @@ MYS|7118 jalan impact 63000 cyberjaya malaysia,7118 Jalan Impact 63000 Cyberjaya
 GBR|1 ball green m32 0qtt manchester united kingdom,1 Ball Green M32 0QTT Manchester United Kingdom,GBR,GB,1 Ball Green M32 0QTT Manchester United Kingdom,Manchester,,,城市中心点→门牌,1
 "GBR|wavell rd, delta house m22 5qz manchester uk, united kingdom","Wavell Rd, Delta House M22 5QZ Manchester UK, United Kingdom",GBR,GB,"Wavell Rd, Delta House M22 5QZ Manchester UK",Manchester,,,城市中心点→门牌,1
 "GBR|6 waterside m17 1wd manchester uk, united kingdom","6 Waterside M17 1WD Manchester UK, United Kingdom",GBR,GB,6 Waterside M17 1WD Manchester UK,Manchester,,,城市中心点→门牌,1
+"GBR|unit 4, synergy house, manchester science park, guildhall close m15 6sz manchester united kingdom","Unit 4, Synergy House, Manchester Science Park, Guildhall Close M15 6SZ Manchester United Kingdom",GBR,GB,"Unit 4, Synergy House, Manchester Science Park, Guildhall Close M15 6SZ Manchester United Kingdom",Manchester,,,城市中心点→门牌,1
 "GBR|4 archway m15 5rn manchester uk, united kingdom","4 Archway M15 5RN Manchester UK, United Kingdom",GBR,GB,4 Archway M15 5RN Manchester UK,Manchester,,,城市中心点→门牌,1
 "USA|1 sundial ave 03103 manchester usa, new hampshire, united states","1 Sundial Ave 03103 Manchester USA, New Hampshire, United States",USA,US,1 Sundial Ave 03103 Manchester USA,Manchester,New Hampshire,03103,城市中心点→门牌,1
 USA|111 8th avenue / 76 9th avenue 10011 new york city united states,111 8th Avenue / 76 9th Avenue 10011 New York City United States,USA,US,111 8th Avenue / 76 9th Avenue 10011 New York City United States,New,New York,10011,城市中心点→门牌,1
@@ -924,7 +930,6 @@ DEU|seidlstraße 3 / alte hopfenpost 80335 munich germany,Seidlstraße 3 / Alte 
 DEU|arnulfstraße 205 80634 munich germany,Arnulfstraße 205 80634 Munich Germany,DEU,DE,Arnulfstraße 205 80634 Munich Germany,Munich,,80634,城市中心点→门牌,1
 DEU|arnulfstrasse 32 80335 munich germany,Arnulfstrasse 32 80335 Munich Germany,DEU,DE,Arnulfstrasse 32 80335 Munich Germany,Munich,,80335,城市中心点→门牌,1
 DEU|munich germany +81-3-3500-8111,Munich Germany +81-3-3500-8111,DEU,DE,Munich Germany +81-3-3500-8111,+81-3-3500-8111,,,城市中心点→门牌,1
-DEU|seidlstrasse 3 80335 munich germany,Seidlstrasse 3 80335 Munich Germany,DEU,DE,Seidlstrasse 3 80335 Munich Germany,Munich,,80335,城市中心点→门牌,1
 "UKR|tsentralnyi ave, 24б 54000 mykolaiv ukraine","Tsentralnyi Ave, 24Б 54000 Mykolaiv Ukraine",UKR,UA,"Tsentralnyi Ave, 24Б 54000 Mykolaiv Ukraine",Mykolaiv,,54000,无坐标,1
 TCD|ave st marlin n'djamena chad,Ave St Marlin N'Djamena Chad,TCD,TD,Ave St Marlin N'Djamena Chad,Chad,,,无坐标,1
 CZE|u nákladového nádraží 130 00 strašnice czechia,U Nákladového nádraží 130 00 Strašnice Czechia,CZE,CZ,U Nákladového nádraží 130 00 Strašnice Czechia,Czechia,,,城市中心点→门牌,1
@@ -964,6 +969,7 @@ USA|hudson street 60 10013 new york united states,Hudson street 60 10013 New Yor
 "USA|111 8th ave, floor 16 10011 new york usa, united states","111 8th Ave, Floor 16 10011 New York USA, United States",USA,US,"111 8th Ave, Floor 16 10011 New York USA",New,New York,10011,城市中心点→门牌,1
 "USA|11 skyline dr 10532-2145 hawthorne usa, new york, united states","11 Skyline Dr 10532-2145 Hawthorne USA, New York, United States",USA,US,11 Skyline Dr 10532-2145 Hawthorne USA,Hawthorne,New York,10532-2145,城市中心点→门牌,2
 USA|60 hudson street 10013 new york united states,60 Hudson Street 10013 New York United States,USA,US,60 Hudson Street 10013 New York United States,New,New York,10013,城市中心点→门牌,2
+"GBR|new york way ne27 0qe newcastle upon tyne uk, ne27 0qf, united kingdom","New York Way NE27 0QE Newcastle upon Tyne UK, NE27 0QF, United Kingdom",GBR,GB,New York Way NE27 0QE Newcastle upon Tyne UK,Tyne,,NE27 0QF,城市中心点→门牌,1
 DEU|rebstöckerstrasse 25-31 frankfurt am main germany,Rebstöckerstrasse 25-31 Frankfurt am Main Germany,DEU,DE,Rebstöckerstrasse 25-31 Frankfurt am Main Germany,Main,,,城市中心点→门牌,1
 UKR|haidara 50 (2nd floor) 01033 kiev ukraine,Haidara 50 (2nd floor) 01033 Kiev Ukraine,UKR,UA,Haidara 50 (2nd floor) 01033 Kiev Ukraine,Kiev,,01033,无坐标,1
 AUS|22-36 walsh street west melbourne australia,22-36 Walsh Street West Melbourne Australia,AUS,AU,22-36 Walsh Street West Melbourne Australia,Melbourne,,,城市中心点→门牌,1
@@ -972,11 +978,14 @@ FRA|23 traverse auguste verola 06200 nice france,23 Traverse Auguste Verola 0620
 FRA|16 avenue thiers 06000 nice france,16 Avenue Thiers 06000 Nice France,FRA,FR,16 Avenue Thiers 06000 Nice France,Nice,,06000,城市中心点→门牌,1
 NLD|science park 105 1098 xg amsterdam netherlands,Science Park 105 1098 XG Amsterdam Netherlands,NLD,NL,Science Park 105 1098 XG Amsterdam Netherlands,Amsterdam,,1098,城市中心点→门牌,1
 "UKR|bolshaya morkaya 23, office 28 54030 nikolaev ukraine","Bolshaya Morkaya 23, office 28 54030 Nikolaev Ukraine",UKR,UA,"Bolshaya Morkaya 23, office 28 54030 Nikolaev Ukraine",Nikolaev,,54030,无坐标,1
+NLD|high tech campus 53 5656 ag eindhoven netherlands,High Tech Campus 53 5656 AG Eindhoven Netherlands,NLD,NL,High Tech Campus 53 5656 AG Eindhoven Netherlands,Eindhoven,,5656,城市中心点→门牌,1
 NLD|liverpoolweg 10 9744 tw groningen netherlands,Liverpoolweg 10 9744 TW Groningen Netherlands,NLD,NL,Liverpoolweg 10 9744 TW Groningen Netherlands,Groningen,,9744,城市中心点→门牌,1
 NLD|anthony fokkerweg 40 3088gg rotterdam netherlands,Anthony Fokkerweg 40 3088GG Rotterdam Netherlands,NLD,NL,Anthony Fokkerweg 40 3088GG Rotterdam Netherlands,Rotterdam,,3088GG,城市中心点→门牌,1
 "IND|b7, sector 132, greater noida expressway, near new delhi 201301 noida india","B7, Sector 132, Greater Noida Expressway, Near New Delhi 201301 Noida India",IND,IN,"B7, Sector 132, Greater Noida Expressway, Near New Delhi 201301 Noida India",Noida,,201301,城市中心点→门牌,1
 "USA|904 quality way 75081 richardson tx united states, texas","904 Quality Way 75081 Richardson TX United States, Texas",USA,US,904 Quality Way 75081 Richardson TX United States,Richardson,Texas,75081,城市中心点→门牌,1
+NLD|kabelweg 48a 1014bb amsterdam netherlands,Kabelweg 48a 1014BB Amsterdam Netherlands,NLD,NL,Kabelweg 48a 1014BB Amsterdam Netherlands,Amsterdam,,1014BB,城市中心点→门牌,1
 "NLD|groningenhaven 26 3433 pe nieuwegein netherlands, prince edward island","Groningenhaven 26 3433 PE Nieuwegein Netherlands, Prince Edward Island",NLD,NL,Groningenhaven 26 3433 PE Nieuwegein Netherlands,Nieuwegein,Prince Edward Island,,城市中心点→门牌,1
+NLD|tempelhof 5 3045 pv rotterdam netherlands,Tempelhof 5 3045 PV Rotterdam Netherlands,NLD,NL,Tempelhof 5 3045 PV Rotterdam Netherlands,Rotterdam,,3045,城市中心点→门牌,1
 "USA|21715 filigree ct, bldg f 20147-6205 ashburn usa, district of columbia, united states","21715 Filigree Ct, Bldg F 20147-6205 Ashburn USA, District of Columbia, United States",USA,US,"21715 Filigree Ct, Bldg F 20147-6205 Ashburn USA",Ashburn,District of Columbia,20147-6205,城市中心点→门牌,1
 "ROU|bulevardul dimitrie pompeiu 8, floor 3 077190 bucurești romania","Bulevardul Dimitrie Pompeiu 8, floor 3 077190 București Romania",ROU,RO,"Bulevardul Dimitrie Pompeiu 8, floor 3 077190 București Romania",București,,077190,无坐标,1
 "USA|324 e. 11th st., 5th floor 64106 kansas city united states, missouri","324 E. 11th St., 5th Floor 64106 Kansas City United States, Missouri",USA,US,"324 E. 11th St., 5th Floor 64106 Kansas City United States",Kansas,Missouri,64106,城市中心点→门牌,1
@@ -1005,12 +1014,14 @@ FRA|58 boulevard lefebvre 75015 paris france,58 Boulevard Lefebvre 75015 Paris F
 "FRA|45 avenue victor hugo, bâtiment n°260, aubervilliers 93534 paris france","45 Avenue Victor Hugo, Bâtiment n°260, Aubervilliers 93534 Paris France",FRA,FR,"45 Avenue Victor Hugo, Bâtiment n°260, Aubervilliers 93534 Paris France",Paris,,93534,城市中心点→门牌,1
 FRA|paris france 020 7357 6616,Paris France 020 7357 6616,FRA,FR,Paris France 020 7357 6616,Paris,,6616,城市中心点→门牌,1
 "FRA|167 rue de la belle étoile, paris nord 2 95700 roissy-en-france france","167 Rue de la Belle Étoile, Paris Nord 2 95700 Roissy-en-France France",FRA,FR,"167 Rue de la Belle Étoile, Paris Nord 2 95700 Roissy-en-France France",Roissy-en-France,,95700,城市中心点→门牌,1
+FRA|12 rue riquet 75019 paris france,12 Rue Riquet 75019 Paris France,FRA,FR,12 Rue Riquet 75019 Paris France,Paris,,75019,城市中心点→门牌,1
 FRA|114 rue ambroise croizat 93200 saint-denis france,114 Rue Ambroise Croizat 93200 Saint-Denis France,FRA,FR,114 Rue Ambroise Croizat 93200 Saint-Denis France,Saint-Denis,,93200,城市中心点→门牌,2
 FRA|90 av. des champs-élysées 75008 paris france,90 Av. des Champs-Élysées 75008 Paris France,FRA,FR,90 Av. des Champs-Élysées 75008 Paris France,Paris,,75008,城市中心点→门牌,1
 "FRA|7-9 avenue arts et métiers, saint-denis 93200 paris france","7-9 avenue Arts et Métiers, Saint-Denis 93200 Paris France",FRA,FR,"7-9 avenue Arts et Métiers, Saint-Denis 93200 Paris France",Paris,,93200,城市中心点→门牌,1
 "FRA|11-13 avenue arts et métiers, saint-denis 93210 paris france","11-13 Avenue Arts et Métiers, Saint-Denis 93210 Paris France",FRA,FR,"11-13 Avenue Arts et Métiers, Saint-Denis 93210 Paris France",Paris,,93210,城市中心点→门牌,1
 "FRA|11-15 rue galilée, ivry sur seine 94200 paris france","11-15 Rue Galilée, Ivry sur Seine 94200 Paris France",FRA,FR,"11-15 Rue Galilée, Ivry sur Seine 94200 Paris France",Paris,,94200,城市中心点→门牌,1
 "FRA|3 rue rateau, saint-denis 93120 paris france","3 Rue Rateau, Saint-Denis 93120 Paris France",FRA,FR,"3 Rue Rateau, Saint-Denis 93120 Paris France",Paris,,93120,城市中心点→门牌,1
+"FRA|38, rue des jeûneurs 75002 paris france","38, rue des Jeûneurs 75002 Paris France",FRA,FR,"38, rue des Jeûneurs 75002 Paris France",Paris,,75002,城市中心点→门牌,1
 FRA|60 rue de wattignies 75012 paris france,60 rue de Wattignies 75012 Paris France,FRA,FR,60 rue de Wattignies 75012 Paris France,Paris,,75012,城市中心点→门牌,1
 GBR|900 coronation road nw107ph london united kingdom,900 Coronation Road NW107PH London United Kingdom,GBR,GB,900 Coronation Road NW107PH London United Kingdom,London,,,城市中心点→门牌,1
 "USA|400 north tampa street 33602 tampa united states, florida","400 North Tampa Street 33602 Tampa United States, Florida",USA,US,400 North Tampa Street 33602 Tampa United States,Tampa,Florida,33602,城市中心点→门牌,2
@@ -1113,10 +1124,8 @@ USA|5775 kearny villa road san diego united states,5775 Kearny Villa Road San Di
 "USA|534 stockton ave 95126-2430 san jose usa, california, united states","534 Stockton Ave 95126-2430 San Jose USA, California, United States",USA,US,534 Stockton Ave 95126-2430 San Jose USA,San,California,95126-2430,城市中心点→门牌,1
 "USA|55 s market st 95113 san jose usa, california, united states","55 S Market St 95113 San Jose USA, California, United States",USA,US,55 S Market St 95113 San Jose USA,San,California,95113,城市中心点→门牌,1
 "USA|400 holger way 95134-1368 san jose usa, california, united states","400 Holger Way 95134-1368 San Jose USA, California, United States",USA,US,400 Holger Way 95134-1368 San Jose USA,San,California,95134-1368,城市中心点→门牌,1
-"USA|55 south market, suite 205 95113 san jose united states, california","55 South Market, Suite 205 95113 San Jose United States, California",USA,US,"55 South Market, Suite 205 95113 San Jose United States",San,California,95113,城市中心点→门牌,1
 "USA|9 great oaks blvd 95119 san jose usa, california, united states","9 Great Oaks Blvd 95119 San Jose USA, California, United States",USA,US,9 Great Oaks Blvd 95119 San Jose USA,San,California,95119,城市中心点→门牌,1
 "USA|150 s 1st st 95113 san jose united states, california","150 S 1st St 95113 San Jose United States, California",USA,US,150 S 1st St 95113 San Jose United States,San,California,95113,城市中心点→门牌,1
-"USA|3610 sacramento dr 93401 san luis obispo usa, california, united states","3610 Sacramento Dr 93401 San Luis Obispo USA, California, United States",USA,US,3610 Sacramento Dr 93401 San Luis Obispo USA,San,California,93401,城市中心点→门牌,1
 "USA|2151 mission college boulevard 95054 santa clara united states, california","2151 Mission College Boulevard 95054 Santa Clara United States, California",USA,US,2151 Mission College Boulevard 95054 Santa Clara United States,Santa,California,95054,城市中心点→门牌,1
 "USA|3030 corvin dr 95051 santa clara united states, california","3030 Corvin Dr 95051 Santa Clara United States, California",USA,US,3030 Corvin Dr 95051 Santa Clara United States,Santa,California,95051,城市中心点→门牌,1
 "USA|3075 raymond st 95054-3431 santa clara usa, california, united states","3075 Raymond St 95054-3431 Santa Clara USA, California, United States",USA,US,3075 Raymond St 95054-3431 Santa Clara USA,Santa,California,95054-3431,城市中心点→门牌,2
@@ -1136,7 +1145,6 @@ BRA|al. araguaia 3641 tamboré barueri brazil,Al. Araguaia 3641 Tamboré Barueri
 "BRA|terremark do brasil ltda. av. ceci,1900, residencial tamboré, cep: 06460-120, baruer sao paulo brazil","Terremark do Brasil Ltda. AV. Ceci,1900, Residencial Tamboré, CEP: 06460-120, Baruer Sao Paulo Brazil",BRA,BR,"Terremark do Brasil Ltda. AV. Ceci,1900, Residencial Tamboré, CEP: 06460-120, Baruer Sao Paulo Brazil",Baruer,,"06460-120,",城市中心点→门牌,1
 NLD|kruislaan 415 1098 sj amsterdam netherlands,Kruislaan 415 1098 SJ Amsterdam Netherlands,NLD,NL,Kruislaan 415 1098 SJ Amsterdam Netherlands,Amsterdam,,1098,城市中心点→门牌,1
 "USA|3620 sacramento dr suite 102 93401 san luis obispo united states, california","3620 Sacramento Dr Suite 102 93401 San Luis Obispo United States, California",USA,US,3620 Sacramento Dr Suite 102 93401 San Luis Obispo United States,San,California,93401,城市中心点→门牌,1
-NLD|science park 121 1098 xg amsterdam netherlands,Science Park 121 1098 XG Amsterdam Netherlands,NLD,NL,Science Park 121 1098 XG Amsterdam Netherlands,Amsterdam,,1098,城市中心点→门牌,1
 "USA|3425 116th street building 6, suite 133 wa 98168 seattle united states, washington","3425 116th Street Building 6, Suite 133 WA 98168 Seattle United States, Washington",USA,US,"3425 116th Street Building 6, Suite 133 WA 98168 Seattle United States",Seattle,Washington,,城市中心点→门牌,1
 "USA|1000 denny way, 4th floor 9810 seattle united states","1000 Denny Way, 4th Floor 9810 Seattle United States",USA,US,"1000 Denny Way, 4th Floor 9810 Seattle United States",Seattle,,9810,城市中心点→门牌,1
 "USA|1000 denny way 98109 seattle usa, washington, united states","1000 Denny Way 98109 Seattle USA, Washington, United States",USA,US,1000 Denny Way 98109 Seattle USA,Seattle,Washington,98109,城市中心点→门牌,1
@@ -1154,6 +1162,7 @@ CHN|shenzhen china +86-10-53228000,Shenzhen China +86-10-53228000,CHN,CN,Shenzhe
 "USA|322 fourth ave suite 800 15222 pittsburgh united states, pennsylvania","322 Fourth Ave Suite 800 15222 Pittsburgh United States, Pennsylvania",USA,US,322 Fourth Ave Suite 800 15222 Pittsburgh United States,Pittsburgh,Pennsylvania,15222,城市中心点→门牌,1
 "USA|2001 fortune drive 95131 san jose united states, california","2001 Fortune Drive 95131 San Jose United States, California",USA,US,2001 Fortune Drive 95131 San Jose United States,San,California,95131,城市中心点→门牌,1
 "USA|2001 fortune dr 95131-1824 san jose usa, california, united states","2001 Fortune Dr 95131-1824 San Jose USA, California, United States",USA,US,2001 Fortune Dr 95131-1824 San Jose USA,San,California,95131-1824,城市中心点→门牌,1
+"USA|55 s. market street, suite 440 95113 san jose united states, california","55 S. Market Street, Suite 440 95113 San Jose United States, California",USA,US,"55 S. Market Street, Suite 440 95113 San Jose United States",San,California,95113,城市中心点→门牌,1
 "USA|11 great oaks blvd 95119-1242 san jose united states, california","11 Great Oaks Blvd 95119-1242 San Jose United States, California",USA,US,11 Great Oaks Blvd 95119-1242 San Jose United States,San,California,95119-1242,城市中心点→门牌,1
 "USA|great oaks blvd 7 95119 san jose united states, california","Great Oaks Blvd 7 95119 San Jose United States, California",USA,US,Great Oaks Blvd 7 95119 San Jose United States,San,California,95119,城市中心点→门牌,1
 "USA|fortune dr 2030, suite 130 95131 san jose united states, california","Fortune Dr 2030, Suite 130 95131 San Jose United States, California",USA,US,"Fortune Dr 2030, Suite 130 95131 San Jose United States",San,California,95131,城市中心点→门牌,1
@@ -1187,6 +1196,7 @@ SGP|25 serangoon north ave 5 554914 singapore singapore,25 Serangoon North Ave 5
 SGP|20 ayer rajah crescent 139964 singapore singapore,20 Ayer Rajah Crescent 139964 Singapore Singapore,SGP,SG,20 Ayer Rajah Crescent 139964 Singapore Singapore,Singapore,,139964,城市中心点→门牌,1
 SGP|25 tampines street 92 528877 singapore singapore,25 Tampines Street 92 528877 Singapore Singapore,SGP,SG,25 Tampines Street 92 528877 Singapore Singapore,Singapore,,528877,城市中心点→门牌,1
 "SGP|15 pioneer walk, jurong industrial park 627753 singapore singapore","15 Pioneer Walk, Jurong Industrial Park 627753 Singapore Singapore",SGP,SG,"15 Pioneer Walk, Jurong Industrial Park 627753 Singapore Singapore",Singapore,,627753,城市中心点→门牌,1
+SGP|15 pioneer walk 627753 singapore singapore,15 Pioneer Walk 627753 Singapore Singapore,SGP,SG,15 Pioneer Walk 627753 Singapore Singapore,Singapore,,627753,城市中心点→门牌,1
 SGP|8 sunview drive 627485 singapore singapore,8 Sunview Drive 627485 Singapore Singapore,SGP,SG,8 Sunview Drive 627485 Singapore Singapore,Singapore,,627485,城市中心点→门牌,2
 SGP|27 tampines street 92 528878 singapore singapore,27 Tampines Street 92 528878 Singapore Singapore,SGP,SG,27 Tampines Street 92 528878 Singapore Singapore,Singapore,,528878,城市中心点→门牌,1
 SGP|20 tampines street 92 528875 singapore singapore,20 Tampines Street 92 528875 Singapore Singapore,SGP,SG,20 Tampines Street 92 528875 Singapore Singapore,Singapore,,528875,城市中心点→门牌,1
@@ -1256,6 +1266,7 @@ AUS|400 harris street nsw 2007 sydney australia,400 Harris Street NSW 2007 Sydne
 "BRA|al. araguaia, 3641 - tamboré 06455-000 barueri brazil","Al. Araguaia, 3641 - Tamboré 06455-000 Barueri Brazil",BRA,BR,"Al. Araguaia, 3641 - Tamboré 06455-000 Barueri Brazil",Barueri,,06455-000,城市中心点→门牌,1
 "USA|6653 pinecrest dr tx 75024 plano united states, texas","6653 Pinecrest Dr TX 75024 Plano United States, Texas",USA,US,6653 Pinecrest Dr TX 75024 Plano United States,Plano,Texas,,城市中心点→门牌,1
 SGP|35 tai seng st 534103 singapore singapore,35 Tai Seng St 534103 Singapore Singapore,SGP,SG,35 Tai Seng St 534103 Singapore Singapore,Singapore,,534103,城市中心点→门牌,1
+"USA|9417 corporate lake dr fl 33634 tampa united states, florida","9417 Corporate Lake Dr FL 33634 Tampa United States, Florida",USA,US,9417 Corporate Lake Dr FL 33634 Tampa United States,Tampa,Florida,,城市中心点→门牌,1
 "USA|655 n franklin street, suite 1000, 10th floor 33602 tampa united states, florida","655 N Franklin Street, Suite 1000, 10th floor 33602 Tampa United States, Florida",USA,US,"655 N Franklin Street, Suite 1000, 10th floor 33602 Tampa United States",Tampa,Florida,33602,城市中心点→门牌,1
 "USA|5904-a hampton oaks pkwy 33610 tampa united states, florida","5904-A Hampton Oaks Pkwy 33610 Tampa United States, Florida",USA,US,5904-A Hampton Oaks Pkwy 33610 Tampa United States,Tampa,Florida,33610,城市中心点→门牌,1
 "USA|7909 woodland center blvd 33614 tampa united states, florida","7909 Woodland Center Blvd 33614 Tampa United States, Florida",USA,US,7909 Woodland Center Blvd 33614 Tampa United States,Tampa,Florida,33614,城市中心点→门牌,1
@@ -1264,6 +1275,7 @@ SGP|35 tai seng st 534103 singapore singapore,35 Tai Seng St 534103 Singapore Si
 "USA|8350 parkedge dr 33637 tampa usa, florida, united states","8350 Parkedge Dr 33637 Tampa USA, Florida, United States",USA,US,8350 Parkedge Dr 33637 Tampa USA,Tampa,Florida,33637,城市中心点→门牌,1
 "USA|1205 technology parkway 50613 cedar falls united states, iowa","1205 Technology Parkway 50613 Cedar Falls United States, Iowa",USA,US,1205 Technology Parkway 50613 Cedar Falls United States,Cedar,Iowa,50613,城市中心点→门牌,1
 "USA|1205 technology pkwy 50613 cedar falls united states, iowa","1205 Technology Pkwy 50613 Cedar Falls United States, Iowa",USA,US,1205 Technology Pkwy 50613 Cedar Falls United States,Cedar,Iowa,50613,城市中心点→门牌,1
+"JPN|otemachi building, 1-8-1 otemachi, chiyoda-ku 100-0004 tokyo japan, 135-0061","Otemachi Building, 1-8-1 Otemachi, Chiyoda-ku 100-0004 Tokyo Japan, 135-0061",JPN,JP,"Otemachi Building, 1-8-1 Otemachi, Chiyoda-ku 100-0004 Tokyo Japan",Tokyo,,135-0061,城市中心点→门牌,1
 "USA|1301 fannin street 77002 houston united states, texas","1301 Fannin Street 77002 Houston United States, Texas",USA,US,1301 Fannin Street 77002 Houston United States,Houston,Texas,77002,城市中心点→门牌,1
 SGP|30 changi n way 498814 changi singapore,30 Changi N Way 498814 Changi Singapore,SGP,SG,30 Changi N Way 498814 Changi Singapore,Changi,,498814,城市中心点→门牌,1
 SGP|2 tai seng ave 534408 hougang singapore,2 Tai Seng Ave 534408 Hougang Singapore,SGP,SG,2 Tai Seng Ave 534408 Hougang Singapore,Hougang,,534408,城市中心点→门牌,1
@@ -1322,6 +1334,7 @@ NLD|kon. wilhelminaweg 471 3737 be groenekan netherlands,Kon. Wilhelminaweg 471 
 CAN|900 w hastings st v6c 1e1 vancouver canada,900 W Hastings St V6C 1E1 Vancouver Canada,CAN,CA,900 W Hastings St V6C 1E1 Vancouver Canada,Vancouver,,,城市中心点→门牌,1
 CAN|vancouver canada 6060 7070,Vancouver Canada 6060 7070,CAN,CA,Vancouver Canada 6060 7070,7070,,7070,城市中心点→门牌,1
 CAN|1050 w pender st v7x vancouver canada,1050 W Pender St V7X Vancouver Canada,CAN,CA,1050 W Pender St V7X Vancouver Canada,W,,1050,城市中心点→门牌,1
+"RUS|varshavskoe shosse, 125 moscow russia, russian federation","Varshavskoe Shosse, 125 Moscow Russia, Russian Federation",RUS,RU,"Varshavskoe Shosse, 125 Moscow Russia",Moscow,,,城市中心点→门牌,1
 "USA|1110 palms airport drive, suite 110 89119 las vegas united states, nevada","1110 Palms Airport Drive, Suite 110 89119 Las Vegas United States, Nevada",USA,US,"1110 Palms Airport Drive, Suite 110 89119 Las Vegas United States",Las,Nevada,89119,城市中心点→门牌,1
 LTU|lithuania,Lithuania,LTU,LT,,Lithuania,,,无坐标,1
 "USA|ashburn usa +81-3-3500-8111, united states","Ashburn USA +81-3-3500-8111, United States",USA,US,Ashburn USA +81-3-3500-8111,+81-3-3500-8111,,,城市中心点→门牌,1
@@ -1346,6 +1359,7 @@ POL|aleje jerozolimskie 65/79 00-697 warszawa poland,Aleje Jerozolimskie 65/79 0
 "USA|21701 filigree ct 20147 ashburn usa, district of columbia, united states","21701 Filigree Ct 20147 Ashburn USA, District of Columbia, United States",USA,US,21701 Filigree Ct 20147 Ashburn USA,Ashburn,District of Columbia,20147,城市中心点→门牌,1
 "USA|21721 filigree ct 20147 ashburn united states, district of columbia","21721 Filigree Ct 20147 Ashburn United States, District of Columbia",USA,US,21721 Filigree Ct 20147 Ashburn United States,Ashburn,District of Columbia,20147,城市中心点→门牌,1
 "USA|2100 m st nw, floor 1 20037 washington usa, district of columbia, united states","2100 M St NW, floor 1 20037 Washington USA, District of Columbia, United States",USA,US,"2100 M St NW, floor 1 20037 Washington USA",Washington,District of Columbia,20037,城市中心点→门牌,1
+"USA|1275 k street, nw, suite 700a 20005 washington united states, district of columbia","1275 K Street, NW, Suite 700A 20005 Washington United States, District of Columbia",USA,US,"1275 K Street, NW, Suite 700A 20005 Washington United States",Washington,District of Columbia,20005,城市中心点→门牌,1
 "USA|1099 14th st nw 20005 washington usa, district of columbia, united states","1099 14th St NW 20005 Washington USA, District of Columbia, United States",USA,US,1099 14th St NW 20005 Washington USA,Washington,District of Columbia,20005,城市中心点→门牌,1
 "USA|501 wazee st co 80204 denver united states, colorado","501 Wazee St CO 80204 Denver United States, Colorado",USA,US,501 Wazee St CO 80204 Denver United States,Denver,Colorado,,城市中心点→门牌,1
 "HKG|16-17/f well tech centre, 9 pat tat street 00852 san po kong hong kong","16-17/F Well Tech Centre, 9 Pat Tat Street 00852 San Po Kong Hong Kong",HKG,HK,"16-17/F Well Tech Centre, 9 Pat Tat Street 00852 San Po Kong Hong Kong",San,,00852,城市中心点→门牌,1
@@ -2456,7 +2470,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "USA|2805/2807 mission college blvd, santa clara, san jose, 95054, united states","2805/2807 Mission College Blvd, Santa Clara, San Jose, 95054, United States",USA,US,2805/2807 Mission College Blvd,Santa Clara,San Jose,95054,无坐标,1
 "USA|801 newhall st, san jose, 95110, united states","801 Newhall St, San Jose, 95110, United States",USA,US,801 Newhall St,San Jose,San Jose,95110,无坐标,1
 "USA|534 stockton ave, san jose, 95126, united states","534 Stockton Ave, San Jose, 95126, United States",USA,US,534 Stockton Ave,San Jose,San Jose,95126,无坐标,1
-"USA|55 south market street, san jose, 95113, united states","55 South Market Street, San Jose, 95113, United States",USA,US,55 South Market Street,San Jose,San Jose,95113,无坐标,1
 "USA|8050 camino arroyo dr, gilroy, san jose, 95020, united states","8050 Camino Arroyo Dr, Gilroy, San Jose, 95020, United States",USA,US,8050 Camino Arroyo Dr,Gilroy,San Jose,95020,无坐标,1
 "USA|2515 orchard pkwy, san jose, 95131, united states","2515 Orchard Pkwy, San Jose, 95131, United States",USA,US,2515 Orchard Pkwy,San Jose,San Jose,95131,无坐标,1
 "USA|2232 golf club rd, pittsburg, san jose, 94565, united states","2232 Golf Club Rd, Pittsburg, San Jose, 94565, United States",USA,US,2232 Golf Club Rd,Pittsburg,San Jose,94565,无坐标,1
@@ -2629,6 +2642,7 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "USA|445 n douglas st, el segundo, 90245, united states","445 N Douglas St, El Segundo, 90245, United States",USA,US,445 N Douglas St,El Segundo,El Segundo,90245,无坐标,1
 "USA|2260 e el segundo blvd, 90245, united states","2260 E El Segundo Blvd, 90245, United States",USA,US,2260 E El Segundo Blvd,El Segundo,El Segundo,90245,无坐标,1
 "USA|711 tank farm rd, san luis obispo, 93401, united states","711 Tank Farm Rd, San Luis Obispo, 93401, United States",USA,US,711 Tank Farm Rd,San Luis Obispo,San Luis Obispo,93401,无坐标,1
+"USA|3610 sacramento dr., san luis obispo, 93401, united states","3610 Sacramento Dr., San Luis Obispo, 93401, United States",USA,US,3610 Sacramento Dr.,San Luis Obispo,San Luis Obispo,93401,无坐标,1
 "USA|775 capitolio way, san luis obispo, 93401, united states","775 Capitolio Way, San Luis Obispo, 93401, United States",USA,US,775 Capitolio Way,San Luis Obispo,San Luis Obispo,93401,无坐标,1
 "USA|254 granada drive, san luis obispo, 93401, united states","254 Granada Drive, San Luis Obispo, 93401, United States",USA,US,254 Granada Drive,San Luis Obispo,San Luis Obispo,93401,无坐标,1
 "USA|mt poso conservation plant rd, bakersfield, 93308, united states","Mt Poso Conservation Plant Rd, Bakersfield, 93308, United States",USA,US,Mt Poso Conservation Plant Rd,Bakersfield,Bakersfield,93308,无坐标,1
@@ -2659,7 +2673,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "USA|19700 state hwy, manchester, manchester ca, 95459, united states","19700 State Hwy, Manchester, Manchester CA, 95459, United States",USA,US,19700 State Hwy,Manchester,Manchester CA,95459,无坐标,1
 "USA|282 s sycamore ave, rialto, san bernardino, 92376, united states","282 S Sycamore Ave, Rialto, San Bernardino, 92376, United States",USA,US,282 S Sycamore Ave,Rialto,San Bernardino,92376,无坐标,1
 "USA|5705 industrial parkway, san bernardino, 92407, united states","5705 Industrial Parkway, San Bernardino, 92407, United States",USA,US,5705 Industrial Parkway,San Bernardino,San Bernardino,92407,无坐标,1
-"USA|1102 grand ave., kansas city, kansas city mo, 64106, united states","1102 Grand Ave., Kansas City, Kansas City MO, 64106, United States",USA,US,1102 Grand Ave.,Kansas City,Kansas City MO,64106,无坐标,1
 "USA|6301 winchester ave, kansas city, kansas city mo, 64133, united states","6301 Winchester Ave, Kansas City, Kansas City MO, 64133, United States",USA,US,6301 Winchester Ave,Kansas City,Kansas City MO,64133,无坐标,1
 "USA|324 east 11th st., kansas city, kansas city mo, 64106, united states","324 East 11th St., Kansas City, Kansas City MO, 64106, United States",USA,US,324 East 11th St.,Kansas City,Kansas City MO,64106,无坐标,1
 "USA|1530 swift st., kansas city, kansas city mo, 64116, united states","1530 Swift St., Kansas City, Kansas City MO, 64116, United States",USA,US,1530 Swift St.,Kansas City,Kansas City MO,64116,无坐标,1
@@ -2971,6 +2984,7 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "USA|95 christopher columbus dr, jersey city, hudson county, 07302, united states","95 Christopher Columbus Dr, Jersey City, Hudson County, 07302, United States",USA,US,95 Christopher Columbus Dr,Jersey City,Hudson County,07302,无坐标,1
 "USA|15 enterprise ave north, secaucus, 07094, united states","15 Enterprise Ave North, Secaucus, 07094, United States",USA,US,15 Enterprise Ave North,Secaucus,Secaucus,07094,无坐标,1
 "USA|200b meadowlands pkwy, secaucus, 07094, united states","200B Meadowlands Pkwy, Secaucus, 07094, United States",USA,US,200B Meadowlands Pkwy,Secaucus,Secaucus,07094,无坐标,1
+"USA|110b meadowlands pkwy, secaucus, 07094, united states","110B Meadowlands Pkwy, Secaucus, 07094, United States",USA,US,110B Meadowlands Pkwy,Secaucus,Secaucus,07094,无坐标,1
 "USA|200 meadowlands pkwy, secaucus, 07094, united states","200 Meadowlands Pkwy, Secaucus, 07094, United States",USA,US,200 Meadowlands Pkwy,Secaucus,Secaucus,07094,无坐标,1
 "USA|1 enterprise ave n, secaucus, 07094, united states","1 Enterprise Ave N, Secaucus, 07094, United States",USA,US,1 Enterprise Ave N,Secaucus,Secaucus,07094,无坐标,1
 "USA|2 emerson ln, secaucus, 07094, united states","2 Emerson Ln, Secaucus, 07094, United States",USA,US,2 Emerson Ln,Secaucus,Secaucus,07094,无坐标,1
@@ -2996,6 +3010,7 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "USA|440 w kennedy blvd, orlando, 32810, united states","440 W Kennedy Blvd, Orlando, 32810, United States",USA,US,440 W Kennedy Blvd,Orlando,Orlando,32810,无坐标,1
 "USA|8251 presidents drive, orlando, 32809, united states","8251 Presidents Drive, Orlando, 32809, United States",USA,US,8251 Presidents Drive,Orlando,Orlando,32809,无坐标,1
 "USA|1101 n keller rd, orlando, 32810, united states","1101 N Keller Rd, Orlando, 32810, United States",USA,US,1101 N Keller Rd,Orlando,Orlando,32810,无坐标,1
+"USA|380 south lakew destiny drive, orlando, 32810, united states","380 South Lakew Destiny Drive, Orlando, 32810, United States",USA,US,380 South Lakew Destiny Drive,Orlando,Orlando,32810,无坐标,1
 "USA|7003 presidents dr, oak ridge, orlando, 32809, united states","7003 Presidents Dr, Oak Ridge, Orlando, 32809, United States",USA,US,7003 Presidents Dr,Oak Ridge,Orlando,32809,无坐标,1
 "USA|510 w. columbia street, orlando, 32805, united states","510 W. Columbia Street, Orlando, 32805, United States",USA,US,510 W. Columbia Street,Orlando,Orlando,32805,无坐标,1
 "USA|36 ne 2nd street, miami, 33132, united states","36 NE 2nd Street, Miami, 33132, United States",USA,US,36 NE 2nd Street,Miami,Miami,33132,无坐标,5
@@ -3130,7 +3145,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "USA|9490 meridian way, west chester, cincinnati, 45069, united states","9490 Meridian Way, West Chester, Cincinnati, 45069, United States",USA,US,9490 Meridian Way,West Chester,Cincinnati,45069,无坐标,1
 "USA|6787 green meadows drive, lewis center, columbus, 43035, united states","6787 Green Meadows Drive, Lewis Center, Columbus, 43035, United States",USA,US,6787 Green Meadows Drive,Lewis Center,Columbus,43035,无坐标,1
 "USA|35 collegeview road, westerville, columbus, 43081, united states","35 Collegeview Road, Westerville, Columbus, 43081, United States",USA,US,35 Collegeview Road,Westerville,Columbus,43081,无坐标,1
-"USA|565 metro place south, dublin, columbus, 43017, united states","565 Metro Place South, Dublin, Columbus, 43017, United States",USA,US,565 Metro Place South,Dublin,Columbus,43017,无坐标,1
 "USA|6525 new albany rd e, columbus, 43054, united states","6525 New Albany Rd E, Columbus, 43054, United States",USA,US,6525 New Albany Rd E,New Albany,Columbus,43054,无坐标,1
 "USA|7000 souder road, new albany, columbus, 43054, united states","7000 Souder Road, New Albany, Columbus, 43054, United States",USA,US,7000 Souder Road,New Albany,Columbus,43054,无坐标,1
 "USA|8180 green meadows dr n, north lewis center, columbus, 43035, united states","8180 Green Meadows Dr N, North Lewis Center, Columbus, 43035, United States",USA,US,8180 Green Meadows Dr N,North Lewis Center,Columbus,43035,无坐标,1
@@ -4845,8 +4859,9 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "USA|939 elkridge landing road, linthicum heights, md, usa, united states","939 Elkridge Landing Road, Linthicum Heights, MD, USA, United States",USA,US,"939 Elkridge Landing Road, Linthicum Heights, MD, USA",,,,无坐标,1
 "USA|6731 columbia gateway drive, columbia, md, usa, united states","6731 Columbia Gateway Drive, Columbia, MD, USA, United States",USA,US,"6731 Columbia Gateway Drive, Columbia, MD, USA",,,,无坐标,1
 "USA|2100 m street northwest, washington d.c., district of columbia 20037, usa, united states","2100 M Street Northwest, Washington D.C., District of Columbia 20037, USA, United States",USA,US,"2100 M Street Northwest, Washington D.C., District of Columbia 20037, USA",,,,无坐标,1
-"USA|1275 k street northwest, washington, dc, usa, united states","1275 K Street Northwest, Washington, DC, USA, United States",USA,US,"1275 K Street Northwest, Washington, DC, USA",,,,无坐标,2
+"USA|1099 14th street northwest, downtown, washington, dc, usa, united states","1099 14th Street Northwest, Downtown, Washington, DC, USA, United States",USA,US,"1099 14th Street Northwest, Downtown, Washington, DC, USA",,,,无坐标,1
 "USA|1120 vermont ave nw, washington, dc, usa, united states","1120 Vermont Ave NW, Washington, DC, USA, United States",USA,US,"1120 Vermont Ave NW, Washington, DC, USA",,,,无坐标,1
+"USA|1275 k street northwest, washington, dc, usa, united states","1275 K Street Northwest, Washington, DC, USA, United States",USA,US,"1275 K Street Northwest, Washington, DC, USA",,,,无坐标,1
 "USA|washington d. c., distrito de columbia, ee. uu., united states","Washington D. C., Distrito de Columbia, EE. UU., United States",USA,US,"Washington D. C., Distrito de Columbia, EE. UU.",,,,无坐标,1
 "USA|44274 round table plaza bldg l, ashburn, va 20147, usa, united states","44274 Round Table Plaza bldg l, Ashburn, VA 20147, USA, United States",USA,US,"44274 Round Table Plaza bldg l, Ashburn, VA 20147, USA",,,,无坐标,1
 "USA|21571 beaumeade circle, ashburn, va 20147, usa, united states","21571 Beaumeade Circle, Ashburn, VA 20147, USA, United States",USA,US,"21571 Beaumeade Circle, Ashburn, VA 20147, USA",,,,无坐标,1
@@ -5070,7 +5085,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "USA|8000 excelsior drive, madison, wi, usa, united states","8000 Excelsior Drive, Madison, WI, USA, United States",USA,US,"8000 Excelsior Drive, Madison, WI, USA",,,,无坐标,1
 "USA|2915 s 5th ct, milwaukee, wi, usa, united states","2915 S 5th Ct, Milwaukee, WI, USA, United States",USA,US,"2915 S 5th Ct, Milwaukee, WI, USA",,,,无坐标,1
 "USA|141 market avenue, port edwards, wi, usa, united states","141 Market Avenue, Port Edwards, WI, USA, United States",USA,US,"141 Market Avenue, Port Edwards, WI, USA",,,,无坐标,1
-"USA|port washington, wisconsin, united states","Port Washington, Wisconsin, United States",USA,US,"Port Washington, Wisconsin, United States",,,,无坐标,1
 "USA|13935 bishops drive, brookfield, wisconsin 53005, united states","13935 Bishops Drive, Brookfield, Wisconsin 53005, United States",USA,US,"13935 Bishops Drive, Brookfield, Wisconsin 53005, United States",,,,无坐标,1
 "USA|401 6th street north, birmingham, al, usa, united states","401 6th Street North, Birmingham, AL, USA, United States",USA,US,"401 6th Street North, Birmingham, AL, USA",,,,无坐标,1
 "USA|208 telegraph rd, mobile, al, ee. uu., united states","208 Telegraph Rd, Mobile, AL, EE. UU., United States",USA,US,"208 Telegraph Rd, Mobile, AL, EE. UU.",,,,无坐标,1
@@ -5702,7 +5716,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "DEU|eschborner landstraße 100, 60489 frankfurt am main, frankfurt-mitte-west, germany","Eschborner Landstraße 100, 60489 Frankfurt am Main, Frankfurt-Mitte-West, Germany",DEU,DE,"Eschborner Landstraße 100, 60489 Frankfurt am Main, Frankfurt-Mitte-West, Germany",,,,无坐标,1
 "DEU|karl-landsteiner-ring 4, 65428 rüsselsheim am main-königstädten, germany","Karl-Landsteiner-Ring 4, 65428 Rüsselsheim am Main-Königstädten, Germany",DEU,DE,"Karl-Landsteiner-Ring 4, 65428 Rüsselsheim am Main-Königstädten, Germany",,,,无坐标,1
 "DEU|vantage data center - fra11, goethering 27, offenbach am main, germany","Vantage Data center - FRA11, Goethering 27, Offenbach am Main, Germany",DEU,DE,"Vantage Data center - FRA11, Goethering 27, Offenbach am Main, Germany",,,,无坐标,1
-"DEU|40599 düsseldorf, germany","40599 Düsseldorf, Germany",DEU,DE,"40599 Düsseldorf, Germany",,,,无坐标,1
 "DEU|voltastraße 15, 65795 hattersheim am main, germany","Voltastraße 15, 65795 Hattersheim am Main, Germany",DEU,DE,"Voltastraße 15, 65795 Hattersheim am Main, Germany",,,,无坐标,1
 "DEU|taubenstraße 7-9, frankfurt, germany","Taubenstraße 7-9, Frankfurt, Germany",DEU,DE,"Taubenstraße 7-9, Frankfurt, Germany",,,,无坐标,1
 "DEU|digital realty frankfurt fra28, lyoner straße 28, 60528 frankfurt, he, germany","Digital Realty Frankfurt FRA28, Lyoner Straße 28, 60528 Frankfurt, HE, Germany",DEU,DE,"Digital Realty Frankfurt FRA28, Lyoner Straße 28, 60528 Frankfurt, HE, Germany",,,,无坐标,1
@@ -5794,7 +5807,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "DEU|in der steele 43, düsseldorf, germany","In der Steele 43, Düsseldorf, Germany",DEU,DE,"In der Steele 43, Düsseldorf, Germany",,,,无坐标,1
 "DEU|friedrich-wöhler-straße 67, 53117 bonn, germany","Friedrich-Wöhler-Straße 67, 53117 Bonn, Germany",DEU,DE,"Friedrich-Wöhler-Straße 67, 53117 Bonn, Germany",,,,无坐标,1
 "DEU|theodor-babilon-straße 1, cologne, germany","Theodor-Babilon-Straße 1, Cologne, Germany",DEU,DE,"Theodor-Babilon-Straße 1, Cologne, Germany",,,,无坐标,1
-"DEU|ellerstraße 101, 40721 hilden, germany","Ellerstraße 101, 40721 Hilden, Germany",DEU,DE,"Ellerstraße 101, 40721 Hilden, Germany",,,,无坐标,1
 "DEU|funkenbergquartier, schüchtermannstraße, 44623 herne, germany","Funkenbergquartier, Schüchtermannstraße, 44623 Herne, Germany",DEU,DE,"Funkenbergquartier, Schüchtermannstraße, 44623 Herne, Germany",,,,无坐标,1
 "DEU|dillenburger str. 70a, 51105 cologne, kalk, germany","Dillenburger Str. 70a, 51105 Cologne, Kalk, Germany",DEU,DE,"Dillenburger Str. 70a, 51105 Cologne, Kalk, Germany",,,,无坐标,1
 "DEU|dornierstraße 10, 51381 leverkusen-quettingen, germany","Dornierstraße 10, 51381 Leverkusen-Quettingen, Germany",DEU,DE,"Dornierstraße 10, 51381 Leverkusen-Quettingen, Germany",,,,无坐标,1
@@ -5851,6 +5863,7 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "DEU|hafenstraße 3, 77694 kehl, bw, deutschland, germany","Hafenstraße 3, 77694 Kehl, BW, Deutschland, Germany",DEU,DE,"Hafenstraße 3, 77694 Kehl, BW, Deutschland",,,,无坐标,2
 "DEU|konstanz, germany","Konstanz, Germany",DEU,DE,"Konstanz, Germany",,,,无坐标,1
 "DEU|ruppmannstraße 33, 70565 stuttgart-vaihingen, bw, germany","Ruppmannstraße 33, 70565 Stuttgart-Vaihingen, BW, Germany",DEU,DE,"Ruppmannstraße 33, 70565 Stuttgart-Vaihingen, BW, Germany",,,,无坐标,1
+"DEU|zettachring 10a, 70567 stuttgart-möhringen, baden-württemberg, germany","Zettachring 10A, 70567 Stuttgart-Möhringen, Baden-Württemberg, Germany",DEU,DE,"Zettachring 10A, 70567 Stuttgart-Möhringen, Baden-Württemberg, Germany",,,,无坐标,1
 "DEU|ilk internet gmbh, am sandfeld, karlsruhe-neureut, alemania, germany","ILK INTERNET GmbH, Am Sandfeld, Karlsruhe-Neureut, Alemania, Germany",DEU,DE,"ILK INTERNET GmbH, Am Sandfeld, Karlsruhe-Neureut, Alemania",,,,无坐标,1
 "DEU|science park iii, ulm, ulm, baden-württemberg, germany","Science Park III, Ulm, Ulm, Baden-Württemberg, Germany",DEU,DE,"Science Park III, Ulm, Ulm, Baden-Württemberg, Germany",,,,无坐标,1
 "DEU|am heilbrunnen 115, 72766 reutlingen, germany","Am Heilbrunnen 115, 72766 Reutlingen, Germany",DEU,DE,"Am Heilbrunnen 115, 72766 Reutlingen, Germany",,,,无坐标,1
@@ -5860,7 +5873,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "DEU|karlsruhe, alemania, germany","Karlsruhe, Alemania, Germany",DEU,DE,"Karlsruhe, Alemania",,,,无坐标,1
 "FRA|9 rue du bassin de l'industrie 6700, strasbourg, france","9 Rue du Bassin de l'Industrie 6700, Strasbourg, France",FRA,FR,"9 Rue du Bassin de l'Industrie 6700, Strasbourg, France",,,,无坐标,1
 "FRA|1 rue claude chappe, 67000 strasbourg, france","1 Rue Claude Chappe, 67000 Strasbourg, France",FRA,FR,"1 Rue Claude Chappe, 67000 Strasbourg, France",,,,无坐标,1
-"FRA|67400 rue jean-dominique cassini, illkirch-graffenstaden, france","67400 Rue Jean-Dominique Cassini, Illkirch-Graffenstaden, France",FRA,FR,"67400 Rue Jean-Dominique Cassini, Illkirch-Graffenstaden, France",,,,无坐标,1
 "FRA|rue jean-dominique cassini, 67400 illkirch-graffenstaden, france","Rue Jean-Dominique Cassini, 67400 Illkirch-Graffenstaden, France",FRA,FR,"Rue Jean-Dominique Cassini, 67400 Illkirch-Graffenstaden, France",,,,无坐标,1
 "FRA|strasbourg, bas-rhin, france","Strasbourg, Bas-Rhin, France",FRA,FR,"Strasbourg, Bas-Rhin, France",,,,无坐标,1
 "CHE|josefstrasse 225, zürich, switzerland","Josefstrasse 225, Zürich, Switzerland",CHE,CH,"Josefstrasse 225, Zürich, Switzerland",,,,无坐标,1
@@ -5917,6 +5929,10 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "DEU|züricher straße 569, bremen-osterholz, alemania, germany","Züricher Straße 569, Bremen-Osterholz, Alemania, Germany",DEU,DE,"Züricher Straße 569, Bremen-Osterholz, Alemania",,,,无坐标,1
 "DEU|hermann-ritter-straße 110, 28197 bremen-woltmershausen, germany","Hermann-Ritter-Straße 110, 28197 Bremen-Woltmershausen, Germany",DEU,DE,"Hermann-Ritter-Straße 110, 28197 Bremen-Woltmershausen, Germany",,,,无坐标,1
 "DEU|hermann-ritter-straße 108, 28197 bremen, germany","Hermann-Ritter-Straße 108, 28197 Bremen, Germany",DEU,DE,"Hermann-Ritter-Straße 108, 28197 Bremen, Germany",,,,无坐标,1
+"DEU|zwinglistraße 31, bremen, alemania, germany","Zwinglistraße 31, Bremen, Alemania, Germany",DEU,DE,"Zwinglistraße 31, Bremen, Alemania",,,,无坐标,1
+"DEU|calvinstraße 31b, 28217 bremen-walle, germany","Calvinstraße 31b, 28217 Bremen-Walle, Germany",DEU,DE,"Calvinstraße 31b, 28217 Bremen-Walle, Germany",,,,无坐标,1
+"DEU|calvinstraße 31c, 28217 bremen-walle, alemania, germany","Calvinstraße 31c, 28217 Bremen-Walle, Alemania, Germany",DEU,DE,"Calvinstraße 31c, 28217 Bremen-Walle, Alemania",,,,无坐标,1
+"DEU|calvinstraße 31d, 28217 bremen-walle, alemania, germany","Calvinstraße 31d, 28217 Bremen-Walle, Alemania, Germany",DEU,DE,"Calvinstraße 31d, 28217 Bremen-Walle, Alemania",,,,无坐标,1
 "DEU|otto-hahn-straße, 26919 brake (unterweser), germany","Otto-Hahn-Straße, 26919 Brake (Unterweser), Germany",DEU,DE,"Otto-Hahn-Straße, 26919 Brake (Unterweser), Germany",,,,无坐标,1
 "DEU|brieselang, germany","Brieselang, Germany",DEU,DE,"Brieselang, Germany",,,,无坐标,1
 "DEU|bundesstraße 5, 14641 wustermark-elstal, germany","Bundesstraße 5, 14641 Wustermark-Elstal, Germany",DEU,DE,"Bundesstraße 5, 14641 Wustermark-Elstal, Germany",,,,无坐标,1
@@ -5936,6 +5952,7 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "DEU|langenhagen, germany","Langenhagen, Germany",DEU,DE,"Langenhagen, Germany",,,,无坐标,1
 "DEU|limburg an der lahn, alemania, germany","Limburg an der Lahn, Alemania, Germany",DEU,DE,"Limburg an der Lahn, Alemania",,,,无坐标,1
 "DEU|ringstraße, kiel, alemania, germany","Ringstraße, Kiel, Alemania, Germany",DEU,DE,"Ringstraße, Kiel, Alemania",,,,无坐标,1
+"DEU|projensdorfer str. 324, 24106 kiel, wik, germany","Projensdorfer Str. 324, 24106 Kiel, Wik, Germany",DEU,DE,"Projensdorfer Str. 324, 24106 Kiel, Wik, Germany",,,,无坐标,1
 "DEU|itzehoe, alemania, germany","Itzehoe, Alemania, Germany",DEU,DE,"Itzehoe, Alemania",,,,无坐标,1
 "DEU|in der aue 2, 57584 wallmenroth-bruche, germany","In der Aue 2, 57584 Wallmenroth-Bruche, Germany",DEU,DE,"In der Aue 2, 57584 Wallmenroth-Bruche, Germany",,,,无坐标,1
 "DEU|lübecker straße 2, 39124 magdeburg, germany","Lübecker Straße 2, 39124 Magdeburg, Germany",DEU,DE,"Lübecker Straße 2, 39124 Magdeburg, Germany",,,,无坐标,1
@@ -5968,7 +5985,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "GBR|newport, uk, united kingdom","Newport, UK, United Kingdom",GBR,GB,"Newport, UK",,,,无坐标,1
 "GBR|7 greenwich view place, london e14 9nn, united kingdom","7 Greenwich View Place, London E14 9NN, United Kingdom",GBR,GB,"7 Greenwich View Place, London E14 9NN, United Kingdom",,,,无坐标,1
 "GBR|digital realty cloud house west (bonnington house), millharbour, london e14 9sz, uk, united kingdom","Digital Realty Cloud House West (Bonnington House), Millharbour, London E14 9SZ, UK, United Kingdom",GBR,GB,"Digital Realty Cloud House West (Bonnington House), Millharbour, London E14 9SZ, UK",,,,无坐标,1
-"GBR|goldsworth park trading estate, woking gu21 3ba, uk, united kingdom","Goldsworth Park Trading Estate, Woking GU21 3BA, UK, United Kingdom",GBR,GB,"Goldsworth Park Trading Estate, Woking GU21 3BA, UK",,,,无坐标,1
 "GBR|westgate estate, staines road, feltham tw14 8rs, uk, united kingdom","Westgate Estate, Staines Road, Feltham TW14 8RS, UK, United Kingdom",GBR,GB,"Westgate Estate, Staines Road, Feltham TW14 8RS, UK",,,,无坐标,1
 "GBR|1 berry street, aberdeen, uk, united kingdom","1 Berry Street, Aberdeen, UK, United Kingdom",GBR,GB,"1 Berry Street, Aberdeen, UK",,,,无坐标,1
 "GBR|hypergood ltd, unit 2, matrix estate., coronation road, london, uk, united kingdom","Hypergood Ltd, Unit 2, Matrix Estate., Coronation Road, London, UK, United Kingdom",GBR,GB,"Hypergood Ltd, Unit 2, Matrix Estate., Coronation Road, London, UK",,,,无坐标,1
@@ -6025,7 +6041,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "GBR|pure offices warrington, lakeside drive, centre park square, warrington wa1 1rw, uk, united kingdom","Pure Offices Warrington, Lakeside Drive, Centre Park Square, Warrington WA1 1RW, UK, United Kingdom",GBR,GB,"Pure Offices Warrington, Lakeside Drive, Centre Park Square, Warrington WA1 1RW, UK",,,,无坐标,1
 "GBR|11-15 hunslet road, leeds, west yorkshire ls10 1jq, united kingdom","11-15 Hunslet Road, Leeds, West Yorkshire LS10 1JQ, United Kingdom",GBR,GB,"11-15 Hunslet Road, Leeds, West Yorkshire LS10 1JQ, United Kingdom",,,,无坐标,1
 "GBR|monckton road, wakefield, uk, united kingdom","Monckton Road, Wakefield, UK, United Kingdom",GBR,GB,"Monckton Road, Wakefield, UK",,,,无坐标,1
-"GBR|york, uk, united kingdom","York, UK, United Kingdom",GBR,GB,"York, UK",,,,无坐标,1
 "GBR|hunslet lane, leeds, west yorkshire ls10 1jw, united kingdom","Hunslet Lane, Leeds, West Yorkshire LS10 1JW, United Kingdom",GBR,GB,"Hunslet Lane, Leeds, West Yorkshire LS10 1JW, United Kingdom",,,,无坐标,1
 "GBR|50 pontefract lane, leeds ls9 9hn, uk, united kingdom","50 Pontefract Lane, Leeds LS9 9HN, UK, United Kingdom",GBR,GB,"50 Pontefract Lane, Leeds LS9 9HN, UK",,,,无坐标,1
 "GBR|gelderd close, holbeck, leeds ls12 6ds, united kingdom","Gelderd Close, Holbeck, Leeds LS12 6DS, United Kingdom",GBR,GB,"Gelderd Close, Holbeck, Leeds LS12 6DS, United Kingdom",,,,无坐标,1
@@ -6042,7 +6057,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "GBR|bradford, united kingdom","Bradford, United Kingdom",GBR,GB,"Bradford, United Kingdom",,,,无坐标,1
 "GBR|101 finsbury pavement, london, uk, united kingdom","101 Finsbury Pavement, London, UK, United Kingdom",GBR,GB,"101 Finsbury Pavement, London, UK",,,,无坐标,1
 "GBR|5 greenwich view place, london, uk, united kingdom","5 Greenwich View Place, London, UK, United Kingdom",GBR,GB,"5 Greenwich View Place, London, UK",,,,无坐标,1
-"GBR|oliver's yard, london ec1y 1hq, uk, united kingdom","Oliver's Yard, London EC1Y 1HQ, UK, United Kingdom",GBR,GB,"Oliver's Yard, London EC1Y 1HQ, UK",,,,无坐标,1
 "GBR|260-262 goswell road, angel, london ec1v 7eb, uk, united kingdom","260-262 Goswell Road, Angel, London EC1V 7EB, UK, United Kingdom",GBR,GB,"260-262 Goswell Road, Angel, London EC1V 7EB, UK",,,,无坐标,1
 "GBR|15 rathbone street, london w1t 1nb, uk, united kingdom","15 Rathbone Street, London W1T 1NB, UK, United Kingdom",GBR,GB,"15 Rathbone Street, London W1T 1NB, UK",,,,无坐标,1
 "GBR|2nd floor, 100 liverpool street, london ec2m 2at, united kingdom","2nd floor, 100 Liverpool Street, London EC2M 2AT, United Kingdom",GBR,GB,"2nd floor, 100 Liverpool Street, London EC2M 2AT, United Kingdom",,,,无坐标,1
@@ -6085,7 +6099,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "GBR|5 gatwick road, crawley, uk, united kingdom","5 Gatwick Road, Crawley, UK, United Kingdom",GBR,GB,"5 Gatwick Road, Crawley, UK",,,,无坐标,1
 "GBR|saint eligius way, bedlington, uk, united kingdom","Saint Eligius Way, Bedlington, UK, United Kingdom",GBR,GB,"Saint Eligius Way, Bedlington, UK",,,,无坐标,1
 "GBR|skinnerburn road car park, skinnerburn road, newcastle upon tyne ne4 7an, uk, united kingdom","Skinnerburn Road Car Park, Skinnerburn Road, Newcastle upon Tyne NE4 7AN, UK, United Kingdom",GBR,GB,"Skinnerburn Road Car Park, Skinnerburn Road, Newcastle upon Tyne NE4 7AN, UK",,,,无坐标,1
-"GBR|new york way, shiremoor, north shields, tyne and wear ne27 0qf, uk, united kingdom","New York Way, Shiremoor, North Shields, Tyne and Wear NE27 0QF, UK, United Kingdom",GBR,GB,"New York Way, Shiremoor, North Shields, Tyne and Wear NE27 0QF, UK",,,,无坐标,1
 "GBR|42 neville street, newcastle upon tyne, uk, united kingdom","42 Neville Street, Newcastle upon Tyne, UK, United Kingdom",GBR,GB,"42 Neville Street, Newcastle upon Tyne, UK",,,,无坐标,1
 "GBR|bridge view, stepney lane, newcastle upon tyne ne1 6pn, uk, united kingdom","Bridge View, Stepney Lane, Newcastle upon Tyne NE1 6PN, UK, United Kingdom",GBR,GB,"Bridge View, Stepney Lane, Newcastle upon Tyne NE1 6PN, UK",,,,无坐标,1
 "GBR|newcastle upon tyne, reino unido, united kingdom","Newcastle upon Tyne, Reino Unido, United Kingdom",GBR,GB,"Newcastle upon Tyne, Reino Unido",,,,无坐标,1
@@ -6116,7 +6129,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "GBR|swindon, united kingdom","Swindon, United Kingdom",GBR,GB,"Swindon, United Kingdom",,,,无坐标,1
 "GBR|east london, reino unido, united kingdom","East London, Reino Unido, United Kingdom",GBR,GB,"East London, Reino Unido",,,,无坐标,1
 "GBR|43 temple row, temple row, birmingham, uk, united kingdom","43 Temple Row, Temple Row, Birmingham, UK, United Kingdom",GBR,GB,"43 Temple Row, Temple Row, Birmingham, UK",,,,无坐标,1
-"GBR|the garrison, 3 westley st, birmingham b9 4er, uk, united kingdom","The Garrison, 3 Westley St, Birmingham B9 4ER, UK, United Kingdom",GBR,GB,"The Garrison, 3 Westley St, Birmingham B9 4ER, UK",,,B9 4ER,无坐标,1
 "GBR|19 lionel st, birmingham b3 1aq, united kingdom","19 Lionel St, Birmingham B3 1AQ, United Kingdom",GBR,GB,"19 Lionel St, Birmingham B3 1AQ, United Kingdom",,,,无坐标,1
 "GBR|16 queen's road, coventry, uk, united kingdom","16 Queen's Road, Coventry, UK, United Kingdom",GBR,GB,"16 Queen's Road, Coventry, UK",,,,无坐标,1
 "GBR|ravensbank drive, redditch, uk, united kingdom","Ravensbank Drive, Redditch, UK, United Kingdom",GBR,GB,"Ravensbank Drive, Redditch, UK",,,,无坐标,1
@@ -6251,7 +6263,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "CAN|brampton, on, canada","Brampton, ON, Canada",CAN,CA,"Brampton, ON, Canada",,,,无坐标,1
 "CAN|3600 steeles ave e, markham, ontario l3r 9z7, canada","3600 Steeles Ave E, Markham, Ontario L3R 9Z7, Canada",CAN,CA,"3600 Steeles Ave E, Markham, Ontario L3R 9Z7, Canada",,,,无坐标,1
 "CAN|1930 maynard rd se unit 22, calgary, ab t2e 6j8, canada","1930 Maynard Rd SE unit 22, Calgary, AB T2E 6J8, Canada",CAN,CA,"1930 Maynard Rd SE unit 22, Calgary, AB T2E 6J8, Canada",,,,无坐标,1
-"CAN|175 west cordova street, vancouver, bc, canada","175 West Cordova Street, Vancouver, BC, Canada",CAN,CA,"175 West Cordova Street, Vancouver, BC, Canada",,,,无坐标,1
 "CAN|17 vondrau dr, cambridge, on n3e 1b8, canada","17 Vondrau Dr, Cambridge, ON N3E 1B8, Canada",CAN,CA,"17 Vondrau Dr, Cambridge, ON N3E 1B8, Canada",,,,无坐标,1
 "CAN|77 fima crescent #75, etobicoke, on m8w 3r1, canada","77 Fima Crescent #75, Etobicoke, ON M8W 3R1, Canada",CAN,CA,"77 Fima Crescent #75, Etobicoke, ON M8W 3R1, Canada",,,,无坐标,1
 "CAN|95 via renzo drive, richmond hill, on l4s 0b4, canada","95 Via Renzo Drive, Richmond Hill, ON L4S 0B4, Canada",CAN,CA,"95 Via Renzo Drive, Richmond Hill, ON L4S 0B4, Canada",,,,无坐标,1
@@ -6393,7 +6404,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "CAN|v0h 1e0, christina lake, british columbia, canada","V0H 1E0, Christina Lake, British Columbia, Canada",CAN,CA,"V0H 1E0, Christina Lake, British Columbia, Canada",,,,无坐标,1
 "CAN|kamloops, british columbia, canadá, canada","Kamloops, British Columbia, Canadá, Canada",CAN,CA,"Kamloops, British Columbia, Canadá",,,,无坐标,1
 "CAN|4311 boban drive, nanaimo, british columbia v9t 5v9, canada","4311 Boban Drive, Nanaimo, British Columbia V9T 5V9, Canada",CAN,CA,"4311 Boban Drive, Nanaimo, British Columbia V9T 5V9, Canada",,,,无坐标,1
-"CAN|149 high plains place, alberta, canada","149 High Plains Place, Alberta, Canada",CAN,CA,"149 High Plains Place, Alberta, Canada",,,,无坐标,1
 "CAN|34 highland park way northeast, airdrie, alberta, canada","34 Highland Park Way Northeast, Airdrie, Alberta, Canada",CAN,CA,"34 Highland Park Way Northeast, Airdrie, Alberta, Canada",,,,无坐标,1
 "CAN|1313 10 avenue southwest, beltline, calgary, alberta, canadá, canada","1313 10 Avenue Southwest, Beltline, Calgary, Alberta, Canadá, Canada",CAN,CA,"1313 10 Avenue Southwest, Beltline, Calgary, Alberta, Canadá",,,,无坐标,1
 "CAN|7007 54th st se, calgary, ab, canada","7007 54th St SE, Calgary, AB, Canada",CAN,CA,"7007 54th St SE, Calgary, AB, Canada",,,,无坐标,1
@@ -6420,7 +6430,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "CAN|17204 114 ave, edmonton, alberta, canadá, canada","17204 114 Ave, Edmonton, Alberta, Canadá, Canada",CAN,CA,"17204 114 Ave, Edmonton, Alberta, Canadá",,,,无坐标,1
 "CAN|10200 102 ave, edmonton, alberta, canadá, canada","10200 102 Ave, Edmonton, Alberta, Canadá, Canada",CAN,CA,"10200 102 Ave, Edmonton, Alberta, Canadá",,,,无坐标,1
 "CAN|34 highland park way northeast #00, airdrie, alberta, canadá, canada","34 Highland Park Way Northeast #00, Airdrie, Alberta, Canadá, Canada",CAN,CA,"34 Highland Park Way Northeast #00, Airdrie, Alberta, Canadá",,,,无坐标,1
-"CAN|3015 5 avenue northeast suite 250, calgary, ab, canadá, canada","3015 5 Avenue Northeast suite 250, Calgary, AB, Canadá, Canada",CAN,CA,"3015 5 Avenue Northeast suite 250, Calgary, AB, Canadá",,,,无坐标,1
 "CAN|union st, saint john, nb, canada","Union St, Saint John, NB, Canada",CAN,CA,"Union St, Saint John, NB, Canada",,,,无坐标,1
 "CAN|millidgeville, saint john, nb, canada","Millidgeville, Saint John, NB, Canada",CAN,CA,"Millidgeville, Saint John, NB, Canada",,,,无坐标,1
 "CAN|770 st george blvd, moncton, new brunswick, canada","770 St George Blvd, Moncton, New Brunswick, Canada",CAN,CA,"770 St George Blvd, Moncton, New Brunswick, Canada",,,,无坐标,1
@@ -6493,6 +6502,7 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "FRA|21 rue de la motte, 93300 aubervilliers, france","21 Rue de la Motte, 93300 Aubervilliers, France",FRA,FR,"21 Rue de la Motte, 93300 Aubervilliers, France",,,,无坐标,1
 "FRA|22 avenue des nations, villepinte, france","22 Avenue des Nations, Villepinte, France",FRA,FR,"22 Avenue des Nations, Villepinte, France",,,,无坐标,1
 "FRA|7 route de villejust, 91620 nozay, france","7 Route de Villejust, 91620 Nozay, France",FRA,FR,"7 Route de Villejust, 91620 Nozay, France",,,,无坐标,1
+"FRA|58 boulevard lefebvre, 75015 paris, france","58 Boulevard Lefebvre, 75015 Paris, France",FRA,FR,"58 Boulevard Lefebvre, 75015 Paris, France",,,,无坐标,1
 "FRA|91830 le coudray-montceaux, france","91830 Le Coudray-Montceaux, France",FRA,FR,"91830 Le Coudray-Montceaux, France",,,,无坐标,1
 "FRA|16 avenue joseph froelicher, 77600 ferrières-en-brie, france","16 Avenue Joseph Froelicher, 77600 Ferrières-en-Brie, France",FRA,FR,"16 Avenue Joseph Froelicher, 77600 Ferrières-en-Brie, France",,,,无坐标,1
 "FRA|parís, francia, france","París, Francia, France",FRA,FR,"París, Francia",,,,无坐标,1
@@ -6500,7 +6510,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "FRA|15 rue angiboust, 91460 marcoussis, france","15 Rue Angiboust, 91460 Marcoussis, France",FRA,FR,"15 Rue Angiboust, 91460 Marcoussis, France",,,,无坐标,1
 "FRA|30 rue du château des rentiers, 75013 paris, france","30 Rue du Château des Rentiers, 75013 Paris, France",FRA,FR,"30 Rue du Château des Rentiers, 75013 Paris, France",,,,无坐标,1
 "FRA|93 cr des petites écuries, 77185 lognes, france","93 Cr des Petites Écuries, 77185 Lognes, France",FRA,FR,"93 Cr des Petites Écuries, 77185 Lognes, France",,,,无坐标,1
-"FRA|16 place de l'europe, 78140 vélizy-villacoublay, france","16 Place de l'Europe, 78140 Vélizy-Villacoublay, France",FRA,FR,"16 Place de l'Europe, 78140 Vélizy-Villacoublay, France",,,,无坐标,1
 "FRA|inovel parc, rue des frères caudron, 78140 vélizy-villacoublay, france","Inovel Parc, Rue des Frères Caudron, 78140 Vélizy-Villacoublay, France",FRA,FR,"Inovel Parc, Rue des Frères Caudron, 78140 Vélizy-Villacoublay, France",,,,无坐标,1
 "FRA|20 rue albert einstein, 77420 champs-sur-marne, france","20 Rue Albert Einstein, 77420 Champs-sur-Marne, France",FRA,FR,"20 Rue Albert Einstein, 77420 Champs-sur-Marne, France",,,,无坐标,1
 "FRA|3-5 mail barthélémy thimonnier, 77185 lognes, france","3-5 Mail Barthélémy Thimonnier, 77185 Lognes, France",FRA,FR,"3-5 Mail Barthélémy Thimonnier, 77185 Lognes, France",,,,无坐标,1
@@ -6564,7 +6573,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "FRA|saint-paul-lès-durance, bouches-du-rhône, france","Saint-Paul-lès-Durance, Bouches-du-Rhône, France",FRA,FR,"Saint-Paul-lès-Durance, Bouches-du-Rhône, France",,,,无坐标,1
 "FRA|salon-de-provence, bouches-du-rhône, france","Salon-de-Provence, Bouches-du-Rhône, France",FRA,FR,"Salon-de-Provence, Bouches-du-Rhône, France",,,,无坐标,1
 "FRA|route de cazan, 13330 pélissanne, france","Route De Cazan, 13330 Pélissanne, France",FRA,FR,"Route De Cazan, 13330 Pélissanne, France",,,,无坐标,1
-"FRA|10 rue des frères peugeot, 31130 balma, france","10 Rue des Frères Peugeot, 31130 Balma, France",FRA,FR,"10 Rue des Frères Peugeot, 31130 Balma, France",,,,无坐标,1
 "FRA|rue ferdinand lassalle, 31000 toulouse, france","Rue Ferdinand Lassalle, 31000 Toulouse, France",FRA,FR,"Rue Ferdinand Lassalle, 31000 Toulouse, France",,,,无坐标,1
 "FRA|montpellier, france","Montpellier, France",FRA,FR,"Montpellier, France",,,,无坐标,1
 "FRA|143 rue emile julien, 34070 montpellier, france","143 Rue Emile Julien, 34070 Montpellier, France",FRA,FR,"143 Rue Emile Julien, 34070 Montpellier, France",,,,无坐标,1
@@ -7090,16 +7098,13 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "NLD|westpoortboulevard, 9744 td groningen, the netherlands","Westpoortboulevard, 9744 TD Groningen, The Netherlands",NLD,NL,"Westpoortboulevard, 9744 TD Groningen, The Netherlands",,,,无坐标,1
 "NLD|president, jan wijsmullerdreef 4, 2132 pv hoofddorp, nh, netherlands, 2132 pw","President, Jan Wijsmullerdreef 4, 2132 PV Hoofddorp, NH, Netherlands, 2132 PW",NLD,NL,"President, Jan Wijsmullerdreef 4, 2132 PV Hoofddorp, NH, Netherlands",,,2132 PW,无坐标,1
 "NLD|cessnalaan 50, schiphol-rijk, netherlands","Cessnalaan 50, Schiphol-Rijk, Netherlands",NLD,NL,"Cessnalaan 50, Schiphol-Rijk, Netherlands",,,,无坐标,1
-"NLD|hoogebrug, winschoten, netherlands","Hoogebrug, Winschoten, Netherlands",NLD,NL,"Hoogebrug, Winschoten, Netherlands",,,,无坐标,1
 "NLD|summit, flight forum 840, 5657 dv eindhoven, netherlands","Summit, Flight Forum 840, 5657 DV Eindhoven, Netherlands",NLD,NL,"Summit, Flight Forum 840, 5657 DV Eindhoven, Netherlands",,,,无坐标,1
 "NLD|pudongweg 25, aalsmeerderbrug, netherlands","Pudongweg 25, Aalsmeerderbrug, Netherlands",NLD,NL,"Pudongweg 25, Aalsmeerderbrug, Netherlands",,,,无坐标,1
 "NLD|j.w. lucasweg 35, haarlem, netherlands","J.W. Lucasweg 35, Haarlem, Netherlands",NLD,NL,"J.W. Lucasweg 35, Haarlem, Netherlands",,,,无坐标,1
 "NLD|luttenbergweg 4, amsterdam, netherlands","Luttenbergweg 4, Amsterdam, Netherlands",NLD,NL,"Luttenbergweg 4, Amsterdam, Netherlands",,,,无坐标,1
-"NLD|kabelweg 48a, 1014 bb amsterdam, netherlands","Kabelweg 48a, 1014 BB Amsterdam, Netherlands",NLD,NL,"Kabelweg 48a, 1014 BB Amsterdam, Netherlands",,,,无坐标,1
 "NLD|schepenbergweg 42, 1105 at amsterdam, netherlands","Schepenbergweg 42, 1105 AT Amsterdam, Netherlands",NLD,NL,"Schepenbergweg 42, 1105 AT Amsterdam, Netherlands",,,,无坐标,1
 "NLD|cessnalaan 1-33, schiphol-rijk, netherlands","Cessnalaan 1-33, Schiphol-Rijk, Netherlands",NLD,NL,"Cessnalaan 1-33, Schiphol-Rijk, Netherlands",,,,无坐标,2
 "NLD|h.j.e. wenckebachweg 127, amsterdam, netherlands","H.J.E. Wenckebachweg 127, Amsterdam, Netherlands",NLD,NL,"H.J.E. Wenckebachweg 127, Amsterdam, Netherlands",,,,无坐标,1
-"NLD|science park 105, 1098 xg amsterdam, netherlands","Science Park 105, 1098 XG Amsterdam, Netherlands",NLD,NL,"Science Park 105, 1098 XG Amsterdam, Netherlands",,,,无坐标,1
 "NLD|capronilaan 2, 1119 nr schiphol-rijk, the netherlands","Capronilaan 2, 1119 NR Schiphol-Rijk, The Netherlands",NLD,NL,"Capronilaan 2, 1119 NR Schiphol-Rijk, The Netherlands",,,,无坐标,2
 "NLD|rondebeltweg 62, 1329 bg almere, netherlands","Rondebeltweg 62, 1329 BG Almere, Netherlands",NLD,NL,"Rondebeltweg 62, 1329 BG Almere, Netherlands",,,,无坐标,1
 "NLD|duivendrechtsekade 80a, amsterdam, netherlands","Duivendrechtsekade 80a, Amsterdam, Netherlands",NLD,NL,"Duivendrechtsekade 80a, Amsterdam, Netherlands",,,,无坐标,1
@@ -7138,8 +7143,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "NLD|branskamp 16, 6014 cb ittervoort, netherlands","Branskamp 16, 6014 CB Ittervoort, Netherlands",NLD,NL,"Branskamp 16, 6014 CB Ittervoort, Netherlands",,,,无坐标,1
 "NLD|eindhoven, the netherlands","Eindhoven, The Netherlands",NLD,NL,"Eindhoven, The Netherlands",,,,无坐标,1
 "BEL|haïfastraat 6, 2030 antwerpen, belgium","Haïfastraat 6, 2030 Antwerpen, Belgium",BEL,BE,"Haïfastraat 6, 2030 Antwerpen, Belgium",,,,无坐标,1
-"BEL|noorderlaan 147, 2030 antwerpen, belgium","Noorderlaan 147, 2030 Antwerpen, Belgium",BEL,BE,"Noorderlaan 147, 2030 Antwerpen, Belgium",,,,无坐标,1
-"BEL|antwerpsesteenweg 221/223, burcht 2070 zwijndrecht, belgium","Antwerpsesteenweg 221/223, Burcht 2070 Zwijndrecht, Belgium",BEL,BE,"Antwerpsesteenweg 221/223, Burcht 2070 Zwijndrecht, Belgium",,,,无坐标,1
 "BEL|plantin en moretuslei 12, 2018 antwerp, belgium","Plantin en Moretuslei 12, 2018 Antwerp, Belgium",BEL,BE,"Plantin en Moretuslei 12, 2018 Antwerp, Belgium",,,,无坐标,1
 "NLD|cornelisweg 10, goes, netherlands","Cornelisweg 10, Goes, Netherlands",NLD,NL,"Cornelisweg 10, Goes, Netherlands",,,,无坐标,1
 "BEL|noorderlaan 133, 2030 antwerp, vlaanderen, bélgica, belgium","Noorderlaan 133, 2030 Antwerp, Vlaanderen, Bélgica, Belgium",BEL,BE,"Noorderlaan 133, 2030 Antwerp, Vlaanderen, Bélgica",,,,无坐标,1
@@ -7148,7 +7151,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "NLD|frieslandhaven 6, 3433 pc nieuwegein, netherlands","Frieslandhaven 6, 3433 PC Nieuwegein, Netherlands",NLD,NL,"Frieslandhaven 6, 3433 PC Nieuwegein, Netherlands",,,,无坐标,1
 "NLD|frieslandhaven 6, 3433 pc nieuwegein, the netherlands","Frieslandhaven 6, 3433 PC Nieuwegein, The Netherlands",NLD,NL,"Frieslandhaven 6, 3433 PC Nieuwegein, The Netherlands",,,,无坐标,1
 "NLD|hogebiezendijk 21, 3401 rt ijsselstein, netherlands","Hogebiezendijk 21, 3401 RT IJsselstein, Netherlands",NLD,NL,"Hogebiezendijk 21, 3401 RT IJsselstein, Netherlands",,,,无坐标,1
-"NLD|tempelhof 5-11, 3045 pv rotterdam, netherlands","Tempelhof 5-11, 3045 PV Rotterdam, Netherlands",NLD,NL,"Tempelhof 5-11, 3045 PV Rotterdam, Netherlands",,,,无坐标,1
 "NLD|tempelhof 5-11, 3045 pv rotterdam, the netherlands","Tempelhof 5-11, 3045 PV Rotterdam, The Netherlands",NLD,NL,"Tempelhof 5-11, 3045 PV Rotterdam, The Netherlands",,,,无坐标,1
 "CHN|schuttevaerweg 48, 3044 bb rotterdam, zh, países bajos, china","Schuttevaerweg 48, 3044 BB Rotterdam, ZH, Países Bajos, China",CHN,CN,"Schuttevaerweg 48, 3044 BB Rotterdam, ZH, Países Bajos",,,,无坐标,2
 "NLD|schuttevaerweg 48, rotterdam, netherlands","Schuttevaerweg 48, Rotterdam, Netherlands",NLD,NL,"Schuttevaerweg 48, Rotterdam, Netherlands",,,,无坐标,1
@@ -7193,9 +7195,7 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "NLD|treubweg 11, 1112 ba diemen, netherlands","Treubweg 11, 1112 BA Diemen, Netherlands",NLD,NL,"Treubweg 11, 1112 BA Diemen, Netherlands",,,,无坐标,1
 "NLD|h.j.e. wenckebachweg 127, 1096 am amsterdam, noord-holland, netherlands","H.J.E. Wenckebachweg 127, 1096 AM Amsterdam, Noord-Holland, Netherlands",NLD,NL,"H.J.E. Wenckebachweg 127, 1096 AM Amsterdam, Noord-Holland, Netherlands",,,,无坐标,1
 "NLD|van der madeweg 12-14a, 1114 am duivendrecht, netherlands","Van der Madeweg 12-14a, 1114 AM Duivendrecht, Netherlands",NLD,NL,"Van der Madeweg 12-14a, 1114 AM Duivendrecht, Netherlands",,,,无坐标,1
-"NLD|e-business solutions, ijsselmeerlaan, weesp, amsterdam, netherlands","E-Business Solutions, IJsselmeerlaan, Weesp, Amsterdam, Netherlands",NLD,NL,"E-Business Solutions, IJsselmeerlaan, Weesp, Amsterdam, Netherlands",,,,无坐标,1
 "NLD|schepenbergweg 42, 1105 bn amsterdam, netherlands","Schepenbergweg 42, 1105 BN Amsterdam, Netherlands",NLD,NL,"Schepenbergweg 42, 1105 BN Amsterdam, Netherlands",,,,无坐标,1
-"NLD|stekkenbergweg 4, amsterdam, amsterdam, netherlands","Stekkenbergweg 4, Amsterdam, Amsterdam, Netherlands",NLD,NL,"Stekkenbergweg 4, Amsterdam, Amsterdam, Netherlands",,,,无坐标,1
 "NLD|johann siegerstraat 9, amsterdam, netherlands","Johann Siegerstraat 9, Amsterdam, Netherlands",NLD,NL,"Johann Siegerstraat 9, Amsterdam, Netherlands",,,,无坐标,1
 "NLD|schepenbergweg, amsterdam, netherlands","Schepenbergweg, Amsterdam, Netherlands",NLD,NL,"Schepenbergweg, Amsterdam, Netherlands",,,,无坐标,1
 "NLD|schepenbergweg 42, amsterdam, netherlands","Schepenbergweg 42, Amsterdam, Netherlands",NLD,NL,"Schepenbergweg 42, Amsterdam, Netherlands",,,,无坐标,1
@@ -7218,7 +7218,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "NLD|science park, amsterdam, netherlands","Science Park, Amsterdam, Netherlands",NLD,NL,"Science Park, Amsterdam, Netherlands",,,,无坐标,1
 "NLD|science park 121, 1098 xh amsterdam, netherlands","Science Park 121, 1098 XH Amsterdam, Netherlands",NLD,NL,"Science Park 121, 1098 XH Amsterdam, Netherlands",,,,无坐标,1
 "NLD|science park 610, 1098 xh amsterdam, netherlands","Science Park 610, 1098 XH Amsterdam, Netherlands",NLD,NL,"Science Park 610, 1098 XH Amsterdam, Netherlands",,,,无坐标,2
-"NLD|françois haverschmidtwei 3, 8914 bc leeuwarden, the netherlands","François HaverSchmidtwei 3, 8914 BC Leeuwarden, The Netherlands",NLD,NL,"François HaverSchmidtwei 3, 8914 BC Leeuwarden, The Netherlands",,,,无坐标,1
 "NLD|gaestdyk 3, 8522 mv tjerkgaast, netherlands","Gaestdyk 3, 8522 MV Tjerkgaast, Netherlands",NLD,NL,"Gaestdyk 3, 8522 MV Tjerkgaast, Netherlands",,,,无坐标,1
 "BRA|avenida ceci, 1900 - residencial tambore, barueri - state of são paulo, brazil","Avenida Ceci, 1900 - Residencial Tambore, Barueri - State of São Paulo, Brazil",BRA,BR,"Avenida Ceci, 1900 - Residencial Tambore, Barueri - State of São Paulo, Brazil",,,,无坐标,3
 "BRA|rua santa teresa, 64 - centro histórico de são paulo, são paulo - state of são paulo, brazil","Rua Santa Teresa, 64 - Centro Histórico de São Paulo, São Paulo - State of São Paulo, Brazil",BRA,BR,"Rua Santa Teresa, 64 - Centro Histórico de São Paulo, São Paulo - State of São Paulo, Brazil",,,,无坐标,1
@@ -7331,11 +7330,8 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "ITA|ic noviglio, via g. verdi, 20082 noviglio, metropolitan city of milan, italy","IC Noviglio, Via G. Verdi, 20082 Noviglio, Metropolitan City of Milan, Italy",ITA,IT,"IC Noviglio, Via G. Verdi, 20082 Noviglio, Metropolitan City of Milan, Italy",,,,无坐标,1
 "ITA|v.le piemonte, 20013 magenta, metropolitan city of milan, italy","V.le Piemonte, 20013 Magenta, Metropolitan City of Milan, Italy",ITA,IT,"V.le Piemonte, 20013 Magenta, Metropolitan City of Milan, Italy",,,,无坐标,1
 "ITA|via monzoro, 101-105, 20007 cornaredo, mi, italy","Via Monzoro, 101-105, 20007 Cornaredo, MI, Italy",ITA,IT,"Via Monzoro, 101-105, 20007 Cornaredo, MI, Italy",,,,无坐标,1
-"ITA|via ticino, 66, 20010 santo stefano ticino, metropolitan city of milan, italy","Via Ticino, 66, 20010 Santo Stefano Ticino, Metropolitan City of Milan, Italy",ITA,IT,"Via Ticino, 66, 20010 Santo Stefano Ticino, Metropolitan City of Milan, Italy",,,,无坐标,1
 "ITA|via marche, 8/10, 27010 siziano, pv, italy","Via Marche, 8/10, 27010 Siziano, PV, Italy",ITA,IT,"Via Marche, 8/10, 27010 Siziano, PV, Italy",,,,无坐标,2
-"ITA|viale toscana, 3, 20089 rozzano metropolitan city of milan, italy","Viale Toscana, 3, 20089 Rozzano Metropolitan City of Milan, Italy",ITA,IT,"Viale Toscana, 3, 20089 Rozzano Metropolitan City of Milan, Italy",,,,无坐标,1
 "ITA|milán, italia, italy","Milán, Italia, Italy",ITA,IT,"Milán, Italia",,,,无坐标,2
-"ITA|via caldera, 21, 20153 milan, mi, italy","Via Caldera, 21, 20153 Milan, MI, Italy",ITA,IT,"Via Caldera, 21, 20153 Milan, MI, Italy",,,,无坐标,2
 "ITA|via circonvallazione idroscalo, 20054 novegro-tregarezzo, mi, italia, italy","Via Circonvallazione Idroscalo, 20054 Novegro-Tregarezzo, MI, Italia, Italy",ITA,IT,"Via Circonvallazione Idroscalo, 20054 Novegro-Tregarezzo, MI, Italia",,,,无坐标,1
 "ITA|viale edoardo jenner, 56, milan, metropolitan city of milan, italy","Viale Edoardo Jenner, 56, Milan, Metropolitan City of Milan, Italy",ITA,IT,"Viale Edoardo Jenner, 56, Milan, Metropolitan City of Milan, Italy",,,,无坐标,1
 "ITA|via s. clemente, 53, 24036 ponte san pietro, bg, italy","Via S. Clemente, 53, 24036 Ponte San Pietro, BG, Italy",ITA,IT,"Via S. Clemente, 53, 24036 Ponte San Pietro, BG, Italy",,,,无坐标,1
@@ -7344,12 +7340,10 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "ITA|via marche, 8/10, siziano, province of pavia, italy","Via Marche, 8/10, Siziano, Province of Pavia, Italy",ITA,IT,"Via Marche, 8/10, Siziano, Province of Pavia, Italy",,,,无坐标,1
 "ITA|via privata cascia, 5, milan, metropolitan city of milan, italy","Via Privata Cascia, 5, Milan, Metropolitan City of Milan, Italy",ITA,IT,"Via Privata Cascia, 5, Milan, Metropolitan City of Milan, Italy",,,,无坐标,1
 "ITA|via g. pascoli, 6, 20007 cornaredo, mi, italy","Via G. Pascoli, 6, 20007 Cornaredo, MI, Italy",ITA,IT,"Via G. Pascoli, 6, 20007 Cornaredo, MI, Italy",,,,无坐标,1
-"ITA|via e. fermi, 47, 20019 settimo milanese, mi, italy","Via E. Fermi, 47, 20019 Settimo Milanese, MI, Italy",ITA,IT,"Via E. Fermi, 47, 20019 Settimo Milanese, MI, Italy",,,,无坐标,1
 "ITA|via antica di cassano, 8, 20051 cassina de' pecchi, metropolitan city of milan, italy","Via Antica di Cassano, 8, 20051 Cassina de' Pecchi, Metropolitan City of Milan, Italy",ITA,IT,"Via Antica di Cassano, 8, 20051 Cassina de' Pecchi, Metropolitan City of Milan, Italy",,,,无坐标,1
 "ITA|20077 melegnano, metropolitan city of milan, italy","20077 Melegnano, Metropolitan City of Milan, Italy",ITA,IT,"20077 Melegnano, Metropolitan City of Milan, Italy",,,,无坐标,1
 "ITA|via fulvio bracco, 39, 20811 cesano maderno, province of monza and brianza, italy","Via Fulvio Bracco, 39, 20811 Cesano Maderno, Province of Monza and Brianza, Italy",ITA,IT,"Via Fulvio Bracco, 39, 20811 Cesano Maderno, Province of Monza and Brianza, Italy",,,,无坐标,1
 "ITA|via savona, 125, 20144 milano, mi, italy","Via Savona, 125, 20144 Milano, MI, Italy",ITA,IT,"Via Savona, 125, 20144 Milano, MI, Italy",,,,无坐标,1
-"ITA|via caldera, 21, 20153 milan, metropolitan city of milan, italia, italy","Via Caldera, 21, 20153 Milan, Metropolitan City of Milan, Italia, Italy",ITA,IT,"Via Caldera, 21, 20153 Milan, Metropolitan City of Milan, Italia",,,,无坐标,1
 "ITA|via savona, 125, 20144 milan, metropolitan city of milan, italy","Via Savona, 125, 20144 Milan, Metropolitan City of Milan, Italy",ITA,IT,"Via Savona, 125, 20144 Milan, Metropolitan City of Milan, Italy",,,,无坐标,1
 "ITA|via bisceglie, 95, 20152 milan, metropolitan city of milan, italy","Via Bisceglie, 95, 20152 Milan, Metropolitan City of Milan, Italy",ITA,IT,"Via Bisceglie, 95, 20152 Milan, Metropolitan City of Milan, Italy",,,,无坐标,1
 "ITA|via caldera, 21, 20153 milano, metropolitan city of milan, italy","Via Caldera, 21, 20153 Milano, Metropolitan City of Milan, Italy",ITA,IT,"Via Caldera, 21, 20153 Milano, Metropolitan City of Milan, Italy",,,,无坐标,1
@@ -7358,8 +7352,8 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "ITA|via ugo la malfa, 99, 90146 palermo, pa, italy","Via Ugo la Malfa, 99, 90146 Palermo, PA, Italy",ITA,IT,"Via Ugo la Malfa, 99, 90146 Palermo, PA, Italy",,,,无坐标,1
 "ITA|avalon 3 - retelit, via bisceglie, milán, italia, italy","Avalon 3 - RETELIT, Via Bisceglie, Milán, Italia, Italy",ITA,IT,"Avalon 3 - RETELIT, Via Bisceglie, Milán, Italia",,,,无坐标,1
 "ITA|via della centralinista, 3, 40138 bologna, metropolitan city of bologna, italy","Via della Centralinista, 3, 40138 Bologna, Metropolitan City of Bologna, Italy",ITA,IT,"Via della Centralinista, 3, 40138 Bologna, Metropolitan City of Bologna, Italy",,,,无坐标,1
-"ITA|via di macchia palocco, 223, 00125 rome, metropolitan city of rome capital, italy","Via di Macchia Palocco, 223, 00125 Rome, Metropolitan City of Rome Capital, Italy",ITA,IT,"Via di Macchia Palocco, 223, 00125 Rome, Metropolitan City of Rome Capital, Italy",,,,无坐标,1
 "ITA|via antonio meucci, 14, 37135 verona, vr, italy","Via Antonio Meucci, 14, 37135 Verona, VR, Italy",ITA,IT,"Via Antonio Meucci, 14, 37135 Verona, VR, Italy",,,,无坐标,1
+"ITA|via caldera, 21, 20153 milan, mi, italy","Via Caldera, 21, 20153 Milan, MI, Italy",ITA,IT,"Via Caldera, 21, 20153 Milan, MI, Italy",,,,无坐标,1
 "ITA|via pontina, km 29, 00040 pomezia, metropolitan city of rome capital, italy","Via Pontina, Km 29, 00040 Pomezia, Metropolitan City of Rome Capital, Italy",ITA,IT,"Via Pontina, Km 29, 00040 Pomezia, Metropolitan City of Rome Capital, Italy",,,,无坐标,1
 "ITA|via ferrero, 10, 10098 rivoli, metropolitan city of turin, italy","Via Ferrero, 10, 10098 Rivoli, Metropolitan City of Turin, Italy",ITA,IT,"Via Ferrero, 10, 10098 Rivoli, Metropolitan City of Turin, Italy",,,,无坐标,1
 "ITA|milano, metropolitan city of milan, italy","Milano, Metropolitan City of Milan, Italy",ITA,IT,"Milano, Metropolitan City of Milan, Italy",,,,无坐标,1
@@ -7378,7 +7372,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "ITA|via raffaele rubattino 90, 20134 milano milan, italy","Via Raffaele Rubattino 90, 20134 Milano Milan, Italy",ITA,IT,"Via Raffaele Rubattino 90, 20134 Milano Milan, Italy",,,,无坐标,1
 "ITA|via tortona, 35, milan, metropolitan city of milan, italy","Via Tortona, 35, Milan, Metropolitan City of Milan, Italy",ITA,IT,"Via Tortona, 35, Milan, Metropolitan City of Milan, Italy",,,,无坐标,1
 "ITA|via san giusto, 51, milan, metropolitan city of milan, italy","Via San Giusto, 51, Milan, Metropolitan City of Milan, Italy",ITA,IT,"Via San Giusto, 51, Milan, Metropolitan City of Milan, Italy",,,,无坐标,1
-"ITA|via per carpiano, 32, 20077 melegnano, milan, italy","Via per Carpiano, 32, 20077 Melegnano, Milan, Italy",ITA,IT,"Via per Carpiano, 32, 20077 Melegnano, Milan, Italy",,,,无坐标,1
 "ITA|via enrico fermi, 47, settimo milanese mi, italy","Via Enrico Fermi, 47, Settimo Milanese MI, Italy",ITA,IT,"Via Enrico Fermi, 47, Settimo Milanese MI, Italy",,,,无坐标,1
 "ITA|milano, milan, italy","Milano, Milan, Italy",ITA,IT,"Milano, Milan, Italy",,,,无坐标,1
 "ITA|strada provinciale 40 binasco-melegnano, 20082 binasco milan, italy","Strada Provinciale 40 Binasco-Melegnano, 20082 Binasco Milan, Italy",ITA,IT,"Strada Provinciale 40 Binasco-Melegnano, 20082 Binasco Milan, Italy",,,,无坐标,1
@@ -7389,7 +7382,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "ITA|via filippo grispigni, 18, viterbo, italy","Via Filippo Grispigni, 18, Viterbo, Italy",ITA,IT,"Via Filippo Grispigni, 18, Viterbo, Italy",,,,无坐标,1
 "ITA|via arsenio crespellani, 57, rome, metropolitan city of rome capital, italy","Via Arsenio Crespellani, 57, Rome, Metropolitan City of Rome Capital, Italy",ITA,IT,"Via Arsenio Crespellani, 57, Rome, Metropolitan City of Rome Capital, Italy",,,,无坐标,1
 "ITA|corso lazio, 9a, 03100 frosinone, province of frosinone, italy","Corso Lazio, 9A, 03100 Frosinone, Province of Frosinone, Italy",ITA,IT,"Corso Lazio, 9A, 03100 Frosinone, Province of Frosinone, Italy",,,,无坐标,1
-"ITA|via armando vona, 66, 03100 frosinone, province of frosinone, italia, italy","Via Armando Vona, 66, 03100 Frosinone, Province of Frosinone, Italia, Italy",ITA,IT,"Via Armando Vona, 66, 03100 Frosinone, Province of Frosinone, Italia",,,,无坐标,1
 "ITA|via appia, 33, 04028 minturno, latina, italia, italy","Via Appia, 33, 04028 Minturno, Latina, Italia, Italy",ITA,IT,"Via Appia, 33, 04028 Minturno, Latina, Italia",,,,无坐标,1
 "ITA|via settima strada, 22, 35129 padova, province of padua, italy","Via Settima Strada, 22, 35129 Padova, Province of Padua, Italy",ITA,IT,"Via Settima Strada, 22, 35129 Padova, Province of Padua, Italy",,,,无坐标,1
 "ITA|via cristoforo colombo, 4, vago, lavagno verona, italia, italy","Via Cristoforo Colombo, 4, Vago, Lavagno Verona, Italia, Italy",ITA,IT,"Via Cristoforo Colombo, 4, Vago, Lavagno Verona, Italia",,,,无坐标,1
@@ -7425,7 +7417,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "ITA|via bisceglie, andria, barletta-andria-trani, italia, italy","Via Bisceglie, Andria, Barletta-Andria-Trani, Italia, Italy",ITA,IT,"Via Bisceglie, Andria, Barletta-Andria-Trani, Italia",,,,无坐标,1
 "ITA|bari, apulia, italia, italy","Bari, Apulia, Italia, Italy",ITA,IT,"Bari, Apulia, Italia",,,,无坐标,1
 "ITA|cdn edificio f10, centro direzionale isola, naples, nápoles, italy","CDN Edificio F10, Centro Direzionale Isola, Naples, Nápoles, Italy",ITA,IT,"CDN Edificio F10, Centro Direzionale Isola, Naples, Nápoles, Italy",,,,无坐标,1
-"ITA|viale enrico mattei, caserta, province of caserta, italy","Viale Enrico Mattei, Caserta, Province of Caserta, Italy",ITA,IT,"Viale Enrico Mattei, Caserta, Province of Caserta, Italy",,,,无坐标,1
 "ITA|via generale parisi, 13, 80132 napoli, metropolitan city of naples, italy","Via Generale Parisi, 13, 80132 Napoli, Metropolitan City of Naples, Italy",ITA,IT,"Via Generale Parisi, 13, 80132 Napoli, Metropolitan City of Naples, Italy",,,,无坐标,1
 "ITA|via pacinotti, 12, bolzano, italia, italy","Via Pacinotti, 12, Bolzano, Italia, Italy",ITA,IT,"Via Pacinotti, 12, Bolzano, Italia",,,,无坐标,1
 "ITA|via fersina, 23, trento, trentino, trentino-alto adige, italy","Via Fersina, 23, Trento, Trentino, Trentino-Alto Adige, Italy",ITA,IT,"Via Fersina, 23, Trento, Trentino, Trentino-Alto Adige, Italy",,,,无坐标,1
@@ -7468,7 +7459,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "ESP|alba synchrotron, carrer de la llum, cerdanyola del vallès, spain","ALBA Synchrotron, Carrer de la Llum, Cerdanyola del Vallès, Spain",ESP,ES,"ALBA Synchrotron, Carrer de la Llum, Cerdanyola del Vallès, Spain",,,,无坐标,1
 "ESP|carrer de l'acer, 9, barcelona, spain","Carrer de l'Acer, 9, Barcelona, Spain",ESP,ES,"Carrer de l'Acer, 9, Barcelona, Spain",,,,无坐标,2
 "ESP|barcelona synchrotron park, passeig d'horta, 08290 cerdanyola del vallès, spain","Barcelona Synchrotron Park, Passeig d'Horta, 08290 Cerdanyola del Vallès, Spain",ESP,ES,"Barcelona Synchrotron Park, Passeig d'Horta, 08290 Cerdanyola del Vallès, Spain",,,,无坐标,1
-"ESP|28750 san agustín del guadalix, madrid, spain","28750 San Agustín del Guadalix, Madrid, Spain",ESP,ES,"28750 San Agustín del Guadalix, Madrid, Spain",,,,无坐标,1
 "ESP|c. santiago navarro, 8, 30100 murcia, españa, spain","C. Santiago Navarro, 8, 30100 Murcia, España, Spain",ESP,ES,"C. Santiago Navarro, 8, 30100 Murcia, España",,,,无坐标,1
 "ESP|calle de albasanz, 25, 28037 madrid, spain","Calle de Albasanz, 25, 28037 Madrid, Spain",ESP,ES,"Calle de Albasanz, 25, 28037 Madrid, Spain",,,,无坐标,1
 "ESP|c. trespaderne, 27-29, 28042 madrid, spain","C. Trespaderne, 27-29, 28042 Madrid, Spain",ESP,ES,"C. Trespaderne, 27-29, 28042 Madrid, Spain",,,,无坐标,1
@@ -7768,7 +7758,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "RUS|3-y ugreshskiy proyezd, 8, moscow, russia, russian federation","3-Y Ugreshskiy Proyezd, 8, Moscow, Russia, Russian Federation",RUS,RU,"3-Y Ugreshskiy Proyezd, 8, Moscow, Russia",,,,无坐标,1
 "RUS|правобережная улица, 6а/5, moscow, russia, russian federation","Правобережная улица, 6а/5, Moscow, Russia, Russian Federation",RUS,RU,"Правобережная улица, 6а/5, Moscow, Russia",,,,无坐标,1
 "RUS|territory rus, 2-y vrazhskiy pereulok, moscow, russia, russian federation","Territory Rus, 2-Y Vrazhskiy Pereulok, Moscow, Russia, Russian Federation",RUS,RU,"Territory Rus, 2-Y Vrazhskiy Pereulok, Moscow, Russia",,,,无坐标,1
-"RUS|улица бутлерова, 17 b, moscow, russia, russian federation","улица Бутлерова, 17 B, Moscow, Russia, Russian Federation",RUS,RU,"улица Бутлерова, 17 B, Moscow, Russia",,,,无坐标,1
 "RUS|bolshaya polyanka street, 54 строение 3, moscow, russia, russian federation","Bolshaya Polyanka Street, 54 строение 3, Moscow, Russia, Russian Federation",RUS,RU,"Bolshaya Polyanka Street, 54 строение 3, Moscow, Russia",,,,无坐标,1
 "RUS|apple region, moscow, russia, russian federation","Apple Region, Moscow, Russia, Russian Federation",RUS,RU,"Apple Region, Moscow, Russia",,,,无坐标,1
 "RUS|novo-ryazanskaya street garage, moscow, russia, russian federation","Novo-Ryazanskaya Street Garage, Moscow, Russia, Russian Federation",RUS,RU,"Novo-Ryazanskaya Street Garage, Moscow, Russia",,,,无坐标,1
@@ -7866,7 +7855,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "SWE|finspångsgatan 48, spånga, sweden","Finspångsgatan 48, Spånga, Sweden",SWE,SE,"Finspångsgatan 48, Spånga, Sweden",,,,无坐标,1
 "SWE|mariehällsvägen 36, bromma, sweden","Mariehällsvägen 36, Bromma, Sweden",SWE,SE,"Mariehällsvägen 36, Bromma, Sweden",,,,无坐标,2
 "SWE|västanvägen 86, 245 42 staffanstorp, sweden","Västanvägen 86, 245 42 Staffanstorp, Sweden",SWE,SE,"Västanvägen 86, 245 42 Staffanstorp, Sweden",,,,无坐标,1
-"SWE|esbogatan 11, kista, sweden","Esbogatan 11, Kista, Sweden",SWE,SE,"Esbogatan 11, Kista, Sweden",,,,无坐标,2
 "SWE|smedbyvägen 6, 194 30 upplands väsby, sweden","Smedbyvägen 6, 194 30 Upplands Väsby, Sweden",SWE,SE,"Smedbyvägen 6, 194 30 Upplands Väsby, Sweden",,,,无坐标,2
 "SWE|malmskillnadsgatan 44a, 111 57 stockholm, sweden","Malmskillnadsgatan 44a, 111 57 Stockholm, Sweden",SWE,SE,"Malmskillnadsgatan 44a, 111 57 Stockholm, Sweden",,,,无坐标,1
 "SWE|esbogatan 11, building 4, 164 74 kista, sweden","Esbogatan 11, building 4, 164 74 Kista, Sweden",SWE,SE,"Esbogatan 11, building 4, 164 74 Kista, Sweden",,,,无坐标,1
@@ -7877,7 +7865,7 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "SWE|esbogatan 11, building 3, 164 74 kista, sweden","Esbogatan 11, building 3, 164 74 Kista, Sweden",SWE,SE,"Esbogatan 11, building 3, 164 74 Kista, Sweden",,,,无坐标,1
 "SWE|rudsjöterrassen 5, handen, sweden","Rudsjöterrassen 5, Handen, Sweden",SWE,SE,"Rudsjöterrassen 5, Handen, Sweden",,,,无坐标,1
 "SWE|bahnhof ab pionen, renstiernas gata, stockholm, suecia, sweden","Bahnhof AB Pionen, Renstiernas gata, Stockholm, Suecia, Sweden",SWE,SE,"Bahnhof AB Pionen, Renstiernas gata, Stockholm, Suecia",,,,无坐标,1
-"SWE|stensätravägen 13, 127 39 skärholmen, sweden","Stensätravägen 13, 127 39 Skärholmen, Sweden",SWE,SE,"Stensätravägen 13, 127 39 Skärholmen, Sweden",,,,无坐标,1
+"SWE|esbogatan 11, kista, sweden","Esbogatan 11, Kista, Sweden",SWE,SE,"Esbogatan 11, Kista, Sweden",,,,无坐标,1
 "SWE|torshamnsgatan 27, 164 40 kista, sweden","Torshamnsgatan 27, 164 40 Kista, Sweden",SWE,SE,"Torshamnsgatan 27, 164 40 Kista, Sweden",,,,无坐标,1
 "SWE|sandhamnsgatan 63b, 115 28 stockholm, sweden","Sandhamnsgatan 63B, 115 28 Stockholm, Sweden",SWE,SE,"Sandhamnsgatan 63B, 115 28 Stockholm, Sweden",,,,无坐标,1
 "SWE|stensätravägen 6, 127 39 skärholmen, sweden","Stensätravägen 6, 127 39 Skärholmen, Sweden",SWE,SE,"Stensätravägen 6, 127 39 Skärholmen, Sweden",,,,无坐标,1
@@ -7904,6 +7892,7 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "SWE|kista, estocolmo, suecia, sweden","Kista, Estocolmo, Suecia, Sweden",SWE,SE,"Kista, Estocolmo, Suecia",,,,无坐标,2
 "SWE|kvastvägen, 128 62 sköndal, sweden","Kvastvägen, 128 62 Sköndal, Sweden",SWE,SE,"Kvastvägen, 128 62 Sköndal, Sweden",,,,无坐标,1
 "SWE|sparven, storgatan, malmö, suecia, sweden","Sparven, Storgatan, Malmö, Suecia, Sweden",SWE,SE,"Sparven, Storgatan, Malmö, Suecia",,,,无坐标,1
+"SWE|scheelegatan 9, 212 28 malmö, sweden","Scheelegatan 9, 212 28 Malmö, Sweden",SWE,SE,"Scheelegatan 9, 212 28 Malmö, Sweden",,,,无坐标,1
 "SWE|storgatan 15, 211 41 lugnet, malmö, skåne län, sweden","Storgatan 15, 211 41 Lugnet, Malmö, Skåne län, Sweden",SWE,SE,"Storgatan 15, 211 41 Lugnet, Malmö, Skåne län, Sweden",,,,无坐标,1
 "SWE|prästgatan 23, 252 24 helsingborg, sweden","Prästgatan 23, 252 24 Helsingborg, Sweden",SWE,SE,"Prästgatan 23, 252 24 Helsingborg, Sweden",,,,无坐标,1
 "SWE|krossverksgatan 13a, 216 16 limhamn, skåne län, sweden","Krossverksgatan 13A, 216 16 Limhamn, Skåne län, Sweden",SWE,SE,"Krossverksgatan 13A, 216 16 Limhamn, Skåne län, Sweden",,,,无坐标,1
@@ -8643,7 +8632,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "FIN|sinikalliontie, espoo, finland","Sinikalliontie, Espoo, Finland",FIN,FI,"Sinikalliontie, Espoo, Finland",,,,无坐标,1
 "FIN|renforsin ranta - yritysalue, tehdaskatu, 87100 kajaani, finland","Renforsin ranta - yritysalue, Tehdaskatu, 87100 Kajaani, Finland",FIN,FI,"Renforsin ranta - yritysalue, Tehdaskatu, 87100 Kajaani, Finland",,,,无坐标,1
 "FIN|oulu, finland","Oulu, Finland",FIN,FI,"Oulu, Finland",,,,无坐标,1
-"FIN|kuninkaanväylä 3, raisio, finlandia","Kuninkaanväylä 3, Raisio, Finlandia",FIN,FI,"Kuninkaanväylä 3, Raisio, Finlandia",,,,无坐标,1
 "FIN|seinäjoki, finland","Seinäjoki, Finland",FIN,FI,"Seinäjoki, Finland",,,,无坐标,1
 "FIN|tehdaskatu 6, 24100 salo, finland","Tehdaskatu 6, 24100 Salo, Finland",FIN,FI,"Tehdaskatu 6, 24100 Salo, Finland",,,,无坐标,1
 "FIN|emalikatu, 04440 järvenpää, finland","Emalikatu, 04440 Järvenpää, Finland",FIN,FI,"Emalikatu, 04440 Järvenpää, Finland",,,,无坐标,1
@@ -8669,7 +8657,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "DNK|højbjerg, dinamarca, denmark","Højbjerg, Dinamarca, Denmark",DNK,DK,"Højbjerg, Dinamarca",,,,无坐标,1
 "BGR|sofía, bulgaria","Sofía, Bulgaria",BGR,BG,"Sofía, Bulgaria",,,,无坐标,1
 "BGR|blvd ""asen yordanov"" 8, 1592 sofia, bulgaria","Blvd ""Asen Yordanov"" 8, 1592 Sofia, Bulgaria",BGR,BG,"Blvd ""Asen Yordanov"" 8, 1592 Sofia, Bulgaria",,,,无坐标,1
-"BGR|ulitsa ""poruchik nedelcho bonchev"" 33, sofia, bulgaria","ulitsa ""Poruchik Nedelcho Bonchev"" 33, Sofia, Bulgaria",BGR,BG,"ulitsa ""Poruchik Nedelcho Bonchev"" 33, Sofia, Bulgaria",,,,无坐标,1
 "BGR|ovche pole 122, 1303 sofia, bulgaria","Ovche Pole 122, 1303 Sofia, Bulgaria",BGR,BG,"Ovche Pole 122, 1303 Sofia, Bulgaria",,,,无坐标,1
 "BGR|ul. ""treti mart"" 78, lyaskovets, bulgaria","ul. ""Treti Mart"" 78, Lyaskovets, Bulgaria",BGR,BG,"ul. ""Treti Mart"" 78, Lyaskovets, Bulgaria",,,,无坐标,1
 "BGR|building 5, ulitsa ""business park sofia"", sofia, bulgaria","Building 5, ulitsa ""Business park Sofia"", Sofia, Bulgaria",BGR,BG,"Building 5, ulitsa ""Business park Sofia"", Sofia, Bulgaria",,,,无坐标,1
@@ -9100,6 +9087,7 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "USA|4901 colt road, rockford, 61109, united states","4901 Colt Road, Rockford, 61109, United States",USA,US,4901 Colt Road,Rockford,Rockford,61109,无坐标,1
 "USA|2334 lundy place, san jose, 95131, united states","2334 Lundy Place, San Jose, 95131, United States",USA,US,2334 Lundy Place,San Jose,San Jose,95131,无坐标,1
 "USA|150 south first street, san jose, 95113, united states","150 South First Street, San Jose, 95113, United States",USA,US,150 South First Street,San Jose,San Jose,95113,无坐标,1
+"USA|55 s. market street, san jose, 95113, united states","55 S. Market Street, San Jose, 95113, United States",USA,US,55 S. Market Street,San Jose,San Jose,95113,无坐标,1
 "USA|1656 mccarthy blvd., milpitas, san jose, 95035, united states","1656 McCarthy Blvd., Milpitas, San Jose, 95035, United States",USA,US,1656 McCarthy Blvd.,Milpitas,San Jose,95035,无坐标,1
 "USA|1111 karlstad, sunnyvale, san jose, 94089, united states","1111 Karlstad, Sunnyvale, San Jose, 94089, United States",USA,US,1111 Karlstad,Sunnyvale,San Jose,94089,无坐标,1
 "USA|2463 w la palma ave, anaheim, irvine, 92801, united states","2463 W La Palma Ave, Anaheim, Irvine, 92801, United States",USA,US,2463 W La Palma Ave,Anaheim,Irvine,92801,无坐标,1
@@ -9230,7 +9218,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "USA|1100 nw 163rd drive, miami, 33169, united states","1100 NW 163rd Drive, Miami, 33169, United States",USA,US,1100 NW 163rd Drive,Miami,Miami,33169,无坐标,1
 "USA|8010 woodland center blvd., tampa, 33614, united states","8010 Woodland Center Blvd., Tampa, 33614, United States",USA,US,8010 Woodland Center Blvd.,Tampa,Tampa,33614,无坐标,1
 "USA|5908 hampton oaks parkway, tampa, 33610, united states","5908 Hampton Oaks Parkway, Tampa, 33610, United States",USA,US,5908 Hampton Oaks Parkway,Tampa,Tampa,33610,无坐标,1
-"USA|9417 corporate lake drive, tampa, 33634, united states","9417 Corporate Lake Drive, Tampa, 33634, United States",USA,US,9417 Corporate Lake Drive,Tampa,Tampa,33634,无坐标,1
 "USA|2850 interstate drive, lakeland, tampa, 33805, united states","2850 Interstate Drive, Lakeland, Tampa, 33805, United States",USA,US,2850 Interstate Drive,Lakeland,Tampa,33805,无坐标,1
 "USA|655 n franklin st., tampa, 33602, united states","655 N Franklin St., Tampa, 33602, United States",USA,US,655 N Franklin St.,Tampa,Tampa,33602,无坐标,1
 "USA|7904 hopi place, tampa, 33634, united states","7904 Hopi Place, Tampa, 33634, United States",USA,US,7904 Hopi Place,Tampa,Tampa,33634,无坐标,1
@@ -9495,7 +9482,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "USA|3126 liberty ave, pittsburgh, pennsylvania 15201, usa, united states","3126 Liberty Ave, Pittsburgh, Pennsylvania 15201, USA, United States",USA,US,"3126 Liberty Ave, Pittsburgh, Pennsylvania 15201, USA",,,,无坐标,1
 "USA|pittsburgh, pa, ee. uu., united states","Pittsburgh, PA, EE. UU., United States",USA,US,"Pittsburgh, PA, EE. UU.",,,,无坐标,1
 "USA|1600 sw baldwin rd, prineville, or 97754, usa, united states","1600 SW Baldwin Rd, Prineville, OR 97754, USA, United States",USA,US,"1600 SW Baldwin Rd, Prineville, OR 97754, USA",,,,无坐标,1
-"USA|1233 northwest 12th avenue, portland, or, usa, united states","1233 Northwest 12th Avenue, Portland, OR, USA, United States",USA,US,"1233 Northwest 12th Avenue, Portland, OR, USA",,,,无坐标,1
 "USA|1207-1235 west burnside street, portland, or, ee. uu., united states","1207-1235 West Burnside Street, Portland, OR, EE. UU., United States",USA,US,"1207-1235 West Burnside Street, Portland, OR, EE. UU.",,,,无坐标,1
 "USA|2953 nw st helens rd, portland, oregon 97210, usa, united states","2953 NW St Helens Rd, Portland, Oregon 97210, USA, United States",USA,US,"2953 NW St Helens Rd, Portland, Oregon 97210, USA",,,,无坐标,1
 "USA|111 sw 5th ave, portland, or, usa, united states","111 SW 5th Ave, Portland, OR, USA, United States",USA,US,"111 SW 5th Ave, Portland, OR, USA",,,,无坐标,1
@@ -9596,7 +9582,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "USA|3135 w highland blvd, milwaukee, wi, usa, united states","3135 W Highland Blvd, Milwaukee, WI, USA, United States",USA,US,"3135 W Highland Blvd, Milwaukee, WI, USA",,,,无坐标,1
 "USA|250 e wisconsin ave, milwaukee, wi, usa, united states","250 E Wisconsin Ave, Milwaukee, WI, USA, United States",USA,US,"250 E Wisconsin Ave, Milwaukee, WI, USA",,,,无坐标,1
 "USA|3235 intertech dr, brookfield, wi, usa, united states","3235 Intertech Dr, Brookfield, WI, USA, United States",USA,US,"3235 Intertech Dr, Brookfield, WI, USA",,,,无坐标,1
-"USA|612 west main street, madison, wi 53703, ee. uu., united states","612 West Main Street, Madison, WI 53703, EE. UU., United States",USA,US,"612 West Main Street, Madison, WI 53703, EE. UU.",,,,无坐标,1
 "USA|8383 greenway boulevard, middleton, wi, usa, united states","8383 Greenway Boulevard, Middleton, WI, USA, United States",USA,US,"8383 Greenway Boulevard, Middleton, WI, USA",,,,无坐标,1
 "USA|165 west park loop northwest, huntsville, al, usa, united states","165 West Park Loop Northwest, Huntsville, AL, USA, United States",USA,US,"165 West Park Loop Northwest, Huntsville, AL, USA",,,,无坐标,1
 "USA|montgomery, alabama, ee. uu., united states","Montgomery, Alabama, EE. UU., United States",USA,US,"Montgomery, Alabama, EE. UU.",,,,无坐标,1
@@ -9686,7 +9671,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "DEU|drehbahn 1, hamburg, germany","Drehbahn 1, Hamburg, Germany",DEU,DE,"Drehbahn 1, Hamburg, Germany",,,,无坐标,1
 "DEU|atlasedge data centres | hamburg, obenhauptstraße 1c, 22335 hamburg, germany","AtlasEdge Data Centres | Hamburg, Obenhauptstraße 1C, 22335 Hamburg, Germany",DEU,DE,"AtlasEdge Data Centres | Hamburg, Obenhauptstraße 1C, 22335 Hamburg, Germany",,,,无坐标,1
 "DEU|wendenstraße 255, 20537 hamburg, alemania, germany","Wendenstraße 255, 20537 Hamburg, Alemania, Germany",DEU,DE,"Wendenstraße 255, 20537 Hamburg, Alemania",,,,无坐标,1
-"DEU|bauerbergweg 23-25, 22111 hamburg, germany","Bauerbergweg 23-25, 22111 Hamburg, Germany",DEU,DE,"Bauerbergweg 23-25, 22111 Hamburg, Germany",,,,无坐标,1
 "DEU|wiebestraße 46-49, 10553 berlin, germany","Wiebestraße 46-49, 10553 Berlin, Germany",DEU,DE,"Wiebestraße 46-49, 10553 Berlin, Germany",,,,无坐标,1
 "DEU|uhlandstraße 181, berlin, germany","Uhlandstraße 181, Berlin, Germany",DEU,DE,"Uhlandstraße 181, Berlin, Germany",,,,无坐标,1
 "DEU|alboinstraße 36-42, 12103 berlin, germany","Alboinstraße 36-42, 12103 Berlin, Germany",DEU,DE,"Alboinstraße 36-42, 12103 Berlin, Germany",,,,无坐标,1
@@ -9722,7 +9706,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "GBR|birmingham, reino unido, united kingdom","Birmingham, Reino Unido, United Kingdom",GBR,GB,"Birmingham, Reino Unido",,,,无坐标,2
 "GBR|northampton, reino unido, united kingdom","Northampton, Reino Unido, United Kingdom",GBR,GB,"Northampton, Reino Unido",,,,无坐标,1
 "GBR|3 padge road, beeston, nottingham ng9 2rs, united kingdom","3 Padge Road, Beeston, Nottingham NG9 2RS, United Kingdom",GBR,GB,"3 Padge Road, Beeston, Nottingham NG9 2RS, United Kingdom",,,,无坐标,1
-"GBR|newton house, cambridge business park, cowley park, cambridge, uk, united kingdom","Newton House, Cambridge Business park, Cowley Park, Cambridge, UK, United Kingdom",GBR,GB,"Newton House, Cambridge Business park, Cowley Park, Cambridge, UK",,,,无坐标,1
 "GBR|12 fylde road, preston, uk, united kingdom","12 Fylde Road, Preston, UK, United Kingdom",GBR,GB,"12 Fylde Road, Preston, UK",,,,无坐标,1
 "GBR|lincoln, england, united kingdom","Lincoln, England, United Kingdom",GBR,GB,"Lincoln, England, United Kingdom",,,,无坐标,1
 "GBR|spamount street, belfast bt15 2ff, northern ireland, reino unido, united kingdom","Spamount Street, Belfast BT15 2FF, Northern Ireland, Reino Unido, United Kingdom",GBR,GB,"Spamount Street, Belfast BT15 2FF, Northern Ireland, Reino Unido",,,,无坐标,1
@@ -10395,7 +10378,6 @@ CHE|hardstrasse 235 8005 zurich switzerland,Hardstrasse 235 8005 Zurich Switzerl
 "ECU|calle juan diaz, 37-111, quito, pichincha, 170135, ecuador","Calle Juan Diaz, 37-111, Quito, Pichincha, 170135, Ecuador",ECU,EC,"Calle Juan Diaz, 37-111",Quito,Pichincha,170135,无坐标,1
 "ECU|juan berrezueta y alonso lopez, quito, pichincha, ec170110, ecuador","Juan Berrezueta y Alonso Lopez, Quito, Pichincha, EC170110, Ecuador",ECU,EC,Juan Berrezueta y Alonso Lopez,Quito,Pichincha,EC170110,无坐标,1
 "CHL|servidumbre sn lt 1 c camino lo calvo, san esteban, los andes, 2120000, chile","SERVIDUMBRE SN LT 1 C CAMINO LO CALVO, San Esteban, Los Andes, 2120000, Chile",CHL,CL,SERVIDUMBRE SN LT 1 C CAMINO LO CALVO,San Esteban,Los Andes,2120000,无坐标,1
-"GBR|unit 2 pelham rd, rugby, warwickshire, cv23 0pb, united kingdom","Unit 2 Pelham Rd, Rugby, Warwickshire, CV23 0PB, United Kingdom",GBR,GB,Unit 2 Pelham Rd,Rugby,Warwickshire,CV23 0PB,无坐标,1
 "IND|203, shukun plaza, amarnagar road,, jetpur, gujarat, 360370, india","203, shukun plaza, amarnagar road,, Jetpur, Gujarat, 360370, India",IND,IN,"203, shukun plaza, amarnagar road,",Jetpur,Gujarat,360370,无坐标,1
 "KOR|lgu+ gasan idc, seoul, 08503, korea, republic of","LGU+ Gasan IDC, Seoul, 08503, Korea, Republic of",KOR,KR,LGU+ Gasan IDC,Seoul,,08503,无坐标,1
 "FRA|undisclosed, chasseneuil-du-poitou, vienne, 86130, france","undisclosed, Chasseneuil-du-Poitou, Vienne, 86130, France",FRA,FR,undisclosed,Chasseneuil-du-Poitou,Vienne,86130,无坐标,1
