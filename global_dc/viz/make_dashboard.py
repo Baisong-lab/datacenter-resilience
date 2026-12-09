@@ -36,7 +36,7 @@ def draw_map(ax, ext, s, alpha):
     ax.set_xlim(ext[0], ext[1]); ax.set_ylim(ext[2], ext[3]); ax.set_aspect('equal', adjustable='box'); ax.axis('off')
 
 fig.text(0.5, 0.966, '全球数据中心设施级数据集', ha='center', fontsize=24, va='center', weight='bold', color=INK)
-fig.text(0.5, 0.928, f'v0.1 合并数据集（ATLAS 为底表，合并 DCWMap、PeeringDB、OSM、Compute Atlas、SciData 中国 POI 等 11 个来源，跨来源去重）· 地图仅显示有坐标的 {len(c):,} 条',
+fig.text(0.5, 0.928, f'v0.1 合并数据集（ATLAS 为底表，合并 DCWMap、PeeringDB、OSM、Compute Atlas、SciData 中国 POI、ORNAQ 欧洲等 17 个来源，跨来源去重）· 地图仅显示有坐标的 {len(c):,} 条',
          ha='center', fontsize=12, color=MUTED)
 
 # 世界地图 + 区域小图
