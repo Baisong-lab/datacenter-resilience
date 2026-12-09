@@ -234,6 +234,7 @@ AI_NAME = re.compile(r"\b(ai|gpu|h100|gb200|supercomput\w*|colossus|stargate|hpc
 FIELDS = ["dc_id", "name", "operator", "operator_raw", "address", "city", "admin1", "country_iso3",
           "lat", "lon", "coord_precision", "coord_source",
           "it_capacity_mw", "capacity_type", "capacity_source",
+          "capacity_basis", "capacity_scope", "capacity_year", "capacity_confidence",
           "building_area_m2", "building_area_type", "building_area_source",
           "land_area_m2", "land_area_source",
           "facility_type", "facility_type_basis",
@@ -257,19 +258,77 @@ def new(**kw):
     return r
 
 
+# 字段 -> 溯源列（2026-12-09 修正：此前容量/面积/用地的来源列名不一致，导致 capacity_source 等一直为空）
+SRC_COL = {"it_capacity_mw": "capacity_source", "building_area_m2": "building_area_source", "land_area_m2": "land_area_source"}
+
+
 def setf(r, field, val, src, extra=None):
     """只在字段为空时写入（来源优先级 = 调用顺序）。"""
     if val in (None, "") or r.get(field) not in ("", None):
         return False
     r[field] = val
-    if field + "_source" in r:
-        r[field + "_source"] = src
+    sc = SRC_COL.get(field, field + "_source")
+    if sc in r:
+        r[sc] = src
     if extra:
         for k, v in extra.items():
             if r.get(k) in ("", None):
                 r[k] = v
     r["sources"].add(src.split(":")[0])
     return True
+
+
+# ---------------------------------------------------------------- 容量口径（2026-12-09）
+# capacity_type 保留各来源的原始口径描述；capacity_basis 归一为 6 类，便于筛选：
+#   IT 负载 / 总电力 / 电网接入容量 / 规划容量 / 未区分 / 估算
+# capacity_scope：单栋/单站、园区合计（同一园区多条记录会重复同一数值，汇总时需去重）
+# capacity_confidence：高=官方登记或运营商财报/官网逐站数值；中=第三方数据库或官网市场级/旧快照；低=估算
+CAP_FIELDS = ["it_capacity_mw", "capacity_type", "capacity_source", "capacity_basis", "capacity_scope", "capacity_year",
+              "capacity_confidence"]
+BASIS_RANK = {"IT 负载": 5, "总电力": 4, "电网接入容量": 3, "未区分": 3, "规划容量": 2, "估算": 1, "": 0}
+CONF_RANK = {"高": 3, "中": 2, "低": 1, "": 0}
+
+
+def cap_basis(ctype):
+    t = (ctype or "").lower()
+    if not t:
+        return ""
+    if "估算" in t:
+        return "估算"
+    if "规划" in t or "planned" in t or "设计" in t:
+        return "规划容量"
+    if "非 it" in t or "gross" in t:
+        return "总电力"
+    if "电网" in t or "utility" in t or "grid" in t:
+        return "电网接入容量"
+    if "it 负载" in t or "白空间" in t or t == "it_load":
+        return "IT 负载"
+    if "总电力" in t and "未区分" not in t:
+        return "总电力"
+    return "未区分"
+
+
+def cap_defaults(src):
+    """已有来源的默认年份与置信度（来源 id 前缀 -> 年份, 置信度）。"""
+    p = (src or "").split(":")[0].split("(")[0]
+    return {"ATLAS": ("", "中"), "ComputeAtlas": ("2025", "中"), "tedngai": ("2025", "中"), "philippemiron": ("", "中"),
+            "JapanDCWatch": ("2025", "中"), "ORNAQ": ("2026", "中"), "Epoch": ("2026", "中"), "DCWMap": ("2026", "中"),
+            "DCM": ("2026", "中")}.get(p, ("", "中"))
+
+
+def put_cap(r, mw, ctype, basis, scope, year, conf, src):
+    """官方来源写容量：字段为空，或新值口径/置信度更好时覆盖（覆盖前的值记入 dedup_note 之外的 capacity_type 说明）。"""
+    if not mw or mw <= 0:
+        return False
+    if r["it_capacity_mw"] not in ("", None):
+        ob = r.get("capacity_basis") or cap_basis(r["capacity_type"])
+        oc = r.get("capacity_confidence") or cap_defaults(r["capacity_source"])[1]
+        if (BASIS_RANK.get(basis, 0), CONF_RANK.get(conf, 0)) <= (BASIS_RANK.get(ob, 0), CONF_RANK.get(oc, 0)):
+            return False
+        stats["容量：官方值覆盖原值"] += 1
+    r.update(it_capacity_mw=round(mw, 3), capacity_type=ctype, capacity_source=src, capacity_basis=basis,
+             capacity_scope=scope, capacity_year=year, capacity_confidence=conf)
+    return True   # 来源名在去重之后（8j）才加进 sources，避免影响去重打分中的“同源”判断
 
 
 # ---------------------------------------------------------------- 1. ATLAS 底表
@@ -932,6 +991,115 @@ if _dcm_files:
     merge_source(dcm_items, "DCM", dcm_fields)
     print("DCM 文件:", os.path.relpath(_dcm_files[-1], RAW))
 
+# ---------------------------------------------------------------- 8i. 官方容量来源（2026-12-09）
+# (1) 德国联邦《数据中心能效登记》公开年报（rechenzentrumsregister.bund.de，EnEfG §13/§14，最新一期，推定 2025 报告年）：
+#     323 座 ≥300 kW 数据中心的 NAL-IT（IT 额定接入功率，非冗余）、NAL-RZ（数据中心总额定接入功率）、PUE、年耗电。
+#     经内置浏览器翻页读取表格（Allgemein + Energieverbrauch 两页签），存 raw/rzreg_de_<日期>/rzreg_annual_reports.csv。
+#     匹配：同邮编的德国记录中，名称/编号相近者优先；否则同邮编且运营商相近。多座登记设施落到同一条园区记录时，NAL-IT 求和，口径标“园区合计”。
+#     匹配不到的作为新记录加入（地址=邮编，坐标由 8g 地理编码补）。
+# (2) 运营商官方披露 raw/capacity_disclosures_<日期>/capacity_disclosures.csv（人工整理：季度报告、官网设施页）：
+#     运营商正则（匹配 operator 或 name）+ 站点正则（匹配 name/address/city）+ 国家。园区级数值复制到园区内每条记录。
+# 官方值在“口径更好或置信度更高”时覆盖已有值（put_cap）。放在所有来源之后、地理编码和去重之前，新增记录排在最后，不打乱已有 dc_id。
+def _latest(pattern):
+    fs = sorted(_glob.glob(os.path.join(RAW, pattern)))
+    return fs[-1] if fs else None
+
+
+def _pc(r):
+    if r["postcode"]:
+        return re.sub(r"\s", "", r["postcode"])[:5]
+    m = re.search(r"\b(\d{5})\b", r["address"] or "")
+    return m.group(1) if m else ""
+
+
+def _opkey(s):
+    s = norm_txt(s or "").lower()
+    s = re.sub(r"\b(gmbh|ag|se|kg|co|ohg|mbh|e\.?v\.?|ggmbh|b\.?v\.?|ltd|inc|group|holding|deutschland|germany|data ?cent(er|re)s?|technology|services?|&)\b", " ", s)
+    return re.sub(r"[^a-z0-9äöüß ]", " ", s).split()
+
+
+for r in recs:
+    r["_cap0"] = (r["it_capacity_mw"], r["capacity_type"], r["pue"], r["pue_source"])
+_rz = _latest("rzreg_de_*/rzreg_annual_reports.csv")
+if _rz:
+    rz_year = "2025（推定，登记网站最新一期）"
+    by_pc = defaultdict(list)
+    de_recs = [r for r in recs if r["country_iso3"] == "DEU"]
+    for r in recs:
+        if r["country_iso3"] == "DEU":
+            pc = _pc(r)
+            if pc:
+                by_pc[pc].append(r)
+    assign = defaultdict(list)   # id(rec) -> [(rz_row, specific)]
+    rec_of = {}
+    rz_new = []
+    for x in csv.DictReader(open(_rz, encoding="utf-8")):
+        cands = by_pc.get(x["plz"], [])
+        nm = x["name"].lower()
+        code = re.findall(r"\b[A-Za-z]{2,4}\d{1,2}(?:-DC\d+)?\b", x["name"])
+        spec = []
+        for r in cands:
+            rn = (r["name"] or "").lower()
+            s = fuzz.token_set_ratio(nm, rn) if rn else 0
+            if s >= 90 or (code and any(re.search(rf"\b{re.escape(c.lower())}\b", rn) for c in code)):
+                spec.append(r)
+        if not spec and code:
+            ok0 = set(_opkey(x["betreiber"])) | set(_opkey(x["eigentuemer"]))
+            spec = [r for r in de_recs if ok0 & set(_opkey(r["operator"]) + _opkey(r["name"]))
+                    and any(re.search(rf"\b{re.escape(c.lower())}\b", ((r["name"] or "") + " " + (r["address"] or "")).lower()) for c in code)]
+        if spec:
+            for r in spec:
+                assign[id(r)].append((x, True)); rec_of[id(r)] = r
+            continue
+        ok = set(_opkey(x["betreiber"])) | set(_opkey(x["eigentuemer"]))
+        opm = [r for r in cands if ok & set(_opkey(r["operator"]) + _opkey(r["operator_raw"]) + _opkey(r["name"]))]
+        if opm:
+            r = opm[0]
+            assign[id(r)].append((x, False)); rec_of[id(r)] = r
+        else:
+            rz_new.append(x)
+
+    def rz_apply(r, rows):
+        spec = [x for x, sp in rows if sp]
+        use = spec if spec else [x for x, _ in rows]
+        it = [fnum(x["nal_it_kw"]) for x in use if fnum(x["nal_it_kw"]) and fnum(x["nal_it_kw"]) >= 10]
+        tot = [fnum(x["nal_rz_kw"]) for x in use if fnum(x["nal_rz_kw"]) and fnum(x["nal_rz_kw"]) >= 10]
+        ids = ";".join(f"{x['betreiber']}/{x['name']}" for x in use)
+        n = len(use)
+        scope = "单栋/单站" if n == 1 else f"园区合计（登记 {n} 座求和）"
+        src = f"RZReg:{use[0]['plz']}:{use[0]['name']}" + (f" 等{n}座" if n > 1 else "")
+        if it and len(it) == n:
+            put_cap(r, sum(it) / 1000, "IT 额定接入功率（NAL-IT，德国数据中心登记）", "IT 负载", scope, rz_year, "高", src)
+        elif tot and len(tot) == n:
+            put_cap(r, sum(tot) / 1000, "数据中心总额定接入功率（NAL-RZ，德国数据中心登记）", "总电力", scope, rz_year, "高", src)
+        p = [fnum(x["pue"]) for x in use if fnum(x["pue"]) and 1.0 <= fnum(x["pue"]) <= 3.0]
+        if len(p) == 1 and r["pue"] in ("", None):
+            r["pue"], r["pue_source"] = p[0], src
+        # 不写 sources/source_ids：去重打分和复核键依赖它们；sources 在 8j 补
+
+    for k, rows in assign.items():
+        rz_apply(rec_of[k], rows)
+    stats["RZReg 匹配到已有记录"] = len(assign)
+    for x in rz_new:
+        r = new(name=x["name"], operator=op_norm(x["betreiber"]), operator_raw=x["betreiber"], address=f"{x['plz']}, Germany",
+                postcode=x["plz"], country_iso3="DEU", sources=["RZReg"], source_ids=[f"RZReg:{x['plz']}:{x['name']}"])
+        rz_apply(r, [(x, True)])
+        stats["RZReg 新增"] += 1
+
+_cd = _latest("capacity_disclosures_*/capacity_disclosures.csv")
+if _cd:
+    for x in csv.DictReader(open(_cd, encoding="utf-8")):
+        opre, sre = re.compile(x["operator_regex"], re.I), re.compile(x["site_regex"], re.I)
+        hit = [r for r in recs if r["country_iso3"] == x["country_iso3"]
+               and (opre.search(r["operator"] or "") or opre.search(r["operator_raw"] or "") or opre.search(r["name"] or ""))
+               and (sre.search(r["name"] or "") or sre.search(r["address"] or "") or
+                    (x["capacity_scope"] == "园区合计" and sre.search(r["city"] or "")))]
+        stats["官方披露条目 " + ("匹配" if hit else "未匹配")] += 1
+        for r in hit:
+            put_cap(r, fnum(x["mw"]), x["capacity_type_detail"], x["capacity_basis"], x["capacity_scope"], x["year"],
+                    x["confidence"], f"OperatorDisclosure:{x['disclosure_id']} {x['operator']} {x['site_label']}")
+        stats["官方披露写入记录"] += len(hit)
+
 # ---------------------------------------------------------------- 8g. 地址地理编码（补无坐标记录）
 # 对“无坐标但有地址/城市”的记录，以及只有城市中心点坐标但地址含门牌号的记录生成查询串，
 # 写出 output/geocode_candidates.csv；scripts/geocode.py 在能联网的电脑上用 US Census（美国）
@@ -1493,17 +1661,35 @@ with open(os.path.join(OUT, "dedup_auto_merged_pairs.csv"), "w", newline="", enc
                         r["coord_precision"], ";".join(sorted(r["sources"])), ";".join(sorted(r["source_ids"]))]
             w.writerow(row)
 
+# 选主记录的“字段数”按 2026-12-09 之前的口径计算（不计新加的容量口径列、修正后的来源列，容量取官方来源写入前的快照），
+# 使加入官方容量后各簇的主记录、名称和 dc_id 不变。
+_NOCOUNT = {"capacity_source", "building_area_source", "land_area_source", "it_capacity_mw", "capacity_type",
+            "pue", "pue_source"} | set(CAP_FIELDS)
+
+
+def n_filled(r):
+    return sum(1 for f in FIELDS if f not in _NOCOUNT and r.get(f) not in ("", None)) + \
+        sum(1 for v in r.get("_cap0", (r["it_capacity_mw"], r["capacity_type"], r["pue"], r["pue_source"])) if v not in ("", None))
+
+
 pre_country = Counter(r["country_iso3"] for r in recs)
 merged = []
 for root, ids in members.items():
-    ids.sort(key=lambda i: -sum(1 for f in FIELDS if recs[i].get(f) not in ("", None)))
+    ids.sort(key=lambda i: -n_filled(recs[i]))
     base = recs[ids[0]]
     base["_members"] = [dict(op=recs[i]["operator"], raw=recs[i]["operator_raw"], name=recs[i]["name"],
                              src=sorted(recs[i]["sources"]), sid=sorted(recs[i]["source_ids"])) for i in ids]
+    # 容量字段整组取口径/置信度最好的成员，避免数值与口径、来源错配
+    cap_best = max((recs[i] for i in ids if recs[i]["it_capacity_mw"] not in ("", None)),
+                   key=lambda o: (BASIS_RANK.get(o["capacity_basis"] or cap_basis(o["capacity_type"]), 0),
+                                  CONF_RANK.get(o["capacity_confidence"] or cap_defaults(o["capacity_source"])[1], 0)), default=None)
+    if cap_best is not None:
+        for f in CAP_FIELDS:
+            base[f] = cap_best[f]
     for i in ids[1:]:
         o = recs[i]
         for f in FIELDS:
-            if f in ("dc_id", "sources", "source_ids"):
+            if f in ("dc_id", "sources", "source_ids") or f in CAP_FIELDS:
                 continue
             if base.get(f) in ("", None) and o.get(f) not in ("", None):
                 base[f] = o[f]
@@ -1525,6 +1711,24 @@ json.dump({k: [pre_country[k], post_country.get(k, 0)] for k, _ in pre_country.m
 for k, r in enumerate(recs):
     r["dc_id"] = f"DC{k + 1:06d}"
 print("after dedup", len(recs))
+
+# ---------------------------------------------------------------- 8j. 容量口径归一（所有来源）
+for r in recs:
+    for sc in (r["capacity_source"], r["pue_source"]):
+        if sc.startswith(("RZReg:", "OperatorDisclosure:")):
+            r["sources"].add(sc.split(":")[0])
+    if r["it_capacity_mw"] in ("", None):
+        continue
+    if not r["capacity_basis"]:
+        r["capacity_basis"] = cap_basis(r["capacity_type"])
+    if not r["capacity_scope"]:
+        t = r["capacity_type"]
+        r["capacity_scope"] = "园区合计" if ("建筑合计" in t or "园区" in t or "campus" in (r["name"] or "").lower()) else "单栋/单站（来源未注明）"
+    y, c = cap_defaults(r["capacity_source"])
+    if not r["capacity_year"]:
+        r["capacity_year"] = y
+    if not r["capacity_confidence"]:
+        r["capacity_confidence"] = "低" if r["capacity_basis"] == "估算" else c
 
 # ---------------------------------------------------------------- 9. 规则补设施类型、国家
 for r in recs:
@@ -1707,6 +1911,7 @@ stats["关系表行数"] = len(rel_rows)
 stats["多主体设施数"] = sum(1 for v in Counter(x["dc_id"] for x in rel_rows).values() if v > 1)
 for r in recs:
     r.pop("_members", None)
+    r.pop("_cap0", None)
 
 # ---------------------------------------------------------------- 输出
 with open(os.path.join(OUT, "global_dc_facilities.csv"), "w", newline="", encoding="utf-8-sig") as f, \
@@ -1738,7 +1943,8 @@ report = {
         "坐标（建筑级/轮廓）": cov(lambda r: r["coord_precision"] in ("建筑轮廓", "建筑级")),
         "坐标（门牌级地址编码）": cov(lambda r: r["coord_precision"] == GEO_BLD),
         "IT 容量 MW（任意口径）": cov(lambda r: r["it_capacity_mw"] not in ("", None)),
-        "IT 容量 MW（明确为 IT 负载）": cov(lambda r: r["capacity_type"] == "IT 负载"),
+        "IT 容量 MW（明确为 IT 负载）": cov(lambda r: r["capacity_basis"] == "IT 负载"),
+        "IT 容量 MW（官方来源，置信度高）": cov(lambda r: r["capacity_confidence"] == "高"),
         "建筑/设施面积": cov(lambda r: r["building_area_m2"] not in ("", None)),
         "用地面积": cov(lambda r: r["land_area_m2"] not in ("", None)),
         "设施类型（有来源依据，非默认）": cov(lambda r: not r["facility_type_basis"].startswith("默认")),
@@ -1746,6 +1952,8 @@ report = {
         "冷却方式": cov(lambda r: r["cooling_type"]),
         "PUE": cov(lambda r: r["pue"] not in ("", None)),
     },
+    "容量口径分布": Counter(r["capacity_basis"] for r in recs if r["capacity_basis"]),
+    "容量置信度分布": Counter(r["capacity_confidence"] for r in recs if r["capacity_confidence"]),
     "设施类型分布": Counter(r["facility_type"] for r in recs),
     "运营状态分布": Counter(r["status"] for r in recs),
     "冷却方式分布": Counter(r["cooling_type"] for r in recs if r["cooling_type"]),

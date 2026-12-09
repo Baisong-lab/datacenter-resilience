@@ -18,7 +18,9 @@
 | name, operator, operator_raw | 名称；标准化运营商（合并别名，如 AWS→Amazon）；原始写法 |
 | address, city, admin1, country_iso3 | 地址；国家为 ISO3，缺失时由坐标反查 |
 | lat, lon, coord_precision, coord_source | 坐标及精度：建筑轮廓（OSM）/ 建筑级（PeeringDB 等）/ 建筑级（地址编码）/ 近似 / 近似（地址编码）/ 近似（区域）/ 城市中心点 / 未知精度 |
-| it_capacity_mw, capacity_type, capacity_source | 容量及口径：IT 负载 / 总电力容量 / 规划容量 / 未区分 |
+| it_capacity_mw, capacity_type, capacity_source | 来源给出的容量（MW）、原文口径描述、来源及编号 |
+| capacity_basis, capacity_scope, capacity_year, capacity_confidence | 容量口径归一（IT 负载 / 总电力 / 电网接入容量 / 规划容量 / 未区分 / 估算）、范围（单栋/单站、园区合计）、数据年份、置信度（高=官方登记或运营商逐站披露；中=第三方数据库；低=估算）。见“IT 容量补全” |
+| it_capacity_est_mw, _low_mw, _high_mw, _basis, _method, _confidence | 面积法估算的 IT 负载（仅给没有任何来源值的设施），区间为 P25–P75，置信度一律“低” |
 | building_area_m2, building_area_type | 建筑面积：建筑占地（OSM 轮廓）或总建筑面积 |
 | land_area_m2 | 用地面积（OSM 地块、Compute Atlas 英亩换算、日本 site area） |
 | facility_type, facility_type_basis | 普通数据中心 / 云计算相关 / AI相关，及判断依据 |
@@ -247,3 +249,17 @@ AI 园区匹配：同国家内按门牌号、邮编、城市、园区名关键�
 - `grid_coverage_report.json`：统计。
 
 已知局限：OSM 电网覆盖不均（欧洲、北美较全，部分国家缺电压/运营商：变电站有电压 19.8 万/48.7 万、有运营商 13.9 万）；OSM 线路按“段”存，一条线路常被切成多段，所以“共用线路”群偏小、偏碎；主表里坐标相同的近似点会被归进同一群；没有用地下电缆走向和配电网拓扑。
+
+## IT 容量补全（2026-12-09）
+- 目的：提高容量 MW 覆盖。允许不同口径，但每个值都标口径、范围、年份、置信度和来源。
+- 新来源（`build.py` 8i 步，在所有来源之后、地理编码与去重之前）：
+  - 德国联邦数据中心能效登记 RZReg（`raw/rzreg_de_2026-12-09/`）：323 座 ≥300 kW 数据中心的 IT 额定接入功率（NAL-IT）、总接入功率、PUE。按邮编 + 名称/站点编号 + 运营商匹配，匹配到 357 条记录，新增 14 条；多座登记设施对应同一条园区记录时求和，范围标“园区合计（登记 N 座求和）”。ORNAQ 欧洲数据里约 240 座其实就来自这份登记，现在改标官方来源与“高”置信度。
+  - 运营商官方披露（`raw/capacity_disclosures_2026-12-09/`）：Iron Mountain 季报逐站可租赁 IT 容量、NEXTDC、Scala、Vantage/STACK（单园区市场）、Virtus，共 81 条，写入 128 条记录。
+  - 官方值在“口径更好或置信度更高”时覆盖原值（共 267 处，例如 Iron Mountain VA-3 原为 Compute Atlas 的 96 MW“未区分”，改为季报的 44 MW 可租赁 IT 容量）。
+- 修正：此前 `setf` 写入容量/面积/用地时找的来源列名不对，`capacity_source`、`building_area_source`、`land_area_source` 一直为空，现已填上。
+- 去重合并时容量字段整组取口径/置信度最好的成员；主记录的选择按改动前的字段数计算，所以已有 23,217 条的 dc_id、名称、坐标都没有变，新增记录排在最后（DC023218–DC023231）。
+- `capacity_basis` 由 `capacity_type` 归一：含“估算”→估算；含“规划/planned/设计”→规划容量；“非 IT/gross”→总电力；“电网/utility/grid”→电网接入容量；“IT 负载/白空间”→IT 负载；其余→未区分。
+- 面积法估算 `scripts/capacity_estimate.py`（在 `building_footprints.py apply` 之后运行）：用主表里“IT 负载 + 单栋 + 有面积”的 781 条做样本，按面积类型（建筑占地再分普通/AI，云样本不足并入占地总体）求 IT 功率密度（MW/千 m²）中位数和四分位数，只给没有任何来源值的设施估算。校准表 `output/capacity_estimate_calibration.csv`：占地普通数据中心中位 1.51（P25–P75 0.60–3.06），AI 8.64，白空间 1.95，设施面积 0.50；留一法中位误差约 1.6–2.6 倍。面积超过 25 万 m²（占地）/10 万 m²（白空间）的多为园区或用地边界，不估算。网络节点等租户记录得到的是所在整栋建筑的估算。
+- 结果（`output/capacity_coverage.json`）：来源值 3,521 → 3,649（15.7%），其中明确 IT 负载 832（3.6%）、官方高置信度 360；加上面积估算 7,039 条后共 10,691（46.0%）。
+- 没做的：美国各州发电机空气许可（弗吉尼亚 DEQ 公开清单不含容量，需逐份读许可 PDF）；Equinix、Digital Realty、NTT 等大型托管商官网不按楼公布 MW；CyrusOne、Aligned、AirTrunk 等官网只给地点或平台总量。若学校图书馆有 451 Research / datacenterHawk 等商业库的学术授权，可显著提高“来源值”覆盖。
+- 重跑顺序：build.py → building_footprints.py apply（坐标变了才需要 fetch/match）→ capacity_estimate.py → 其余（service_relations、coverage、grid_links）照旧。
