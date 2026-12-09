@@ -1,3 +1,4 @@
 *.old*
 __pycache__/
 *.pyc
+global_dc/raw/osm_power_2026-11-18/*.parquet

@@ -216,3 +216,34 @@ AI 园区匹配：同国家内按门牌号、邮编、城市、园区名关键�
 - **OSM 2026-09 导出**（`raw/osm_extract_2026-09/`，用户提供）：4,802 条中 3,877 条已在旧 OSM 快照里，只补字段；925 个新编号经 `scripts/osm_extract_clean.py` 清洗（剔除 Akshaya/公共服务中心、培训、商店、机柜等非数据中心，以及无名称无运营商的点），保留 817 个。`build.py` 2b 步合并。新增列：`building_levels`、`height_m`、`osm_start_date`、`osm_facility_kind`、`operator_wikidata`；`osm_facility_kind=hyperscale` 且无其他类型依据的设施标为“云计算相关”。
 - **OpenGridWorks**（`raw/opengridworks_2026-12-09/`，用户持书面许可）：`build.py` 8h 步（在 DCWMap 之前，让 IT 负载 MW 优先）。ORNAQ 欧洲数据中心补 IT/总电力 MW（`capacity_type` 注明口径）、PUE、设施/白空间面积、用地、状态、类型；Epoch AI 园区补当前/规划 IT MW、状态，类型标为 AI 相关；Megaprojects 只有坐标，名称记为 “Datacenter Megaproject (OpenGridWorks)”。重新导出可用 `scripts/ogw_export_snippet.js`（在浏览器控制台运行）。
 - 用户给的 Book1.xlsx 是国家级汇总（无设施级数据），未并入；评估见 `source_scan_2026-12-09/`。
+
+## 电网关联：推定接入变电站与共用变电站/线路的设施群（2026-12-09）`output/grid/`
+
+> **这是空间推断，不是电网公司公布的真实供电关系。** 全球没有公开的“哪个数据中心由哪个变电站供电”的数据，这里用 OSM 电力要素的位置、电压、名称做推断，并逐条标出依据、距离和置信度。用于断电情景和替代能力分析时，应把“高”当作较可靠的假设，“中/低”只作敏感性分析。
+
+- 原始数据：`raw/osm_power_2026-11-18/`，OpenStreetMap 的 power=substation（88.5 万）、power=line/cable（137.6 万段）、power=plant（15.4 万），通过 Overture Maps base/infrastructure 官方 GeoParquet 取得，原始 OSM 标签（voltage、operator、substation 类型等）原样保存在 `tags` 列。许可 ODbL 1.0，使用须注明 “© OpenStreetMap contributors”。parquet 太大（线路 436 MB）不进 GitHub，用 `python -I scripts/grid_links.py fetch raw/osm_power_2026-11-18` 约 6 分钟可重取。
+- 脚本：`scripts/grid_links.py`（`fetch` 取数，`match` 匹配；在 build.py 和 building_footprints.py 之后运行，约 1 分钟）。
+- 设施几何：有中/高置信 Overture 建筑轮廓的用轮廓量距离（8,196 个），其余用点。
+- 不参与匹配的变电站：substation=minor_distribution（杆上/箱式配变，39.8 万中的大部分）和 traction（铁路牵引）。线路只用 power=line 和 ≥33 kV 的电缆，不含 minor_line（配电线）。
+
+推定规则（从强到弱，命中即停），`link_code` / `link_basis` 记录依据：
+
+| 置信度 | 代码 | 依据 | 设施数 |
+| --- | --- | --- | --- |
+| 高 | A | 变电站名称/运营商与设施名称/运营商共享专有词（≤2 km，地名、国家名、常见词已剔除），如 “Subestação Ascenty-Jundiaí”、运营商 Meta 的 Flash Substation；或变电站名称含“数据中心”字样（≤300 m） | 310 |
+| 高 | B | 变电站紧邻设施（≤300 m，设施坐标为建筑级） | 3,355 |
+| 高 | C | ≤500 m 内有用户专用变电站（substation=industrial/customer） | 343 |
+| 高 | D | 某条高压线的真终点（不是两段线的拼接点）在设施 200 m 内，取终点 1 km 内变电站；附近没有已标注变电站时只记线路 | 314 |
+| 中 | E | 3 km 内：大型（≥20 MW）/云/AI 设施取最近输电级变电站（≥110 kV 或 substation=transmission），其他设施取最近变电站 | 14,343 |
+| 低 | F | 只是 20 km 内最近的变电站 | 2,287 |
+| 无 | | 20 km 内没有 OSM 变电站 | 54 |
+
+设施坐标为城市中心点/区域近似的一律降为“低”。最终：高 4,258、中 12,304、低 4,390、无 54（共 21,006 个有坐标设施）。推定接入变电站距离中位数 814 m。
+
+输出：
+- `facility_grid_link.csv`：每设施一行。`link_*` = 推定接入变电站（OSM 编号、名称、运营商、电压 kV、类型、距离）；`nearest_sub_*`、`nearest_hv_sub_*` = 最近任一/输电级变电站；`nearest_line_*`、`nearest_hv_line_*` = 最近输电线/≥110 kV 线路；`term_line_*` = 终点进园区的线路；`n_sub_10km`、`n_hv_sub_10km` = 10 km 内变电站数（替代能力的粗指标）；`sub_group_id`、`hvline_group_id` = 所属共用群。
+- `facility_substation_candidates.csv`：每设施 10 km 内最近 5 个变电站（`is_link` 标出推定那个），用于替代分析。
+- `shared_grid_groups.csv`：共用同一推定接入变电站（3,025 群，覆盖 10,703 设施）或同一条最近输电级线路段（≤3 km，2,612 群，10,969 设施）的设施群，只用高/中置信关联。含设施数、高置信数、国家、已知 IT MW 合计、云/AI 设施数、运营商、dc_id 列表。
+- `grid_coverage_report.json`：统计。
+
+已知局限：OSM 电网覆盖不均（欧洲、北美较全，部分国家缺电压/运营商：变电站有电压 19.8 万/48.7 万、有运营商 13.9 万）；OSM 线路按“段”存，一条线路常被切成多段，所以“共用线路”群偏小、偏碎；主表里坐标相同的近似点会被归进同一群；没有用地下电缆走向和配电网拓扑。
